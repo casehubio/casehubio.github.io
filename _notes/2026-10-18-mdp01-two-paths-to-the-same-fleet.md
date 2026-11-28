@@ -1,6 +1,4 @@
 ---
-layout: post
-
 title: "Two Paths to the Same Fleet"
 date: 2026-10-18
 author: Mark Proctor
