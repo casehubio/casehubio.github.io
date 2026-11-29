@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#334155" stroke-width="1.2"/>
+    </marker>
+    <marker id="arr-g" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#16a34a" stroke-width="1.2"/>
+    </marker>
+    <marker id="arr-r" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#dc2626" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="320" fill="#fafaf9" rx="8"/>
+
+  <!-- Left panel: Old dodge model -->
+  <rect x="10" y="10" width="340" height="300" fill="#fef2f2" rx="6" stroke="#fca5a5" stroke-width="1"/>
+  <text x="180" y="36" text-anchor="middle" font-size="14" font-weight="600" fill="#991b1b">Old: Lateral Dodge</text>
+  <text x="180" y="52" text-anchor="middle" font-size="10" fill="#991b1b">Wrong mechanism — pushes sideways on collision</text>
+
+  <!-- TH -->
+  <rect x="40" y="140" width="40" height="40" fill="#94a3b8" rx="4"/>
+  <text x="60" y="165" text-anchor="middle" font-size="9" fill="white" font-weight="600">TH</text>
+
+  <!-- Mineral patches -->
+  <rect x="250" y="110" width="16" height="10" fill="#38bdf8" rx="2"/>
+  <rect x="250" y="140" width="16" height="10" fill="#38bdf8" rx="2"/>
+  <rect x="250" y="170" width="16" height="10" fill="#38bdf8" rx="2"/>
+
+  <!-- Worker straight path with dodge -->
+  <line x1="82" y1="155" x2="230" y2="145" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+  <!-- Dodge displacement arrows -->
+  <line x1="150" y1="150" x2="150" y2="135" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr-r)"/>
+  <line x1="180" y1="148" x2="180" y2="163" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr-r)"/>
+  <text x="195" y="130" font-size="9" fill="#dc2626">push ⊥</text>
+
+  <!-- Worker dots -->
+  <circle cx="150" cy="150" r="5" fill="#dc2626"/>
+  <circle cx="180" cy="148" r="5" fill="#dc2626"/>
+
+  <!-- Miner at patch -->
+  <circle cx="245" cy="145" r="5" fill="#1e40af"/>
+
+  <!-- Labels -->
+  <text x="40" y="220" font-size="10" fill="#64748b">• Displaces position on contact</text>
+  <text x="40" y="236" font-size="10" fill="#64748b">• Speed factor (disabled = 1.0)</text>
+  <text x="40" y="252" font-size="10" fill="#64748b">• Same endpoint, same distance</text>
+  <text x="40" y="268" font-size="10" fill="#64748b">• Zero economy impact</text>
+
+  <!-- Right panel: New steering model -->
+  <rect x="370" y="10" width="340" height="300" fill="#f0fdf4" rx="6" stroke="#86efac" stroke-width="1"/>
+  <text x="540" y="36" text-anchor="middle" font-size="14" font-weight="600" fill="#166534">New: Per-Loop Steering</text>
+  <text x="540" y="52" text-anchor="middle" font-size="10" fill="#166534">Correct mechanism — curves path around obstacles</text>
+
+  <!-- TH -->
+  <rect x="400" y="140" width="40" height="40" fill="#94a3b8" rx="4"/>
+  <text x="420" y="165" text-anchor="middle" font-size="9" fill="white" font-weight="600">TH</text>
+
+  <!-- Mineral patches -->
+  <rect x="610" y="110" width="16" height="10" fill="#38bdf8" rx="2"/>
+  <rect x="610" y="140" width="16" height="10" fill="#38bdf8" rx="2"/>
+  <rect x="610" y="170" width="16" height="10" fill="#38bdf8" rx="2"/>
+
+  <!-- Curved steering path -->
+  <path d="M 442,155 C 490,155 530,120 560,110 Q 580,105 605,115" stroke="#16a34a" stroke-width="2" fill="none"/>
+
+  <!-- Repulsion field indicator -->
+  <circle cx="605" cy="145" r="30" fill="none" stroke="#16a34a" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+  <text x="635" y="128" font-size="8" fill="#16a34a">R=6u</text>
+
+  <!-- Worker on curved path -->
+  <circle cx="530" cy="122" r="5" fill="#16a34a"/>
+
+  <!-- Steering force arrow -->
+  <line x1="530" y1="122" x2="530" y2="108" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr-g)"/>
+  <text x="538" y="108" font-size="9" fill="#16a34a">steer ⊥</text>
+
+  <!-- Miner at patch -->
+  <circle cx="605" cy="145" r="5" fill="#1e40af"/>
+
+  <!-- Labels -->
+  <text x="400" y="220" font-size="10" fill="#64748b">• Deflects per loop from departure</text>
+  <text x="400" y="236" font-size="10" fill="#64748b">• K × empiricalShape(w/p) — nonlinear</text>
+  <text x="400" y="252" font-size="10" fill="#64748b">• Longer path, same speed</text>
+  <text x="400" y="268" font-size="10" fill="#64748b">• -8.6% income at 3 w/p (matches SC2)</text>
+</svg>
