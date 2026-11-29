@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="480" fill="#fafaf9" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="32" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Auto-Trigger Flow: Credential Storage → Runtime Activation</text>
+
+  <!-- Layer labels -->
+  <text x="16" y="72" font-size="11" fill="#94a3b8" font-weight="500">CREDENTIAL LAYER</text>
+  <text x="16" y="192" font-size="11" fill="#94a3b8" font-weight="500">LIFECYCLE LAYER</text>
+  <text x="16" y="372" font-size="11" fill="#94a3b8" font-weight="500">RUNTIME LAYER</text>
+
+  <!-- Divider lines -->
+  <line x1="16" y1="162" x2="704" y2="162" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="16" y1="342" x2="704" y2="342" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- Credential layer boxes -->
+  <rect x="60" y="84" width="180" height="56" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="150" y="107" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">CredentialFormService</text>
+  <text x="150" y="125" text-anchor="middle" font-size="10" fill="#64748b">submitCredentials()</text>
+
+  <rect x="480" y="84" width="180" height="56" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="570" y="107" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">OAuthConsentService</text>
+  <text x="570" y="125" text-anchor="middle" font-size="10" fill="#64748b">exchangeCode()</text>
+
+  <!-- CDI event -->
+  <rect x="270" y="84" width="180" height="56" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="360" y="107" text-anchor="middle" font-size="12" font-weight="600" fill="#2563eb">CredentialStored</text>
+  <text x="360" y="125" text-anchor="middle" font-size="10" fill="#3b82f6">CDI async event</text>
+
+  <!-- Arrows to event -->
+  <line x1="240" y1="112" x2="268" y2="112" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="480" y1="112" x2="452" y2="112" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Lifecycle layer -->
+  <rect x="250" y="180" width="220" height="56" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="360" y="203" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">SetupAutoTrigger</text>
+  <text x="360" y="221" text-anchor="middle" font-size="10" fill="#64748b">@ObservesAsync CredentialStored</text>
+
+  <!-- Arrow from event to trigger -->
+  <line x1="360" y1="140" x2="360" y2="178" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="250" y="252" width="220" height="56" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="360" y="275" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">ConnectorSetupExecutor</text>
+  <text x="360" y="293" text-anchor="middle" font-size="10" fill="#64748b">SETTING_UP → playbook → READY</text>
+
+  <line x1="360" y1="236" x2="360" y2="250" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Setup completed event -->
+  <rect x="250" y="318" width="220" height="20" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <text x="360" y="332" text-anchor="middle" font-size="10" font-weight="500" fill="#2563eb">ConnectorSetupCompleted</text>
+
+  <line x1="360" y1="308" x2="360" y2="316" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Runtime layer - 3 observers -->
+  <rect x="40" y="372" width="200" height="72" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="140" y="395" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">InboundConnector</text>
+  <text x="140" y="395" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">InboundConnector</text>
+  <text x="140" y="411" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Activator</text>
+  <text x="140" y="430" text-anchor="middle" font-size="10" fill="#64748b">→ Signal WebSocket</text>
+
+  <rect x="260" y="372" width="200" height="72" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="360" y="395" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">GmailWatch</text>
+  <text x="360" y="411" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Activator</text>
+  <text x="360" y="430" text-anchor="middle" font-size="10" fill="#64748b">→ per-user watches</text>
+
+  <rect x="480" y="372" width="200" height="72" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="580" y="395" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">CommandRegistration</text>
+  <text x="580" y="411" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Activator</text>
+  <text x="580" y="430" text-anchor="middle" font-size="10" fill="#64748b">→ Discord slash cmds</text>
+
+  <!-- Arrows from event to runtime observers -->
+  <line x1="300" y1="338" x2="140" y2="370" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="360" y1="338" x2="360" y2="370" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="420" y1="338" x2="580" y2="370" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Legend -->
+  <rect x="540" y="455" width="12" height="12" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <text x="558" y="466" font-size="10" fill="#64748b">CDI event</text>
+  <line x1="620" y1="461" x2="650" y2="461" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <text x="658" y="466" font-size="10" fill="#64748b">async</text>
+</svg>
