@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#3b82f6"/>
+    </marker>
+  </defs>
+
+  <!-- BEFORE section -->
+  <text x="350" y="24" text-anchor="middle" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1.5">BEFORE</text>
+
+  <!-- Attestations -->
+  <rect x="30" y="44" width="120" height="38" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="90" y="68" text-anchor="middle" fill="#475569" font-size="12">Attestations</text>
+
+  <!-- Beta computation -->
+  <rect x="210" y="44" width="140" height="38" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="280" y="68" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="500">Beta(1, 1)</text>
+
+  <!-- trustScore output -->
+  <rect x="410" y="44" width="110" height="38" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="465" y="68" text-anchor="middle" fill="#1e40af" font-size="12">trustScore</text>
+
+  <!-- EigenTrust (disconnected) -->
+  <rect x="210" y="110" width="140" height="38" rx="6" fill="#fef3c7" stroke="#fcd34d"/>
+  <text x="280" y="134" text-anchor="middle" fill="#92400e" font-size="12">EigenTrust</text>
+
+  <!-- globalTrustScore (disconnected) -->
+  <rect x="410" y="110" width="140" height="38" rx="6" fill="#fef3c7" stroke="#fcd34d"/>
+  <text x="480" y="128" text-anchor="middle" fill="#92400e" font-size="11">globalTrustScore</text>
+  <text x="480" y="142" text-anchor="middle" fill="#b45309" font-size="10" font-style="italic">unused by gating</text>
+
+  <!-- BEFORE arrows -->
+  <line x1="150" y1="63" x2="202" y2="63" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="350" y1="63" x2="402" y2="63" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="150" y1="68" x2="170" y2="129" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="170" y1="129" x2="202" y2="129" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="350" y1="129" x2="402" y2="129" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Disconnected label -->
+  <text x="612" y="90" fill="#dc2626" font-size="10" font-style="italic">no interaction</text>
+  <line x1="520" y1="82" x2="520" y2="110" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- Divider -->
+  <line x1="30" y1="180" x2="670" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- AFTER section -->
+  <text x="350" y="210" text-anchor="middle" font-size="11" font-weight="600" fill="#3b82f6" letter-spacing="1.5">AFTER</text>
+
+  <!-- Attestations -->
+  <rect x="10" y="240" width="100" height="38" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="60" y="264" text-anchor="middle" fill="#475569" font-size="12">Attestations</text>
+
+  <!-- EigenTrust -->
+  <rect x="145" y="240" width="100" height="38" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="195" y="264" text-anchor="middle" fill="#1e40af" font-size="12">EigenTrust</text>
+
+  <!-- Population Fit -->
+  <rect x="280" y="240" width="110" height="38" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="335" y="258" text-anchor="middle" fill="#1e40af" font-size="11">Population Fit</text>
+  <text x="335" y="272" text-anchor="middle" fill="#1e40af" font-size="10" font-style="italic">κ = μ(1−μ)/σ² − 1</text>
+
+  <!-- Prior Derivation -->
+  <rect x="425" y="240" width="110" height="38" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="480" y="258" text-anchor="middle" fill="#1e40af" font-size="11">Prior Derivation</text>
+  <text x="480" y="272" text-anchor="middle" fill="#1e40af" font-size="10" font-style="italic">σ(k × ln(eN))</text>
+
+  <!-- Beta(α₀, β₀) -->
+  <rect x="280" y="320" width="130" height="38" rx="6" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="345" y="344" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="600">Beta(α₀, β₀)</text>
+
+  <!-- trustScore unified -->
+  <rect x="470" y="320" width="130" height="38" rx="6" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="535" y="344" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="600">trustScore</text>
+
+  <!-- AFTER arrows -->
+  <line x1="110" y1="259" x2="137" y2="259" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="245" y1="259" x2="272" y2="259" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="390" y1="259" x2="417" y2="259" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Attestations down to Beta -->
+  <line x1="60" y1="278" x2="60" y2="339" stroke="#3b82f6" stroke-width="1.5"/>
+  <line x1="60" y1="339" x2="272" y2="339" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Prior down to Beta -->
+  <line x1="480" y1="278" x2="480" y2="300" stroke="#3b82f6" stroke-width="1.5"/>
+  <line x1="480" y1="300" x2="380" y2="300" stroke="#3b82f6" stroke-width="1.5"/>
+  <line x1="380" y1="300" x2="380" y2="312" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Beta to trustScore -->
+  <line x1="410" y1="339" x2="462" y2="339" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- "one score" label -->
+  <text x="535" y="376" text-anchor="middle" fill="#16a34a" font-size="10" font-weight="500">unified — network + evidence</text>
+
+  <!-- Cold start annotation -->
+  <rect x="10" y="380" width="230" height="30" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="125" y="400" text-anchor="middle" fill="#166534" font-size="10">Few attestations → prior dominates</text>
+
+  <rect x="250" y="380" width="230" height="30" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="365" y="400" text-anchor="middle" fill="#166534" font-size="10">Many attestations → prior washes out</text>
+</svg>
