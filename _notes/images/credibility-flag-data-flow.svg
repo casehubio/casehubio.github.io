@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#475569" stroke-width="1.5"/>
+    </marker>
+    <style>
+      .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 6; }
+      .box-active { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; rx: 6; }
+      .box-new { fill: #f0fdf4; stroke: #22c55e; stroke-width: 1.5; rx: 6; }
+      .label { font-weight: 600; fill: #1e293b; font-size: 13px; }
+      .sublabel { fill: #64748b; font-size: 11px; }
+      .flow { stroke: #475569; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+      .flow-dash { stroke: #94a3b8; stroke-width: 1.5; fill: none; stroke-dasharray: 5,3; marker-end: url(#arrow); }
+      .phase { font-weight: 700; fill: #334155; font-size: 14px; }
+      .divider { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 4,4; }
+    </style>
+  </defs>
+
+  <!-- Phase labels -->
+  <text x="180" y="24" class="phase" text-anchor="middle">Write Path</text>
+  <text x="560" y="24" class="phase" text-anchor="middle">Read Path</text>
+  <line x1="370" y1="10" x2="370" y2="330" class="divider"/>
+
+  <!-- Write path -->
+  <rect x="20" y="45" width="140" height="50" class="box-active"/>
+  <text x="90" y="68" class="label" text-anchor="middle">saveAttestation()</text>
+  <text x="90" y="83" class="sublabel" text-anchor="middle">LedgerEntryRepository</text>
+
+  <line x1="160" y1="70" x2="195" y2="70" class="flow"/>
+
+  <rect x="195" y="45" width="155" height="50" class="box-new"/>
+  <text x="273" y="68" class="label" text-anchor="middle">CredibilityFlagEnricher</text>
+  <text x="273" y="83" class="sublabel" text-anchor="middle">LedgerAttestationEnricher</text>
+
+  <line x1="273" y1="95" x2="273" y2="130" class="flow"/>
+
+  <rect x="195" y="130" width="155" height="50" class="box"/>
+  <text x="273" y="153" class="label" text-anchor="middle">AttestorCredibilityPolicy</text>
+  <text x="273" y="168" class="sublabel" text-anchor="middle">assess(attestorId)</text>
+
+  <line x1="273" y1="180" x2="273" y2="215" class="flow"/>
+
+  <rect x="195" y="215" width="155" height="50" class="box"/>
+  <text x="273" y="238" class="label" text-anchor="middle">CredibilityAssessment</text>
+  <text x="273" y="253" class="sublabel" text-anchor="middle">flags → comma-separated TEXT</text>
+
+  <line x1="273" y1="265" x2="273" y2="290" class="flow"/>
+
+  <rect x="170" y="290" width="205" height="40" class="box-active"/>
+  <text x="273" y="314" class="label" text-anchor="middle">ledger_attestation.credibility_flags</text>
+
+  <!-- Read path -->
+  <rect x="400" y="80" width="150" height="50" class="box-new"/>
+  <text x="475" y="103" class="label" text-anchor="middle">CredibilityFlagQuery</text>
+  <text x="475" y="118" class="sublabel" text-anchor="middle">countByFlag(tenancyId, since)</text>
+
+  <line x1="475" y1="130" x2="475" y2="162" class="flow"/>
+
+  <rect x="400" y="162" width="150" height="45" class="box"/>
+  <text x="475" y="183" class="label" text-anchor="middle">CredibilityFlagParser</text>
+  <text x="475" y="198" class="sublabel" text-anchor="middle">parse + count in Java</text>
+
+  <line x1="375" y1="310" x2="475" y2="210" class="flow-dash"/>
+
+  <!-- CDI ladder -->
+  <rect x="580" y="80" width="130" height="35" class="box"/>
+  <text x="645" y="102" class="label" text-anchor="middle">JPA @DefaultBean</text>
+
+  <rect x="580" y="125" width="130" height="35" class="box"/>
+  <text x="645" y="147" class="label" text-anchor="middle">InMemory @Alt(1)</text>
+
+  <rect x="580" y="170" width="130" height="35" class="box"/>
+  <text x="645" y="192" class="label" text-anchor="middle">NoOp (ledger-core)</text>
+
+  <line x1="550" y1="105" x2="577" y2="97" class="flow-dash"/>
+  <line x1="550" y1="105" x2="577" y2="142" class="flow-dash"/>
+  <line x1="550" y1="105" x2="577" y2="187" class="flow-dash"/>
+
+  <!-- Dashboard label -->
+  <rect x="400" y="260" width="150" height="45" class="box"/>
+  <text x="475" y="280" class="label" text-anchor="middle">Dashboard Endpoint</text>
+  <text x="475" y="296" class="sublabel" text-anchor="middle">consumer app</text>
+
+  <line x1="475" y1="260" x2="475" y2="210" class="flow"/>
+</svg>
