@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420">
+  <style>
+    text { font-family: 'Inter', 'Helvetica Neue', sans-serif; font-size: 13px; fill: #1a1a2e; }
+    .title { font-size: 15px; font-weight: 600; }
+    .label { font-size: 11px; fill: #6b7280; }
+    .code { font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+    .box { rx: 6; ry: 6; stroke-width: 1.5; }
+    .arrow { stroke: #6b7280; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    .dashed { stroke-dasharray: 6 4; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" class="title">Await Step: From YAML to WaitProvider</text>
+
+  <!-- YAML source -->
+  <rect x="20" y="50" width="180" height="80" class="box" fill="#f0f4ff" stroke="#6366f1"/>
+  <text x="110" y="70" text-anchor="middle" class="label">YAML Playbook</text>
+  <text x="110" y="90" text-anchor="middle" class="code">await:</text>
+  <text x="110" y="105" text-anchor="middle" class="code">  intervention: gate</text>
+  <text x="110" y="120" text-anchor="middle" class="code">  description: "..."</text>
+
+  <!-- Walker -->
+  <rect x="260" y="50" width="180" height="80" class="box" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="350" y="70" text-anchor="middle" class="label">Walker</text>
+  <text x="350" y="92" text-anchor="middle" class="code">structuralType = "await"</text>
+  <text x="350" y="110" text-anchor="middle" class="code">→ AwaitStep record</text>
+
+  <!-- ResolvedStep -->
+  <rect x="500" y="50" width="200" height="80" class="box" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="600" y="70" text-anchor="middle" class="label">ResolvedStep (sealed)</text>
+  <text x="600" y="92" text-anchor="middle" class="code">AwaitStep(</text>
+  <text x="600" y="107" text-anchor="middle" class="code">  interventionName,</text>
+  <text x="600" y="122" text-anchor="middle" class="code">  description, context)</text>
+
+  <!-- Arrows row 1 -->
+  <path d="M 200 90 L 255 90" class="arrow"/>
+  <path d="M 440 90 L 495 90" class="arrow"/>
+
+  <!-- StructuralStepEvaluator -->
+  <rect x="200" y="180" width="320" height="90" class="box" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="360" y="200" text-anchor="middle" class="label">StructuralStepEvaluator.evaluateAwait()</text>
+  <text x="360" y="222" text-anchor="middle" class="code">1. Resolve ${var} in description + context</text>
+  <text x="360" y="237" text-anchor="middle" class="code">2. Extract timeout from decorators</text>
+  <text x="360" y="252" text-anchor="middle" class="code">3. Build WaitRequest → call provider</text>
+
+  <!-- Arrow down from ResolvedStep -->
+  <path d="M 600 130 L 600 165 L 520 165 L 520 175" class="arrow"/>
+
+  <!-- WaitProvider SPI -->
+  <rect x="200" y="310" width="160" height="70" class="box" fill="#fce7f3" stroke="#ec4899"/>
+  <text x="280" y="330" text-anchor="middle" class="label">WaitProvider (SPI)</text>
+  <text x="280" y="352" text-anchor="middle" class="code">await(WaitRequest)</text>
+  <text x="280" y="367" text-anchor="middle" class="code">→ WaitResult</text>
+
+  <!-- Arrow down to WaitProvider -->
+  <path d="M 360 270 L 360 295 L 280 295 L 280 305" class="arrow"/>
+
+  <!-- WaitResult outcomes -->
+  <rect x="420" y="310" width="280" height="90" class="box" fill="#f0f4ff" stroke="#6366f1"/>
+  <text x="560" y="330" text-anchor="middle" class="label">WaitResult (sealed)</text>
+  <text x="560" y="352" text-anchor="middle" class="code">Completed(payload) → Result.of()</text>
+  <text x="560" y="367" text-anchor="middle" class="code">TimedOut(name)     → Result.failed()</text>
+  <text x="560" y="382" text-anchor="middle" class="code">Cancelled(name)    → Result.failed()</text>
+
+  <!-- Arrow from WaitProvider to WaitResult -->
+  <path d="M 360 355 L 415 355" class="arrow"/>
+
+  <!-- PlaybookRunnerCore label -->
+  <rect x="20" y="180" width="150" height="50" class="box" fill="#ecfdf5" stroke="#10b981" stroke-dasharray="6 4"/>
+  <text x="95" y="200" text-anchor="middle" class="label">PlaybookRunnerCore</text>
+  <text x="95" y="216" text-anchor="middle" class="code">wires WaitProvider</text>
+
+  <!-- Arrow from runner to evaluator -->
+  <path d="M 170 205 L 195 205" class="arrow dashed"/>
+</svg>
