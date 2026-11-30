@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <style>
+    .label { font-weight: 600; fill: #1a1a2e; }
+    .outcome { font-size: 11; font-weight: 500; }
+    .header { font-size: 15; font-weight: 700; fill: #1a1a2e; }
+    .connector { stroke: #94a3b8; stroke-width: 1.5; fill: none; }
+    .node-bg { rx: 6; ry: 6; stroke-width: 1.5; }
+    .ok { fill: #ecfdf5; stroke: #059669; }
+    .fail { fill: #fef2f2; stroke: #dc2626; }
+    .recovered { fill: #eff6ff; stroke: #2563eb; }
+    .playbook { fill: #f8fafc; stroke: #94a3b8; }
+    .outcome-ok { fill: #059669; }
+    .outcome-fail { fill: #dc2626; }
+    .outcome-recovered { fill: #2563eb; }
+    .divider { stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 6,4; }
+  </style>
+
+  <!-- Divider -->
+  <line x1="350" y1="20" x2="350" y2="300" class="divider"/>
+
+  <!-- BEFORE -->
+  <text x="170" y="30" text-anchor="middle" class="header">Before</text>
+
+  <!-- playbook node -->
+  <rect x="80" y="50" width="180" height="30" class="node-bg playbook"/>
+  <text x="170" y="69" text-anchor="middle" class="label">playbook</text>
+
+  <!-- connectors -->
+  <path d="M 120 80 L 120 100" class="connector"/>
+  <path d="M 170 80 L 170 140" class="connector"/>
+  <path d="M 220 80 L 220 180" class="connector"/>
+
+  <!-- step-a EXECUTED -->
+  <rect x="50" y="100" width="140" height="28" class="node-bg ok"/>
+  <text x="80" y="118" class="label">step-a</text>
+  <text x="165" y="118" text-anchor="end" class="outcome outcome-ok">EXECUTED</text>
+
+  <!-- step-b FAILED -->
+  <rect x="100" y="140" width="140" height="28" class="node-bg fail"/>
+  <text x="130" y="158" class="label">step-b</text>
+  <text x="215" y="158" text-anchor="end" class="outcome outcome-fail">FAILED</text>
+
+  <!-- step-b EXECUTED -->
+  <rect x="100" y="180" width="140" height="28" class="node-bg ok"/>
+  <text x="130" y="198" class="label">step-b</text>
+  <text x="215" y="198" text-anchor="end" class="outcome outcome-ok">EXECUTED</text>
+
+  <!-- step-c EXECUTED -->
+  <rect x="150" y="220" width="140" height="28" class="node-bg ok"/>
+  <text x="180" y="238" class="label">step-c</text>
+  <text x="265" y="238" text-anchor="end" class="outcome outcome-ok">EXECUTED</text>
+
+  <!-- annotation -->
+  <text x="170" y="275" text-anchor="middle" font-size="11" fill="#64748b" font-style="italic">Two sibling nodes for one step</text>
+
+  <!-- AFTER -->
+  <text x="540" y="30" text-anchor="middle" class="header">After</text>
+
+  <!-- playbook node -->
+  <rect x="450" y="50" width="180" height="30" class="node-bg playbook"/>
+  <text x="540" y="69" text-anchor="middle" class="label">playbook</text>
+
+  <!-- connectors -->
+  <path d="M 490 80 L 490 100" class="connector"/>
+  <path d="M 540 80 L 540 140" class="connector"/>
+  <path d="M 590 80 L 590 230" class="connector"/>
+
+  <!-- step-a EXECUTED -->
+  <rect x="420" y="100" width="140" height="28" class="node-bg ok"/>
+  <text x="450" y="118" class="label">step-a</text>
+  <text x="535" y="118" text-anchor="end" class="outcome outcome-ok">EXECUTED</text>
+
+  <!-- step-b RECOVERED -->
+  <rect x="460" y="140" width="160" height="28" class="node-bg recovered"/>
+  <text x="490" y="158" class="label">step-b</text>
+  <text x="596" y="158" text-anchor="end" class="outcome outcome-recovered">RECOVERED</text>
+
+  <!-- connector to child -->
+  <path d="M 540 168 L 540 185" class="connector"/>
+
+  <!-- recovery-playbook child -->
+  <rect x="470" y="185" width="140" height="28" class="node-bg ok"/>
+  <text x="480" y="203" class="label" font-size="11">recovery-playbook</text>
+
+  <!-- step-c EXECUTED -->
+  <rect x="520" y="230" width="140" height="28" class="node-bg ok"/>
+  <text x="550" y="248" class="label">step-c</text>
+  <text x="635" y="248" text-anchor="end" class="outcome outcome-ok">EXECUTED</text>
+
+  <!-- annotation -->
+  <text x="540" y="285" text-anchor="middle" font-size="11" fill="#64748b" font-style="italic">Single RECOVERED node with sub-trace</text>
+</svg>
