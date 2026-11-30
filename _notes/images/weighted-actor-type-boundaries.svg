@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="310" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Weighted Actor Type Boundaries</text>
+
+  <!-- Actor type nodes -->
+  <rect x="40" y="60" width="120" height="50" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="100" y="82" text-anchor="middle" font-size="13" font-weight="600" fill="#1e40af">HUMAN</text>
+  <text x="100" y="98" text-anchor="middle" font-size="10" fill="#3b82f6">biological cognition</text>
+
+  <rect x="250" y="60" width="120" height="50" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="310" y="82" text-anchor="middle" font-size="13" font-weight="600" fill="#92400e">AGENT</text>
+  <text x="310" y="98" text-anchor="middle" font-size="10" fill="#b45309">statistical inference</text>
+
+  <rect x="460" y="60" width="120" height="50" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="520" y="82" text-anchor="middle" font-size="13" font-weight="600" fill="#3730a3">SYSTEM</text>
+  <text x="520" y="98" text-anchor="middle" font-size="10" fill="#4f46e5">procedural compliance</text>
+
+  <!-- Connection lines with weights -->
+  <!-- HUMAN-AGENT: strongest -->
+  <line x1="160" y1="85" x2="250" y2="85" stroke="#16a34a" stroke-width="3.5" stroke-dasharray="none"/>
+  <rect x="180" y="68" width="50" height="20" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="205" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">1.0</text>
+
+  <!-- HUMAN-SYSTEM: moderate -->
+  <path d="M100,110 Q100,180 520,110" fill="none" stroke="#ca8a04" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <rect x="275" y="148" width="50" height="20" rx="4" fill="#fef9c3" stroke="#ca8a04" stroke-width="1"/>
+  <text x="300" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#a16207">0.7</text>
+
+  <!-- AGENT-SYSTEM: weakest -->
+  <line x1="370" y1="85" x2="460" y2="85" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <rect x="390" y="68" width="50" height="20" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="415" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">0.3</text>
+
+  <!-- Formula box -->
+  <rect x="40" y="200" width="540" height="120" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="60" y="225" font-size="12" font-weight="600" fill="#475569">Formula</text>
+
+  <text x="60" y="248" font-size="12" fill="#334155" font-family="ui-monospace, monospace">actorTypeComponent = actorTypeDelta × strongestPairWeight(types)</text>
+
+  <text x="60" y="275" font-size="11" fill="#64748b">HUMAN + AGENT attestors:</text>
+  <text x="280" y="275" font-size="11" font-weight="600" fill="#15803d">0.02 × 1.0 = 0.020</text>
+
+  <text x="60" y="295" font-size="11" fill="#64748b">HUMAN + SYSTEM attestors:</text>
+  <text x="280" y="295" font-size="11" font-weight="600" fill="#a16207">0.02 × 0.7 = 0.014</text>
+
+  <text x="60" y="315" font-size="11" fill="#64748b">AGENT + SYSTEM attestors:</text>
+  <text x="280" y="315" font-size="11" font-weight="600" fill="#b91c1c">0.02 × 0.3 = 0.006</text>
+
+  <text x="470" y="275" font-size="10" fill="#94a3b8">(unchanged)</text>
+  <text x="470" y="295" font-size="10" fill="#94a3b8">(−30%)</text>
+  <text x="470" y="315" font-size="10" fill="#94a3b8">(−70%)</text>
+</svg>
