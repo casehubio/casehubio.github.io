@@ -19,7 +19,7 @@ This session addressed that: a `TrustObservabilityCollector` SPI that records pe
 
 The interesting design question wasn't "should we have metrics" — it was "where does the data come from." The anti-gaming pipeline produces two fundamentally different kinds of data:
 
-**Transient signals** — the independence factor computes same-unit share and decides whether to activate the cap on every trust computation. That ratio, that decision — they exist for the duration of `assessBatch()` and then they're gone. The `DefaultCrossUnitEvidenceAssessor` classifies evidence as DIVERSE, HOMOGENEOUS, or UNKNOWN, returns the result, and the classification metadata vanishes. If you want to know how often the cap fires, you need to catch that data as it flows past.
+**Transient signals** — the independence factor computes same-unit share and decides whether to activate the cap on every trust computation. That ratio, that decision — they exist for the duration of `assessBatch()` and then they're gone. The `DefaultEvidenceDiversityAssessor` classifies evidence as DIVERSE, HOMOGENEOUS, or UNKNOWN, returns the result, and the classification metadata vanishes. If you want to know how often the cap fires, you need to catch that data as it flows past.
 
 **Persisted signals** — credibility flags like `COLLUSION_SUSPECT` are already stored on attestations in the ledger. They're queryable right now. `SELECT credibility_flag, COUNT(*) FROM attestation WHERE tenancy_id = ? GROUP BY credibility_flag` gives you the distribution without any new recording infrastructure.
 
@@ -35,7 +35,7 @@ Two signal types, both sealed records implementing `TrustObservabilitySignal`:
 
 **`IndependenceSignal`** — recorded by `IndependenceAwareRelevanceFactor` after `assessBatch()`. Carries same-unit count, cross-unit count, same-unit share (the ratio), whether the cap activated, and the applied weight. Also carries `capabilityTag` and `trustDimension` from the `AttestationRelevanceContext` — the snapshot aggregation doesn't break down by capability yet, but the data is there for when it's needed.
 
-**`DiversitySignal`** — recorded by `DefaultCrossUnitEvidenceAssessor` after `assess()`. Wraps the existing `CrossUnitEvidenceAssessment` record rather than duplicating its fields. The reviewer caught that duplication in the first draft of the spec — a type that carries sameUnitCount, crossUnitCount, unknownCount, and level when an identical record already exists in the API is a code smell even at the design stage.
+**`DiversitySignal`** — recorded by `DefaultEvidenceDiversityAssessor` after `assess()`. Wraps the existing `EvidenceDiversityAssessment` record rather than duplicating its fields. The reviewer caught that duplication in the first draft of the spec — a type that carries sameUnitCount, crossUnitCount, unknownCount, and level when an identical record already exists in the API is a code smell even at the design stage.
 
 The collector SPI (`TrustObservabilityCollector`) follows the CDI ladder that every other eidos SPI uses: NoOp POJO in eidos-core, `@Produces @DefaultBean` in `EidosCoreProducer`, `@Alternative @Priority(1)` in-memory implementation in persistence-memory. The in-memory implementation uses `AtomicLong` and `DoubleAdder` accumulators keyed by tenancy and agent — counters grow monotonically, no windowing, no TTL. Standard Prometheus pattern where the dashboard computes rates from counter deltas.
 

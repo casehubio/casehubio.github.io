@@ -42,7 +42,7 @@ The input is `List<Map<String, Object>>` — raw attestation snapshots with no d
 
 Building the assessor surfaced a refactoring opportunity. Both `OrgProximityRelevanceFactor` and `IndependenceAwareRelevanceFactor` had their own private `extractDistance()` methods — identical logic for reading `org-distance` from a snapshot map. And `OrgProximityRelevanceFactor` owned the `SNAPSHOT_KEY` constant that `OrgDistanceAttestationEnricher` referenced.
 
-We extracted `OrgDistanceUtil` as a shared utility in `org-runtime`. One method, one constant, three consumers. The kind of cleanup that only becomes obvious when a third user of the same logic arrives.
+We extracted `SnapshotExtractionUtil` as a shared utility in `org-runtime`. One method, one constant, three consumers. The kind of cleanup that only becomes obvious when a third user of the same logic arrives.
 
 ## Where This Sits
 

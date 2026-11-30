@@ -17,7 +17,7 @@ This session closes that loop.
 
 ## The Dependency Problem
 
-The obvious integration point is `TrustScoreComputationService.runComputation()` in ledger — the per-actor loop where trust scores are computed and attestation data is available. But eidos depends on ledger, not the reverse. Ledger can't import `CrossUnitEvidenceAssessor` or `DiversityAssessmentSource` without creating a circular dependency.
+The obvious integration point is `TrustScoreComputationService.runComputation()` in ledger — the per-actor loop where trust scores are computed and attestation data is available. But eidos depends on ledger, not the reverse. Ledger can't import `EvidenceDiversityAssessor` or `DiversityAssessmentSource` without creating a circular dependency.
 
 The existing precedent was clear: eidos already implements ledger SPIs via CDI. `OrgProximityRelevanceFactor` implements `AttestationRelevanceFactor`. `OrgDistanceAttestationEnricher` implements `LedgerAttestationEnricher`. The pattern is "ledger defines the extension point, eidos provides the implementation, CDI wires them."
 

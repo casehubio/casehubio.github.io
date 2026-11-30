@@ -39,7 +39,7 @@ That last choice matters. I initially had a configured `maxExpectedDistance` def
 
 ## Distinct Units Need Identity, Not Distance
 
-Here's where I had to look more carefully at what data was available. The `CrossUnitEvidenceAssessor` already counted same-unit vs cross-unit attestations, but that's a binary partition based on org-distance (1 = same, >1 = different). It couldn't tell you how many *distinct* units were represented. Five cross-unit attestations could come from one sibling unit or five different units — both are "cross-unit count = 5."
+Here's where I had to look more carefully at what data was available. The `EvidenceDiversityAssessor` already counted same-unit vs cross-unit attestations, but that's a binary partition based on org-distance (1 = same, >1 = different). It couldn't tell you how many *distinct* units were represented. Five cross-unit attestations could come from one sibling unit or five different units — both are "cross-unit count = 5."
 
 To count distinct units, the assessor needs to know *which* unit each attestor belongs to. Org-distance alone doesn't carry that information. The fix: `OrgDistanceAttestationEnricher` now also writes `attestor-unit-ids` — the org units the attestor belongs to — into the attestation's relevance snapshot. The assessor collects these into a set and counts the distinct values.
 
@@ -63,4 +63,4 @@ The `EngineAwareAgentSelector` (when it exists) passes `diversityBonus = 0.0` �
 
 ## What's Next
 
-Two tracking issues filed: #282 for actor type variety (human/agent/service as a diversity dimension — deferred because it needs a new enricher) and #283 for wiring `CrossUnitEvidenceAssessor` into the trust computation pipeline (the caller that populates `DiversityAssessmentSource`). The bonus infrastructure is in place; it activates when the pipeline wiring lands.
+Two tracking issues filed: #282 for actor type variety (human/agent/service as a diversity dimension — deferred because it needs a new enricher) and #283 for wiring `EvidenceDiversityAssessor` into the trust computation pipeline (the caller that populates `DiversityAssessmentSource`). The bonus infrastructure is in place; it activates when the pipeline wiring lands.
