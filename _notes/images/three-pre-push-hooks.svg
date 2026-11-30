@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Three pre-push hooks, one of which git never calls</title>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="760" height="330" fill="#ffffff"/>
+
+  <!-- the path git actually takes -->
+  <rect x="20" y="40" width="130" height="60" rx="8" fill="#e2e8f0" stroke="#475569"/>
+  <text x="85" y="75" text-anchor="middle" fill="#0f172a">git push</text>
+
+  <line x1="150" y1="70" x2="208" y2="70" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="210" y="25" width="230" height="90" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="325" y="52" text-anchor="middle" font-weight="bold" fill="#0f172a">Managed secrets hook</text>
+  <text x="325" y="74" text-anchor="middle" fill="#1e293b">core.hooksPath points here</text>
+  <text x="325" y="96" text-anchor="middle" fill="#1e293b">scans, then chains onward</text>
+
+  <line x1="440" y1="70" x2="498" y2="70" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="469" y="60" text-anchor="middle" font-size="12" fill="#475569">chain</text>
+
+  <rect x="500" y="25" width="240" height="90" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="620" y="52" text-anchor="middle" font-weight="bold" fill="#0f172a">Scope scan</text>
+  <text x="620" y="74" text-anchor="middle" font-size="12" fill="#1e293b">~/.config/git/hooks/pre-push</text>
+  <text x="620" y="98" text-anchor="middle" font-weight="bold" fill="#b91c1c">exit 1: the real refusal</text>
+
+  <text x="620" y="140" text-anchor="middle" font-size="12" fill="#475569">diff touches .github/ and .gitignore</text>
+
+  <!-- the hook that was blamed -->
+  <rect x="210" y="205" width="230" height="90" rx="8" fill="#f8fafc" stroke="#64748b" stroke-dasharray="6 4"/>
+  <text x="325" y="232" text-anchor="middle" font-weight="bold" fill="#0f172a">Repository hook</text>
+  <text x="325" y="254" text-anchor="middle" font-size="12" fill="#1e293b">.githooks/pre-push (tracked)</text>
+  <text x="325" y="276" text-anchor="middle" fill="#1e293b">asks for a squash, exits 1</text>
+
+  <line x1="85" y1="100" x2="85" y2="250" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="85" y1="250" x2="208" y2="250" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="146" y="240" text-anchor="middle" font-size="12" fill="#64748b">never called</text>
+
+  <text x="500" y="245" fill="#0f172a" font-weight="bold">The one we blamed.</text>
+  <text x="500" y="267" font-size="12" fill="#475569">Nothing points git at .githooks,</text>
+  <text x="500" y="285" font-size="12" fill="#475569">so this file is dead code.</text>
+</svg>
