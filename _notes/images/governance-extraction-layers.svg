@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <rect width="680" height="320" fill="#fafaf9" rx="8"/>
+  <text x="340" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">Composable Governance Extraction</text>
+
+  <!-- Baseline layer -->
+  <rect x="20" y="220" width="640" height="80" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="40" y="248" font-weight="700" fill="#14532d" font-size="13">BASELINE — NLP_DETECT (always on)</text>
+  <text x="40" y="268" fill="#475569" font-size="11">Watches persisted prose for governance acts — declared or implicit.</text>
+  <text x="40" y="286" fill="#475569" font-size="11">Consistency layer against the durable record. Catches what the structured path missed.</text>
+
+  <!-- Composable layers -->
+  <rect x="20" y="44" width="200" height="160" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="120" y="68" text-anchor="middle" font-weight="600" fill="#1e3a5f" font-size="12">MCP_STRUCTURED</text>
+  <line x1="40" y1="78" x2="200" y2="78" stroke="#3b82f6" stroke-width="0.5" stroke-dasharray="4"/>
+  <text x="40" y="96" fill="#475569" font-size="11">Agent declares</text>
+  <text x="40" y="112" fill="#475569" font-size="11">governance act via</text>
+  <text x="40" y="128" fill="#475569" font-size="11">MCP parameters</text>
+  <text x="40" y="152" fill="#64748b" font-size="10" font-style="italic">Deterministic</text>
+  <text x="40" y="166" fill="#64748b" font-size="10" font-style="italic">templateScore = 1.0</text>
+  <text x="40" y="188" fill="#94a3b8" font-size="10">Agent-to-agent channels</text>
+
+  <rect x="240" y="44" width="200" height="160" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="340" y="68" text-anchor="middle" font-weight="600" fill="#78350f" font-size="12">CORPUS_MATCH</text>
+  <line x1="260" y1="78" x2="420" y2="78" stroke="#f59e0b" stroke-width="0.5" stroke-dasharray="4"/>
+  <text x="260" y="96" fill="#475569" font-size="11">Pre-generated</text>
+  <text x="260" y="112" fill="#475569" font-size="11">variation corpus</text>
+  <text x="260" y="128" fill="#475569" font-size="11">committed to source</text>
+  <text x="260" y="152" fill="#64748b" font-size="10" font-style="italic">Deterministic regex</text>
+  <text x="260" y="166" fill="#64748b" font-size="10" font-style="italic">No inference cost</text>
+  <text x="260" y="188" fill="#94a3b8" font-size="10">Raises baseline confidence</text>
+
+  <rect x="460" y="44" width="200" height="160" rx="6" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="560" y="68" text-anchor="middle" font-weight="600" fill="#581c87" font-size="12">NLP_AUDIT</text>
+  <line x1="480" y1="78" x2="640" y2="78" stroke="#a855f7" stroke-width="0.5" stroke-dasharray="4"/>
+  <text x="480" y="96" fill="#475569" font-size="11">Verifies structured</text>
+  <text x="480" y="112" fill="#475569" font-size="11">declaration matches</text>
+  <text x="480" y="128" fill="#475569" font-size="11">the prose content</text>
+  <text x="480" y="152" fill="#64748b" font-size="10" font-style="italic">Flags mismatches</text>
+  <text x="480" y="166" fill="#64748b" font-size="10" font-style="italic">Claim vs evidence</text>
+  <text x="480" y="188" fill="#94a3b8" font-size="10">High-stakes compliance</text>
+</svg>
