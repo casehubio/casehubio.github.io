@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif">
+  <style>
+    .title { font-size: 14px; font-weight: 600; fill: #1a1a2e; }
+    .label { font-size: 12px; fill: #1a1a2e; }
+    .sublabel { font-size: 10px; fill: #666; }
+    .pct { font-size: 11px; font-weight: 600; }
+    .good { fill: #2d6a4f; }
+    .warn { fill: #bc6c25; }
+    .bad { fill: #ae2012; }
+    .arrow { stroke: #555; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    .box { rx: 6; ry: 6; stroke-width: 1.5; }
+    .tracker-box { fill: #d8f3dc; stroke: #2d6a4f; }
+    .cmd-box { fill: #fde8e0; stroke: #ae2012; }
+    .cascade-box { fill: #fff3cd; stroke: #bc6c25; }
+    .physics-box { fill: #e8f4f8; stroke: #457b9d; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#555"/>
+    </marker>
+  </defs>
+
+  <text x="360" y="28" text-anchor="middle" class="title">Two Paths Through the EmulatedGame — Same Physics, Different Input Coverage</text>
+
+  <!-- Physics Engine (shared) -->
+  <rect x="260" y="50" width="200" height="50" class="box physics-box"/>
+  <text x="360" y="72" text-anchor="middle" class="label">EmulatedGame Physics</text>
+  <text x="360" y="87" text-anchor="middle" class="sublabel">movement, combat, production queues</text>
+
+  <!-- Split -->
+  <line x1="310" y1="100" x2="160" y2="140" class="arrow"/>
+  <line x1="410" y1="100" x2="560" y2="140" class="arrow"/>
+
+  <!-- Tracker path -->
+  <rect x="60" y="140" width="200" height="50" class="box tracker-box"/>
+  <text x="160" y="162" text-anchor="middle" class="label">Tracker Events</text>
+  <text x="160" y="177" text-anchor="middle" class="sublabel">100% production coverage</text>
+
+  <!-- CmdEvent path -->
+  <rect x="460" y="140" width="200" height="50" class="box cmd-box"/>
+  <text x="560" y="162" text-anchor="middle" class="label">CmdEvent Extraction</text>
+  <text x="560" y="177" text-anchor="middle" class="sublabel">~43% production coverage</text>
+
+  <!-- Tracker results -->
+  <rect x="60" y="220" width="200" height="70" class="box tracker-box"/>
+  <text x="160" y="242" text-anchor="middle" class="label">Accuracy at 5 minutes</text>
+  <text x="160" y="262" text-anchor="middle" class="pct good">Units: ~100%</text>
+  <text x="160" y="278" text-anchor="middle" class="pct good">Buildings: ~100%</text>
+  <line x1="160" y1="190" x2="160" y2="220" class="arrow"/>
+
+  <!-- CmdEvent cascade -->
+  <rect x="410" y="220" width="130" height="45" class="box cmd-box"/>
+  <text x="475" y="240" text-anchor="middle" class="label">Buildings missed</text>
+  <text x="475" y="255" text-anchor="middle" class="pct bad">15-28% accuracy</text>
+  <line x1="560" y1="190" x2="475" y2="220" class="arrow"/>
+
+  <rect x="560" y="220" width="130" height="45" class="box cascade-box"/>
+  <text x="625" y="240" text-anchor="middle" class="label">Workers missed</text>
+  <text x="625" y="255" text-anchor="middle" class="pct warn">47-55% accuracy</text>
+  <line x1="560" y1="190" x2="625" y2="220" class="arrow"/>
+
+  <!-- Cascade arrows -->
+  <line x1="475" y1="265" x2="475" y2="300" class="arrow"/>
+  <line x1="475" y1="265" x2="560" y2="300" class="arrow"/>
+
+  <rect x="400" y="300" width="150" height="45" class="box cascade-box"/>
+  <text x="475" y="320" text-anchor="middle" class="label">No production</text>
+  <text x="475" y="335" text-anchor="middle" class="sublabel">missing buildings can't train</text>
+
+  <rect x="530" y="300" width="150" height="45" class="box cascade-box"/>
+  <text x="605" y="320" text-anchor="middle" class="label">No gas income</text>
+  <text x="605" y="335" text-anchor="middle" class="sublabel">missing refineries = no vespene</text>
+
+  <!-- Bottom summary -->
+  <rect x="60" y="370" width="200" height="35" class="box tracker-box"/>
+  <text x="160" y="393" text-anchor="middle" class="pct good">Physics: verified ✓</text>
+
+  <rect x="460" y="370" width="200" height="35" class="box cmd-box"/>
+  <text x="560" y="393" text-anchor="middle" class="pct bad">Gap: input, not physics</text>
+
+  <line x1="160" y1="290" x2="160" y2="370" class="arrow"/>
+  <line x1="540" y1="345" x2="540" y2="370" class="arrow"/>
+</svg>
