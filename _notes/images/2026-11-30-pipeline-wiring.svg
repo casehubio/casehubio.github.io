@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="420" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">Trust Computation Pipeline — Diversity Assessment Wiring</text>
+
+  <!-- Ledger box -->
+  <rect x="30" y="55" width="320" height="310" rx="6" fill="#f0f9ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="190" y="78" text-anchor="middle" font-size="12" font-weight="600" fill="#1e40af">casehub-ledger</text>
+
+  <!-- TrustScoreComputationService -->
+  <rect x="50" y="95" width="280" height="250" rx="4" fill="white" stroke="#93c5fd" stroke-width="1"/>
+  <text x="190" y="115" text-anchor="middle" font-size="11" font-weight="500" fill="#1e40af">TrustScoreComputationService</text>
+
+  <!-- Per-actor loop -->
+  <rect x="65" y="130" width="250" height="200" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="190" y="150" text-anchor="middle" font-size="10" fill="#6b7280">for each actor</text>
+
+  <!-- computeForActor -->
+  <rect x="85" y="165" width="210" height="36" rx="4" fill="white" stroke="#93c5fd" stroke-width="1"/>
+  <text x="190" y="187" text-anchor="middle" font-size="10" fill="#374151">computeForActor(actorId, ...)</text>
+
+  <!-- NEW: callback -->
+  <rect x="85" y="220" width="210" height="36" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="190" y="237" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">callback.afterActorComputation()</text>
+  <text x="300" y="246" font-size="8" fill="#2563eb" font-weight="600">NEW</text>
+
+  <!-- Arrow from compute to callback -->
+  <line x1="190" y1="201" x2="190" y2="218" stroke="#374151" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- TrustComputationCallback SPI label -->
+  <rect x="85" y="275" width="210" height="28" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="190" y="293" text-anchor="middle" font-size="9" fill="#64748b">TrustComputationCallback SPI (ledger-api)</text>
+
+  <!-- Arrow from callback box to SPI -->
+  <line x1="190" y1="256" x2="190" y2="273" stroke="#374151" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrow)"/>
+
+  <!-- Eidos box -->
+  <rect x="380" y="55" width="320" height="310" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+  <text x="540" y="78" text-anchor="middle" font-size="12" font-weight="600" fill="#166534">casehub-eidos (org-runtime)</text>
+
+  <!-- DiversityAssessmentTrustCallback -->
+  <rect x="400" y="95" width="280" height="80" rx="4" fill="white" stroke="#86efac" stroke-width="1.5"/>
+  <text x="540" y="115" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">DiversityAssessmentTrustCallback</text>
+  <text x="540" y="132" text-anchor="middle" font-size="9" fill="#6b7280">implements TrustComputationCallback</text>
+  <text x="540" y="148" text-anchor="middle" font-size="9" fill="#6b7280">parse snapshots → assess → record</text>
+  <text x="540" y="164" text-anchor="middle" font-size="8" fill="#166534" font-weight="600">NEW</text>
+
+  <!-- CrossUnitEvidenceAssessor -->
+  <rect x="400" y="200" width="130" height="50" rx="4" fill="white" stroke="#86efac" stroke-width="1"/>
+  <text x="465" y="222" text-anchor="middle" font-size="9" fill="#374151">CrossUnit</text>
+  <text x="465" y="234" text-anchor="middle" font-size="9" fill="#374151">EvidenceAssessor</text>
+  <text x="465" y="246" text-anchor="middle" font-size="8" fill="#6b7280">.assess()</text>
+
+  <!-- DiversityAssessmentSource -->
+  <rect x="550" y="200" width="130" height="50" rx="4" fill="white" stroke="#86efac" stroke-width="1"/>
+  <text x="615" y="222" text-anchor="middle" font-size="9" fill="#374151">Diversity</text>
+  <text x="615" y="234" text-anchor="middle" font-size="9" fill="#374151">AssessmentSource</text>
+  <text x="615" y="246" text-anchor="middle" font-size="8" fill="#6b7280">.record()</text>
+
+  <!-- Arrow from callback to assessor -->
+  <line x1="470" y1="175" x2="465" y2="198" stroke="#374151" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Arrow from callback to source -->
+  <line x1="560" y1="175" x2="615" y2="198" stroke="#374151" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- SimpleAgentSelector -->
+  <rect x="430" y="285" width="230" height="60" rx="4" fill="#dcfce7" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="545" y="308" text-anchor="middle" font-size="10" font-weight="500" fill="#166534">SimpleAgentSelector</text>
+  <text x="545" y="323" text-anchor="middle" font-size="9" fill="#6b7280">queries DiversityAssessmentSource</text>
+  <text x="545" y="336" text-anchor="middle" font-size="9" fill="#6b7280">→ diversity bonus at selection time</text>
+
+  <!-- Arrow from source to selector -->
+  <line x1="615" y1="250" x2="580" y2="283" stroke="#374151" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrow)"/>
+
+  <!-- Cross-repo arrow -->
+  <line x1="315" y1="238" x2="398" y2="135" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="348" y="175" font-size="9" fill="#2563eb" font-weight="500" transform="rotate(-28 348 175)">CDI discovery</text>
+
+  <!-- Legend -->
+  <rect x="30" y="385" width="660" height="25" rx="4" fill="white" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="45" y="393" width="12" height="10" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+  <text x="62" y="402" font-size="9" fill="#374151">New in this session</text>
+  <line x1="180" y1="398" x2="210" y2="398" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="218" y="402" font-size="9" fill="#374151">Cross-repo SPI bridge</text>
+  <line x1="360" y1="398" x2="390" y2="398" stroke="#374151" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="398" y="402" font-size="9" fill="#374151">Data flow (read path)</text>
+</svg>
