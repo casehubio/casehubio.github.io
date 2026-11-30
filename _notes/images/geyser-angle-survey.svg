@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#666"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="400" fill="#fafafa" rx="4"/>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Geyser Angular Separation — Why Walk Collision Can't Happen</text>
+
+  <!-- LEFT PANEL: Close-angle map (Mothership LE, 29.7°) -->
+  <text x="180" y="55" text-anchor="middle" font-size="12" font-weight="600" fill="#555">Mothership LE (29.7°)</text>
+  <text x="180" y="70" text-anchor="middle" font-size="10" fill="#888">Tightest angle in 51-map survey</text>
+
+  <!-- TH -->
+  <rect x="155" y="280" width="50" height="50" rx="4" fill="#4a90d9" stroke="#3a7bc8" stroke-width="1.5"/>
+  <text x="180" y="310" text-anchor="middle" font-size="10" fill="white" font-weight="600">TH</text>
+
+  <!-- Geyser 1 (upper-left) -->
+  <rect x="118" y="108" width="30" height="22" rx="3" fill="#2ecc71" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="133" y="123" text-anchor="middle" font-size="8" fill="white" font-weight="600">G1</text>
+
+  <!-- Geyser 2 (upper-right) -->
+  <rect x="168" y="98" width="30" height="22" rx="3" fill="#2ecc71" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="183" y="113" text-anchor="middle" font-size="8" fill="white" font-weight="600">G2</text>
+
+  <!-- Walk paths (dashed) -->
+  <line x1="175" y1="280" x2="133" y2="130" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.7"/>
+  <line x1="185" y1="280" x2="183" y2="120" stroke="#3498db" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.7"/>
+
+  <!-- Midpoint markers -->
+  <circle cx="154" cy="205" r="4" fill="#e74c3c" opacity="0.8"/>
+  <circle cx="184" cy="200" r="4" fill="#3498db" opacity="0.8"/>
+
+  <!-- Midpoint separation line -->
+  <line x1="154" y1="205" x2="184" y2="200" stroke="#f39c12" stroke-width="2"/>
+  <text x="193" y="196" font-size="9" fill="#f39c12" font-weight="600">≈2.0u</text>
+
+  <!-- Angle arc -->
+  <path d="M 175,260 A 20,20 0 0,0 165,260" fill="none" stroke="#888" stroke-width="1"/>
+  <text x="160" y="258" font-size="8" fill="#888">29.7°</text>
+
+  <!-- Distance labels -->
+  <text x="115" y="215" font-size="8" fill="#e74c3c" transform="rotate(-65, 115, 215)">~7.5u</text>
+  <text x="193" y="210" font-size="8" fill="#3498db" transform="rotate(-80, 193, 210)">~7.5u</text>
+
+  <!-- Inter-geyser distance -->
+  <line x1="148" y1="115" x2="168" y2="109" stroke="#888" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="145" y="99" font-size="8" fill="#888">4.0u</text>
+
+  <!-- Collision diameter reference -->
+  <rect x="80" y="340" width="200" height="45" rx="4" fill="white" stroke="#ddd" stroke-width="1"/>
+  <circle cx="105" cy="362" r="10" fill="none" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="105" y="365" text-anchor="middle" font-size="7" fill="#e74c3c">1.5u</text>
+  <text x="125" y="358" font-size="9" fill="#666">Collision diameter: 1.5u</text>
+  <text x="125" y="372" font-size="9" fill="#666">Path separation: ≈2.0u</text>
+  <text x="125" y="380" font-size="8" fill="#27ae60" font-weight="600">→ No collision possible</text>
+
+  <!-- DIVIDER -->
+  <line x1="360" y1="45" x2="360" y2="390" stroke="#ddd" stroke-width="1"/>
+
+  <!-- RIGHT PANEL: Distribution -->
+  <text x="540" y="55" text-anchor="middle" font-size="12" font-weight="600" fill="#555">Angular Separation Distribution</text>
+  <text x="540" y="70" text-anchor="middle" font-size="10" fill="#888">744 replays · 51 maps · 1488 base pairs</text>
+
+  <!-- Histogram axes -->
+  <line x1="400" y1="310" x2="680" y2="310" stroke="#999" stroke-width="1"/>
+  <line x1="400" y1="90" x2="400" y2="310" stroke="#999" stroke-width="1"/>
+
+  <!-- Y-axis label -->
+  <text x="385" y="200" text-anchor="middle" font-size="9" fill="#888" transform="rotate(-90, 385, 200)">Base pairs</text>
+
+  <!-- X-axis label -->
+  <text x="540" y="330" text-anchor="middle" font-size="9" fill="#888">Angular separation (degrees)</text>
+
+  <!-- Histogram bars -->
+  <!-- 25-35°: ~26 pairs -->
+  <rect x="410" y="285" width="30" height="25" fill="#e74c3c" opacity="0.7" rx="1"/>
+  <text x="425" y="300" text-anchor="middle" font-size="7" fill="white">26</text>
+
+  <!-- 35-40°: ~208 pairs -->
+  <rect x="445" y="128" width="30" height="182" fill="#e74c3c" opacity="0.5" rx="1"/>
+  <text x="460" y="150" text-anchor="middle" font-size="7" fill="white">208</text>
+
+  <!-- 40-45°: ~194 pairs -->
+  <rect x="480" y="145" width="30" height="165" fill="#f39c12" opacity="0.5" rx="1"/>
+  <text x="495" y="165" text-anchor="middle" font-size="7" fill="white">194</text>
+
+  <!-- 130-145°: ~710 pairs -->
+  <rect x="550" y="90" width="30" height="220" fill="#2ecc71" opacity="0.5" rx="1"/>
+  <text x="565" y="115" text-anchor="middle" font-size="7" fill="white">710</text>
+
+  <!-- 145-165°: ~350 pairs -->
+  <rect x="585" y="170" width="30" height="140" fill="#2ecc71" opacity="0.5" rx="1"/>
+  <text x="600" y="195" text-anchor="middle" font-size="7" fill="white">350</text>
+
+  <!-- X-axis tick labels -->
+  <text x="425" y="322" text-anchor="middle" font-size="8" fill="#888">30°</text>
+  <text x="460" y="322" text-anchor="middle" font-size="8" fill="#888">37°</text>
+  <text x="495" y="322" text-anchor="middle" font-size="8" fill="#888">44°</text>
+  <text x="565" y="322" text-anchor="middle" font-size="8" fill="#888">143°</text>
+  <text x="600" y="322" text-anchor="middle" font-size="8" fill="#888">148°</text>
+
+  <!-- 40° threshold line -->
+  <line x1="478" y1="90" x2="478" y2="310" stroke="#e74c3c" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="478" y="85" text-anchor="middle" font-size="8" fill="#e74c3c">40° threshold</text>
+
+  <!-- Legend -->
+  <rect x="620" y="90" width="8" height="8" fill="#e74c3c" opacity="0.6" rx="1"/>
+  <text x="632" y="98" font-size="8" fill="#666">Close angle</text>
+  <rect x="620" y="105" width="8" height="8" fill="#2ecc71" opacity="0.5" rx="1"/>
+  <text x="632" y="113" font-size="8" fill="#666">Wide angle</text>
+
+  <!-- Summary box -->
+  <rect x="400" y="345" width="280" height="45" rx="4" fill="white" stroke="#ddd" stroke-width="1"/>
+  <text x="410" y="362" font-size="9" fill="#666">Close-angle maps (<40°): 8 / 51 (15.7%)</text>
+  <text x="410" y="378" font-size="9" fill="#666">Min walk path separation: ≈2.0u > 1.5u collision ∅</text>
+</svg>
