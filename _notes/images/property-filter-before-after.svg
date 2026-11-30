@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 380" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <style>
+    .label { font-size: 12px; fill: #555; }
+    .title { font-size: 14px; font-weight: 600; }
+    .code { font-family: 'SF Mono', 'Menlo', monospace; font-size: 11px; fill: #333; }
+    .box { fill: #f8f9fa; stroke: #dee2e6; stroke-width: 1.5; rx: 6; }
+    .box-bad { fill: #fff5f5; stroke: #ffa8a8; stroke-width: 1.5; rx: 6; }
+    .box-good { fill: #f0faf0; stroke: #8bc48b; stroke-width: 1.5; rx: 6; }
+    .arrow { fill: none; stroke: #999; stroke-width: 1.5; marker-end: url(#arr); }
+    .dim { fill: #999; font-size: 11px; }
+    .accent-bad { fill: #e03131; font-size: 11px; font-weight: 600; }
+    .accent-good { fill: #2d8a4e; font-size: 11px; font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#999"/>
+    </marker>
+  </defs>
+
+  <!-- BEFORE -->
+  <text x="370" y="24" text-anchor="middle" class="title" style="fill: #e03131;">Before: limit applies before filter</text>
+
+  <rect x="20" y="40" width="160" height="60" class="box"/>
+  <text x="100" y="62" text-anchor="middle" class="code">MindMapQuery</text>
+  <text x="100" y="78" text-anchor="middle" class="code">.withType(COGNITIVE)</text>
+
+  <line x1="180" y1="70" x2="230" y2="70" class="arrow"/>
+  <text x="205" y="62" text-anchor="middle" class="dim">SQL</text>
+
+  <rect x="230" y="40" width="130" height="60" class="box"/>
+  <text x="295" y="62" text-anchor="middle" class="code">Store returns</text>
+  <text x="295" y="78" text-anchor="middle" class="code">2000 nodes</text>
+
+  <line x1="360" y1="70" x2="400" y2="70" class="arrow"/>
+  <text x="380" y="62" text-anchor="middle" class="dim">Java</text>
+
+  <rect x="400" y="40" width="180" height="60" class="box-bad"/>
+  <text x="490" y="58" text-anchor="middle" class="code">.filter(cognitiveKind)</text>
+  <text x="490" y="74" text-anchor="middle" class="code">.filter(agent-id)</text>
+  <text x="490" y="90" text-anchor="middle" class="accent-bad">post-query in memory</text>
+
+  <line x1="580" y1="70" x2="620" y2="70" class="arrow"/>
+
+  <rect x="620" y="50" width="100" height="40" class="box"/>
+  <text x="670" y="74" text-anchor="middle" class="code">~15 results</text>
+
+  <text x="490" y="120" text-anchor="middle" class="accent-bad">limit truncated before filtering — nodes silently lost</text>
+
+  <!-- Divider -->
+  <line x1="20" y1="145" x2="720" y2="145" stroke="#dee2e6" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- AFTER -->
+  <text x="370" y="175" text-anchor="middle" class="title" style="fill: #2d8a4e;">After: filter applies inside the query</text>
+
+  <rect x="20" y="190" width="280" height="80" class="box-good"/>
+  <text x="160" y="212" text-anchor="middle" class="code">MindMapQuery</text>
+  <text x="160" y="228" text-anchor="middle" class="code">.withType(COGNITIVE)</text>
+  <text x="160" y="244" text-anchor="middle" class="code">.withPropertyFilter("cognitiveKind", ...)</text>
+  <text x="160" y="260" text-anchor="middle" class="code">.withPropertyFilter("agent-id", ...)</text>
+
+  <line x1="300" y1="230" x2="370" y2="230" class="arrow"/>
+  <text x="335" y="222" text-anchor="middle" class="dim">SQL</text>
+  <text x="335" y="246" text-anchor="middle" class="dim">json_extract</text>
+
+  <rect x="370" y="210" width="150" height="40" class="box-good"/>
+  <text x="445" y="234" text-anchor="middle" class="code">Store returns</text>
+  <text x="445" y="248" text-anchor="middle" class="accent-good">only matches</text>
+
+  <line x1="520" y1="230" x2="570" y2="230" class="arrow"/>
+
+  <rect x="570" y="210" width="130" height="40" class="box-good"/>
+  <text x="635" y="234" text-anchor="middle" class="code">15 results</text>
+
+  <text x="445" y="275" text-anchor="middle" class="accent-good">limit applies to filtered results — no data loss</text>
+
+  <!-- Two predicates -->
+  <line x1="20" y1="300" x2="720" y2="300" stroke="#dee2e6" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <text x="20" y="325" class="title" style="fill: #333;">Two predicates</text>
+  <rect x="20" y="335" width="340" height="35" class="box-good"/>
+  <text x="190" y="357" text-anchor="middle" class="code">withPropertyFilter(key, value)  → exact match</text>
+  <rect x="380" y="335" width="340" height="35" class="box-good"/>
+  <text x="550" y="357" text-anchor="middle" class="code">withRequiredProperty(key)  → key must exist</text>
+</svg>
