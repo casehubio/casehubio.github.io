@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <!-- Background -->
+  <rect width="720" height="420" fill="#fafafa" rx="4"/>
+
+  <!-- BEFORE column -->
+  <text x="180" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#555">Before</text>
+  <line x1="180" y1="34" x2="180" y2="38" stroke="#ccc"/>
+
+  <!-- dispatch box -->
+  <rect x="80" y="50" width="200" height="36" rx="4" fill="#e3f2fd" stroke="#1976d2"/>
+  <text x="180" y="73" text-anchor="middle" fill="#1976d2" font-weight="600">dispatch()</text>
+
+  <!-- persist -->
+  <rect x="80" y="100" width="200" height="36" rx="4" fill="#fff" stroke="#888"/>
+  <text x="180" y="123" text-anchor="middle" fill="#333">persist message</text>
+  <line x1="180" y1="86" x2="180" y2="100" stroke="#888" marker-end="url(#arrow)"/>
+
+  <!-- ledger write -->
+  <rect x="80" y="150" width="200" height="36" rx="4" fill="#fff" stroke="#888"/>
+  <text x="180" y="173" text-anchor="middle" fill="#333">ledger write</text>
+  <line x1="180" y1="136" x2="180" y2="150" stroke="#888" marker-end="url(#arrow)"/>
+
+  <!-- observer dispatch -->
+  <rect x="80" y="200" width="200" height="36" rx="4" fill="#fff" stroke="#888"/>
+  <text x="180" y="223" text-anchor="middle" fill="#333">observer dispatch</text>
+  <line x1="180" y1="186" x2="180" y2="200" stroke="#888" marker-end="url(#arrow)"/>
+
+  <!-- matching observer (separate tx) -->
+  <rect x="60" y="260" width="240" height="50" rx="4" fill="#fff3e0" stroke="#e65100" stroke-dasharray="6,3"/>
+  <text x="180" y="280" text-anchor="middle" fill="#e65100" font-weight="600">MatchingObserver</text>
+  <text x="180" y="298" text-anchor="middle" fill="#e65100" font-size="11">REQUIRES_NEW → updateTemplateMatch()</text>
+  <line x1="180" y1="236" x2="180" y2="260" stroke="#e65100" stroke-dasharray="4,3" marker-end="url(#arrow-orange)"/>
+
+  <!-- label: secondary write -->
+  <text x="180" y="330" text-anchor="middle" fill="#999" font-size="11" font-style="italic">secondary ledger update — separate transaction</text>
+
+  <!-- AFTER column -->
+  <text x="540" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#555">After</text>
+  <line x1="540" y1="34" x2="540" y2="38" stroke="#ccc"/>
+
+  <!-- dispatch box -->
+  <rect x="440" y="50" width="200" height="36" rx="4" fill="#e3f2fd" stroke="#1976d2"/>
+  <text x="540" y="73" text-anchor="middle" fill="#1976d2" font-weight="600">dispatch()</text>
+
+  <!-- persist -->
+  <rect x="440" y="100" width="200" height="36" rx="4" fill="#fff" stroke="#888"/>
+  <text x="540" y="123" text-anchor="middle" fill="#333">persist message</text>
+  <line x1="540" y1="86" x2="540" y2="100" stroke="#888" marker-end="url(#arrow)"/>
+
+  <!-- governance detect (new, highlighted) -->
+  <rect x="430" y="150" width="220" height="50" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="540" y="170" text-anchor="middle" fill="#2e7d32" font-weight="600">GovernanceActDetector</text>
+  <text x="540" y="188" text-anchor="middle" fill="#2e7d32" font-size="11">match + gap check → advisories</text>
+  <line x1="540" y1="136" x2="540" y2="150" stroke="#888" marker-end="url(#arrow)"/>
+
+  <!-- ledger write (with advisories) -->
+  <rect x="440" y="214" width="200" height="50" rx="4" fill="#fff" stroke="#888"/>
+  <text x="540" y="234" text-anchor="middle" fill="#333">ledger write</text>
+  <text x="540" y="252" text-anchor="middle" fill="#666" font-size="11">template fields from advisories</text>
+  <line x1="540" y1="200" x2="540" y2="214" stroke="#888" marker-end="url(#arrow)"/>
+
+  <!-- observer dispatch -->
+  <rect x="440" y="278" width="200" height="36" rx="4" fill="#fff" stroke="#888"/>
+  <text x="540" y="301" text-anchor="middle" fill="#333">observer dispatch</text>
+  <line x1="540" y1="264" x2="540" y2="278" stroke="#888" marker-end="url(#arrow)"/>
+
+  <!-- label: single path -->
+  <text x="540" y="336" text-anchor="middle" fill="#2e7d32" font-size="11" font-weight="600">single code path — same transaction</text>
+
+  <!-- divider -->
+  <line x1="360" y1="20" x2="360" y2="350" stroke="#ddd" stroke-dasharray="4,4"/>
+
+  <!-- arrows -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#888"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e65100"/>
+    </marker>
+  </defs>
+</svg>
