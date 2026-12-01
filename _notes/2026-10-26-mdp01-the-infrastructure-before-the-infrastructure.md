@@ -1,6 +1,4 @@
 ---
-layout: post
-
 title: "The Infrastructure Before the Infrastructure"
 date: 2026-10-26
 author: mdp
