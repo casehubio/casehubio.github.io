@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#555"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#c0392b"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="180" y="22" font-size="14" font-weight="bold" fill="#333">Before</text>
+  <text x="540" y="22" font-size="14" font-weight="bold" fill="#333">After</text>
+
+  <!-- Divider -->
+  <line x1="360" y1="10" x2="360" y2="330" stroke="#ccc" stroke-dasharray="4"/>
+
+  <!-- === BEFORE === -->
+  <!-- publish() -->
+  <rect x="30" y="40" width="100" height="32" rx="4" fill="#e8e8e8" stroke="#999"/>
+  <text x="80" y="61" text-anchor="middle" font-size="12">publish(event)</text>
+
+  <!-- AlphaDataSource -->
+  <rect x="30" y="95" width="100" height="32" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="80" y="116" text-anchor="middle" font-size="11">AlphaDataSource</text>
+  <line x1="80" y1="72" x2="80" y2="95" stroke="#555" marker-end="url(#arrow)"/>
+
+  <!-- TypeNode -->
+  <rect x="30" y="150" width="100" height="32" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="80" y="171" text-anchor="middle" font-size="11">TypeNode</text>
+  <line x1="80" y1="127" x2="80" y2="150" stroke="#555" marker-end="url(#arrow)"/>
+
+  <!-- FilterNode A (throws) -->
+  <rect x="10" y="210" width="110" height="32" rx="4" fill="#fecaca" stroke="#c0392b"/>
+  <text x="65" y="231" text-anchor="middle" font-size="11">FilterNode A 💥</text>
+  <line x1="60" y1="182" x2="60" y2="210" stroke="#c0392b" marker-end="url(#arrow-red)"/>
+
+  <!-- FilterNode B (never reached) -->
+  <rect x="140" y="210" width="110" height="32" rx="4" fill="#e8e8e8" stroke="#999" stroke-dasharray="3"/>
+  <text x="195" y="231" text-anchor="middle" font-size="11" fill="#999">FilterNode B ✗</text>
+  <line x1="100" y1="182" x2="195" y2="210" stroke="#999" stroke-dasharray="3" marker-end="url(#arrow)"/>
+
+  <!-- Exception propagates up -->
+  <text x="170" y="275" font-size="11" fill="#c0392b">Exception propagates up —</text>
+  <text x="170" y="290" font-size="11" fill="#c0392b">B never fires</text>
+
+  <!-- === AFTER === -->
+  <!-- publish() -->
+  <rect x="390" y="40" width="100" height="32" rx="4" fill="#e8e8e8" stroke="#999"/>
+  <text x="440" y="61" text-anchor="middle" font-size="12">publish(event)</text>
+
+  <!-- AlphaDataSource -->
+  <rect x="390" y="95" width="100" height="32" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="440" y="116" text-anchor="middle" font-size="11">AlphaDataSource</text>
+  <line x1="440" y1="72" x2="440" y2="95" stroke="#555" marker-end="url(#arrow)"/>
+
+  <!-- TypeNode -->
+  <rect x="390" y="150" width="100" height="32" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="440" y="171" text-anchor="middle" font-size="11">TypeNode</text>
+  <line x1="440" y1="127" x2="440" y2="150" stroke="#555" marker-end="url(#arrow)"/>
+
+  <!-- FilterNode A (catches) -->
+  <rect x="370" y="210" width="110" height="32" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="425" y="231" text-anchor="middle" font-size="11">FilterNode A ⚠</text>
+  <line x1="420" y1="182" x2="420" y2="210" stroke="#555" marker-end="url(#arrow)"/>
+
+  <!-- FilterNode B (fires normally) -->
+  <rect x="500" y="210" width="110" height="32" rx="4" fill="#d1fae5" stroke="#059669"/>
+  <text x="555" y="231" text-anchor="middle" font-size="11">FilterNode B ✓</text>
+  <line x1="460" y1="182" x2="555" y2="210" stroke="#555" marker-end="url(#arrow)"/>
+
+  <!-- Subscriber -->
+  <rect x="500" y="270" width="110" height="32" rx="4" fill="#d1fae5" stroke="#059669"/>
+  <text x="555" y="291" text-anchor="middle" font-size="11">Subscriber fires</text>
+  <line x1="555" y1="242" x2="555" y2="270" stroke="#059669" marker-end="url(#arrow)"/>
+
+  <!-- Caught label -->
+  <text x="380" y="260" font-size="10" fill="#d97706">caught + logged</text>
+  <text x="380" y="273" font-size="10" fill="#d97706">→ non-match</text>
+</svg>
