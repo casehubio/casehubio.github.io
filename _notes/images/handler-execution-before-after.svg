@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <style>
+    .title { font-size: 15px; font-weight: 600; }
+    .label { font-size: 12px; fill: #374151; }
+    .bad { fill: #fef2f2; stroke: #dc2626; }
+    .good { fill: #f0fdf4; stroke: #16a34a; }
+    .neutral { fill: #f8fafc; stroke: #94a3b8; }
+    .arrow { stroke: #64748b; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    .cross { stroke: #dc2626; stroke-width: 2.5; }
+    .check { stroke: #16a34a; stroke-width: 2.5; fill: none; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Before column -->
+  <text x="180" y="24" text-anchor="middle" class="title" fill="#dc2626">Before</text>
+  <rect x="40" y="40" width="280" height="50" rx="6" class="neutral" stroke-width="1.5"/>
+  <text x="180" y="62" text-anchor="middle" font-weight="500">PatternWorkerFunction</text>
+  <text x="180" y="78" text-anchor="middle" class="label">model = null</text>
+
+  <path d="M180,90 L180,110" class="arrow"/>
+
+  <rect x="40" y="110" width="280" height="50" rx="6" class="bad" stroke-width="1.5"/>
+  <text x="180" y="132" text-anchor="middle" font-weight="500">Handler.execute()</text>
+  <text x="180" y="148" text-anchor="middle" class="label">try-with-resources → close() blocks</text>
+
+  <path d="M180,160 L180,180" class="arrow"/>
+
+  <rect x="40" y="180" width="280" height="50" rx="6" class="bad" stroke-width="1.5"/>
+  <text x="180" y="202" text-anchor="middle" font-weight="500">CheckpointingListener</text>
+  <text x="180" y="218" text-anchor="middle" class="label">resume → iteration 0, results lost</text>
+
+  <path d="M180,230 L180,250" class="arrow"/>
+
+  <rect x="40" y="250" width="280" height="50" rx="6" class="bad" stroke-width="1.5"/>
+  <text x="180" y="272" text-anchor="middle" font-weight="500">LlmJudgmentPhase</text>
+  <text x="180" y="288" text-anchor="middle" class="label">null target → NPE → always Escalated</text>
+
+  <path d="M180,300 L180,320" class="arrow"/>
+
+  <rect x="40" y="320" width="280" height="50" rx="6" class="bad" stroke-width="1.5"/>
+  <text x="180" y="342" text-anchor="middle" font-weight="500">LlmJudgmentScheduler</text>
+  <text x="180" y="358" text-anchor="middle" class="label">failure swallowed → case waits forever</text>
+
+  <!-- After column -->
+  <text x="540" y="24" text-anchor="middle" class="title" fill="#16a34a">After</text>
+  <rect x="400" y="40" width="280" height="50" rx="6" class="neutral" stroke-width="1.5"/>
+  <text x="540" y="62" text-anchor="middle" font-weight="500">PatternWorkerFunction</text>
+  <text x="540" y="78" text-anchor="middle" class="label">model built from agent list</text>
+
+  <path d="M540,90 L540,110" class="arrow"/>
+
+  <rect x="400" y="110" width="280" height="50" rx="6" class="good" stroke-width="1.5"/>
+  <text x="540" y="132" text-anchor="middle" font-weight="500">Handler.execute()</text>
+  <text x="540" y="148" text-anchor="middle" class="label">shutdownNow() → returns within budget</text>
+
+  <path d="M540,160 L540,180" class="arrow"/>
+
+  <rect x="400" y="180" width="280" height="50" rx="6" class="good" stroke-width="1.5"/>
+  <text x="540" y="202" text-anchor="middle" font-weight="500">CheckpointingListener</text>
+  <text x="540" y="218" text-anchor="middle" class="label">resume preserves iterations + results</text>
+
+  <path d="M540,230 L540,250" class="arrow"/>
+
+  <rect x="400" y="250" width="280" height="50" rx="6" class="good" stroke-width="1.5"/>
+  <text x="540" y="272" text-anchor="middle" font-weight="500">LlmJudgmentPhase</text>
+  <text x="540" y="288" text-anchor="middle" class="label">null target → Accepted (no schema)</text>
+
+  <path d="M540,300 L540,320" class="arrow"/>
+
+  <rect x="400" y="320" width="280" height="50" rx="6" class="good" stroke-width="1.5"/>
+  <text x="540" y="342" text-anchor="middle" font-weight="500">LlmJudgmentScheduler</text>
+  <text x="540" y="358" text-anchor="middle" class="label">failure → publishes REJECT event</text>
+
+  <!-- Divider -->
+  <line x1="360" y1="10" x2="360" y2="390" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="6,4"/>
+</svg>
