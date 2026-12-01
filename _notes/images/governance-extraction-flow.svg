@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <style>
+    .box { fill: #f8f9fa; stroke: #343a40; stroke-width: 1.5; rx: 6; }
+    .highlight { fill: #e8f4fd; stroke: #2171b5; stroke-width: 1.5; rx: 6; }
+    .detect { fill: #fff3e0; stroke: #e65100; stroke-width: 1.5; rx: 6; }
+    .corpus { fill: #e8f5e9; stroke: #2e7d32; stroke-width: 1.5; rx: 6; }
+    .label { font-size: 12px; fill: #495057; font-weight: 500; }
+    .title { font-size: 11px; fill: #868e96; font-weight: 400; }
+    .arrow { stroke: #495057; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    .dashed { stroke-dasharray: 5,3; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#495057"/>
+    </marker>
+  </defs>
+
+  <!-- MCP boundary -->
+  <rect x="20" y="20" width="200" height="70" class="highlight"/>
+  <text x="120" y="42" text-anchor="middle" class="title">MCP BOUNDARY</text>
+  <text x="120" y="62" text-anchor="middle" class="label">sendMessage()</text>
+  <text x="120" y="78" text-anchor="middle" class="title">template + templateFields</text>
+
+  <!-- Arrow down to holder -->
+  <line x1="120" y1="90" x2="120" y2="120" class="arrow"/>
+
+  <!-- Holder -->
+  <rect x="30" y="120" width="180" height="45" class="box"/>
+  <text x="120" y="140" text-anchor="middle" class="label">StructuredDeclaration</text>
+  <text x="120" y="155" text-anchor="middle" class="title">@RequestScoped holder</text>
+
+  <!-- Arrow right to MessageService -->
+  <line x1="210" y1="142" x2="280" y2="142" class="arrow dashed"/>
+
+  <!-- MessageService -->
+  <rect x="280" y="20" width="200" height="70" class="box"/>
+  <text x="380" y="42" text-anchor="middle" class="title">MessageService.dispatch()</text>
+  <text x="380" y="62" text-anchor="middle" class="label">reads holder + channel layers</text>
+  <text x="380" y="78" text-anchor="middle" class="title">resolves GovernanceLayerResolver</text>
+
+  <!-- Arrow down to detector -->
+  <line x1="380" y1="90" x2="380" y2="180" class="arrow"/>
+
+  <!-- GovernanceActDetector -->
+  <rect x="230" y="180" width="300" height="95" class="detect"/>
+  <text x="380" y="200" text-anchor="middle" class="title">GovernanceActDetector.detect()</text>
+  <text x="380" y="220" text-anchor="middle" class="label">NLP_DETECT (always)</text>
+  <text x="380" y="238" text-anchor="middle" class="label">+ MCP_STRUCTURED (if enabled)</text>
+  <text x="380" y="253" text-anchor="middle" class="label">+ CORPUS_MATCH (tag upgrade)</text>
+  <text x="380" y="268" text-anchor="middle" class="title">+ mismatch comparison</text>
+
+  <!-- Four output arrows -->
+  <!-- NLP advisory -->
+  <line x1="280" y1="275" x2="100" y2="330" class="arrow"/>
+  <rect x="10" y="330" width="180" height="40" class="box"/>
+  <text x="100" y="347" text-anchor="middle" class="label">governance:detect</text>
+  <text x="100" y="362" text-anchor="middle" class="title">NLP confidence score</text>
+
+  <!-- Corpus advisory -->
+  <line x1="330" y1="275" x2="280" y2="330" class="arrow"/>
+  <rect x="200" y="330" width="160" height="40" class="corpus"/>
+  <text x="280" y="347" text-anchor="middle" class="label">governance:corpus</text>
+  <text x="280" y="362" text-anchor="middle" class="title">score = 1.0 (tag upgrade)</text>
+
+  <!-- Structured advisory -->
+  <line x1="430" y1="275" x2="460" y2="330" class="arrow"/>
+  <rect x="380" y="330" width="160" height="40" class="highlight"/>
+  <text x="460" y="347" text-anchor="middle" class="label">governance:structured</text>
+  <text x="460" y="362" text-anchor="middle" class="title">score = 1.0 (declared)</text>
+
+  <!-- Mismatch advisory -->
+  <line x1="480" y1="275" x2="620" y2="330" class="arrow dashed"/>
+  <rect x="550" y="330" width="160" height="40" class="box" style="stroke: #d32f2f;"/>
+  <text x="630" y="347" text-anchor="middle" class="label" style="fill: #d32f2f;">governance:mismatch</text>
+  <text x="630" y="362" text-anchor="middle" class="title">WARNING (if disagree)</text>
+
+  <!-- Arrow to ledger -->
+  <line x1="380" y1="370" x2="380" y2="410" class="arrow"/>
+  <rect x="250" y="410" width="260" height="35" class="box"/>
+  <text x="380" y="432" text-anchor="middle" class="label">LedgerWriteService.populateTemplateMatch()</text>
+</svg>
