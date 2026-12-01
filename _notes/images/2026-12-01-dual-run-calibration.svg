@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#475569" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- SC2 path (top) -->
+  <rect x="20" y="20" width="130" height="50" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="85" y="42" text-anchor="middle" font-weight="600" fill="#1e40af">Playbook YAML</text>
+  <text x="85" y="57" text-anchor="middle" font-size="11" fill="#3b82f6">spawn + move</text>
+
+  <line x1="150" y1="45" x2="190" y2="45" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="195" y="20" width="130" height="50" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="260" y="42" text-anchor="middle" font-weight="600" fill="#92400e">Real SC2</text>
+  <text x="260" y="57" text-anchor="middle" font-size="11" fill="#b45309">DebugCreateUnit</text>
+
+  <line x1="325" y1="45" x2="365" y2="45" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="370" y="20" width="150" height="50" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="445" y="42" text-anchor="middle" font-weight="600" fill="#92400e">SC2 Observation</text>
+  <text x="445" y="57" text-anchor="middle" font-size="11" fill="#b45309">per-tick positions</text>
+
+  <line x1="520" y1="45" x2="560" y2="45" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="565" y="20" width="130" height="50" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="630" y="42" text-anchor="middle" font-weight="600" fill="#3730a3">Baseline JSON</text>
+  <text x="630" y="57" text-anchor="middle" font-size="11" fill="#4f46e5">57 snapshots</text>
+
+  <!-- EM path (bottom) -->
+  <line x1="85" y1="70" x2="85" y2="140" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="20" y="145" width="130" height="50" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="85" y="167" text-anchor="middle" font-weight="600" fill="#166534">EmulatedGame</text>
+  <text x="85" y="182" text-anchor="middle" font-size="11" fill="#16a34a">PhysicsEngine</text>
+
+  <line x1="150" y1="170" x2="190" y2="170" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="195" y="145" width="130" height="50" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="260" y="167" text-anchor="middle" font-weight="600" fill="#166534">tick()</text>
+  <text x="260" y="182" text-anchor="middle" font-size="11" fill="#16a34a">spawn → move → physics</text>
+
+  <line x1="325" y1="170" x2="365" y2="170" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="370" y="145" width="150" height="50" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="445" y="167" text-anchor="middle" font-weight="600" fill="#166534">snapshot()</text>
+  <text x="445" y="182" text-anchor="middle" font-size="11" fill="#16a34a">per-tick positions</text>
+
+  <!-- Comparison -->
+  <line x1="630" y1="70" x2="630" y2="230" stroke="#475569" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <line x1="520" y1="170" x2="560" y2="230" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="545" y="235" width="155" height="50" rx="6" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="622" y="257" text-anchor="middle" font-weight="600" fill="#9d174d">Centroid Compare</text>
+  <text x="622" y="272" text-anchor="middle" font-size="11" fill="#be185d">P50=1.0  P95=3.6</text>
+
+  <!-- Path comparison diagram -->
+  <rect x="20" y="230" width="470" height="100" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="35" y="250" font-weight="600" font-size="12" fill="#334155">Position trace — Stalker a-move (30,60) → (70,60)</text>
+
+  <!-- SC2 path (curves south) -->
+  <path d="M 50,290 Q 120,310 190,300 Q 260,290 330,285 Q 400,282 450,280" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+  <circle cx="50" cy="290" r="3" fill="#f59e0b"/>
+  <circle cx="450" cy="280" r="3" fill="#f59e0b"/>
+  <text x="455" y="278" font-size="10" fill="#b45309">SC2 (70.2, 59.6)</text>
+
+  <!-- EM path (straight) -->
+  <path d="M 50,280 L 450,280" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="6,3"/>
+  <circle cx="50" cy="280" r="3" fill="#22c55e"/>
+  <circle cx="460" cy="280" r="3" fill="#22c55e"/>
+  <text x="455" y="296" font-size="10" fill="#16a34a">EM (71.1, 60.0)</text>
+
+  <!-- Axis labels -->
+  <text x="50" y="320" font-size="10" fill="#64748b">(30, 60)</text>
+  <text x="430" y="320" font-size="10" fill="#64748b">(70, 60)</text>
+</svg>
