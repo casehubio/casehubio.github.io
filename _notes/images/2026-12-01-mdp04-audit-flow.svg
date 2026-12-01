@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Annotation Flow: Before and After</text>
+
+  <!-- BEFORE section -->
+  <text x="30" y="62" font-size="12" font-weight="600" fill="#64748b" letter-spacing="1">BEFORE</text>
+
+  <!-- Pipeline boxes - before -->
+  <rect x="30" y="75" width="130" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="95" y="93" text-anchor="middle" font-weight="500" fill="#334155">AnnotationExtractor</text>
+  <text x="95" y="108" text-anchor="middle" font-size="11" fill="#64748b">#@ → Annotation</text>
+
+  <line x1="160" y1="97" x2="190" y2="97" stroke="#475569" marker-end="url(#arrow)"/>
+
+  <rect x="198" y="75" width="100" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="248" y="93" text-anchor="middle" font-weight="500" fill="#334155">Walker</text>
+  <text x="248" y="108" text-anchor="middle" font-size="11" fill="#64748b">resolve onto step</text>
+
+  <line x1="298" y1="97" x2="328" y2="97" stroke="#475569" marker-end="url(#arrow)"/>
+
+  <rect x="336" y="75" width="120" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="396" y="93" text-anchor="middle" font-weight="500" fill="#334155">ResolvedStep</text>
+  <text x="396" y="108" text-anchor="middle" font-size="11" fill="#64748b">annotations() ✓</text>
+
+  <line x1="456" y1="97" x2="486" y2="97" stroke="#475569" marker-end="url(#arrow)"/>
+
+  <rect x="494" y="75" width="130" height="44" rx="6" fill="#fff1f2" stroke="#fca5a5"/>
+  <text x="559" y="93" text-anchor="middle" font-weight="500" fill="#991b1b">CatalogStepRunner</text>
+  <text x="559" y="108" text-anchor="middle" font-size="11" fill="#dc2626">ignores annotations</text>
+
+  <line x1="624" y1="97" x2="654" y2="97" stroke="#dc2626" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+
+  <rect x="662" y="75" width="46" height="44" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="685" y="101" text-anchor="middle" font-weight="500" fill="#991b1b">Result</text>
+
+  <!-- X mark on the gap -->
+  <text x="680" y="68" text-anchor="middle" font-size="18" fill="#dc2626">✗</text>
+  <text x="680" y="137" text-anchor="middle" font-size="11" fill="#dc2626">audit label lost</text>
+
+  <!-- AFTER section -->
+  <text x="30" y="192" font-size="12" font-weight="600" fill="#64748b" letter-spacing="1">AFTER</text>
+
+  <!-- Pipeline boxes - after -->
+  <rect x="30" y="205" width="130" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="95" y="223" text-anchor="middle" font-weight="500" fill="#334155">AnnotationExtractor</text>
+  <text x="95" y="238" text-anchor="middle" font-size="11" fill="#64748b">#@ → Annotation</text>
+
+  <line x1="160" y1="227" x2="190" y2="227" stroke="#475569" marker-end="url(#arrow)"/>
+
+  <rect x="198" y="205" width="100" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="248" y="223" text-anchor="middle" font-weight="500" fill="#334155">Walker</text>
+  <text x="248" y="238" text-anchor="middle" font-size="11" fill="#64748b">resolve onto step</text>
+
+  <line x1="298" y1="227" x2="328" y2="227" stroke="#475569" marker-end="url(#arrow)"/>
+
+  <rect x="336" y="205" width="120" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="396" y="223" text-anchor="middle" font-weight="500" fill="#334155">ResolvedStep</text>
+  <text x="396" y="238" text-anchor="middle" font-size="11" fill="#64748b">annotations() ✓</text>
+
+  <line x1="456" y1="227" x2="486" y2="227" stroke="#475569" marker-end="url(#arrow)"/>
+
+  <rect x="494" y="205" width="130" height="44" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="559" y="223" text-anchor="middle" font-weight="500" fill="#166534">CatalogStepRunner</text>
+  <text x="559" y="238" text-anchor="middle" font-size="11" fill="#16a34a">reads #@audit</text>
+
+  <line x1="624" y1="227" x2="654" y2="227" stroke="#16a34a" marker-end="url(#arrow-green)"/>
+
+  <rect x="662" y="205" width="46" height="44" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="685" y="231" text-anchor="middle" font-weight="500" fill="#166534">Result</text>
+
+  <!-- Check mark -->
+  <text x="680" y="198" text-anchor="middle" font-size="18" fill="#16a34a">✓</text>
+
+  <!-- executionMetadata detail -->
+  <rect x="556" y="270" width="200" height="48" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="656" y="288" text-anchor="middle" font-size="11" font-family="monospace" fill="#334155">executionMetadata:</text>
+  <text x="656" y="306" text-anchor="middle" font-size="11" font-family="monospace" fill="#16a34a">"casehub.step.audit" → "PII access"</text>
+
+  <line x1="685" y1="249" x2="685" y2="268" stroke="#94a3b8" stroke-dasharray="3,2"/>
+</svg>
