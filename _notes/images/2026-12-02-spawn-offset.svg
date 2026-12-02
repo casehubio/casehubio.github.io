@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 280" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#555" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="520" height="280" fill="#fafafa" rx="4"/>
+
+  <!-- Title -->
+  <text x="260" y="22" text-anchor="middle" font-weight="bold" font-size="13" fill="#333">Spawn Position Offset → Persistent Centroid Error</text>
+
+  <!-- SC2 spawn group (left) -->
+  <text x="130" y="50" text-anchor="middle" font-weight="bold" fill="#2563eb" font-size="11">SC2 spawn (2D grid)</text>
+  <circle cx="90" cy="90" r="8" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="90" y="115" text-anchor="middle" fill="#555" font-size="10">(20.0, 97.0)</text>
+  <circle cx="140" cy="90" r="8" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="140" y="115" text-anchor="middle" fill="#555" font-size="10">(21.2, 97.0)</text>
+  <circle cx="90" cy="140" r="8" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="90" y="165" text-anchor="middle" fill="#555" font-size="10">(20.0, 95.8)</text>
+  <!-- SC2 centroid -->
+  <text x="115" y="185" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="bold">centroid: (20.4, 96.6)</text>
+
+  <!-- EM spawn group (right) -->
+  <text x="380" y="50" text-anchor="middle" font-weight="bold" fill="#dc2626" font-size="11">EM spawn (X-only line)</text>
+  <circle cx="310" cy="90" r="8" fill="#fca5a5" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="310" y="115" text-anchor="middle" fill="#555" font-size="10">(20.0, 97.0)</text>
+  <circle cx="370" cy="90" r="8" fill="#fca5a5" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="370" y="115" text-anchor="middle" fill="#555" font-size="10">(21.5, 97.0)</text>
+  <circle cx="430" cy="90" r="8" fill="#fca5a5" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="430" y="115" text-anchor="middle" fill="#555" font-size="10">(23.0, 97.0)</text>
+  <!-- EM centroid -->
+  <text x="380" y="145" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="bold">centroid: (21.5, 97.0)</text>
+
+  <!-- Offset annotation -->
+  <line x1="175" y1="185" x2="300" y2="145" stroke="#888" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="240" y="175" text-anchor="middle" fill="#333" font-size="11" font-weight="bold">Δ = 1.17 tiles</text>
+
+  <!-- Arrow down to rest state -->
+  <line x1="130" y1="200" x2="130" y2="225" stroke="#555" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="380" y1="200" x2="380" y2="225" stroke="#555" stroke-width="1" marker-end="url(#arr)"/>
+  <text x="260" y="218" text-anchor="middle" fill="#888" font-size="10">40 tiles of movement later...</text>
+
+  <!-- Rest state -->
+  <rect x="40" y="230" width="200" height="38" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+  <text x="140" y="248" text-anchor="middle" fill="#2563eb" font-size="11">SC2 rest: (58.2, 107.9)</text>
+  <text x="140" y="262" text-anchor="middle" fill="#555" font-size="10">traveled 37.8 tiles</text>
+
+  <rect x="280" y="230" width="200" height="38" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="380" y="248" text-anchor="middle" fill="#dc2626" font-size="11">EM rest: (59.2, 107.9)</text>
+  <text x="380" y="262" text-anchor="middle" fill="#555" font-size="10">traveled 37.7 tiles</text>
+</svg>
