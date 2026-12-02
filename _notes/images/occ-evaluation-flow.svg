@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" font-family="system-ui, -apple-system, sans-serif">
+  <style>
+    .box { fill: #f8f9fa; stroke: #343a40; stroke-width: 1.5; rx: 6; }
+    .pass { fill: #d4edda; stroke: #28a745; stroke-width: 1.5; rx: 6; }
+    .fail { fill: #f8d7da; stroke: #dc3545; stroke-width: 1.5; rx: 6; }
+    .defer { fill: #fff3cd; stroke: #ffc107; stroke-width: 1.5; rx: 6; }
+    .label { font-size: 12px; fill: #343a40; text-anchor: middle; }
+    .title { font-size: 14px; fill: #343a40; text-anchor: middle; font-weight: bold; }
+    .small { font-size: 10px; fill: #6c757d; text-anchor: middle; }
+    .arrow { stroke: #6c757d; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    .yes { font-size: 10px; fill: #28a745; }
+    .no { font-size: 10px; fill: #dc3545; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#6c757d"/>
+    </marker>
+  </defs>
+
+  <text x="360" y="24" class="title">OCC Vocabulary Enrichment — Five-Test Evaluation</text>
+
+  <!-- Test 1: Placement -->
+  <rect x="20" y="45" width="130" height="50" class="box"/>
+  <text x="85" y="67" class="label">1. Placement</text>
+  <text x="85" y="82" class="small">OCC or other</text>
+  <text x="85" y="93" class="small">subsystem?</text>
+
+  <!-- Test 2: Behavioural -->
+  <rect x="170" y="45" width="130" height="50" class="box"/>
+  <text x="235" y="67" class="label">2. Behavioural</text>
+  <text x="235" y="82" class="small">Different action</text>
+  <text x="235" y="93" class="small">tendencies?</text>
+
+  <!-- Test 3: PAD -->
+  <rect x="320" y="45" width="130" height="50" class="box"/>
+  <text x="385" y="67" class="label">3. PAD</text>
+  <text x="385" y="82" class="small">Different PAD</text>
+  <text x="385" y="93" class="small">projection?</text>
+
+  <!-- Test 4: Frequency -->
+  <rect x="470" y="45" width="130" height="50" class="box"/>
+  <text x="535" y="67" class="label">4. Frequency</text>
+  <text x="535" y="82" class="small">Enough signal</text>
+  <text x="535" y="93" class="small">in corpora?</text>
+
+  <!-- Test 5: Pipeline -->
+  <rect x="620" y="45" width="80" height="50" class="box"/>
+  <text x="660" y="67" class="label">5. Cost</text>
+  <text x="660" y="82" class="small">Worth the</text>
+  <text x="660" y="93" class="small">pipeline?</text>
+
+  <!-- Arrows between tests -->
+  <path d="M150,70 L170,70" class="arrow"/>
+  <path d="M300,70 L320,70" class="arrow"/>
+  <path d="M450,70 L470,70" class="arrow"/>
+  <path d="M600,70 L620,70" class="arrow"/>
+
+  <!-- Candidates -->
+  <!-- Interest -->
+  <rect x="20" y="130" width="130" height="36" class="fail"/>
+  <text x="85" y="148" class="label">Interest (168)</text>
+  <text x="85" y="161" class="small">Drive, not OCC</text>
+  <text x="155" y="145" class="no">x</text>
+
+  <!-- Surprise -->
+  <rect x="20" y="176" width="130" height="36" class="fail"/>
+  <text x="85" y="194" class="label">Surprise (11)</text>
+  <text x="85" y="207" class="small">Attentional, not OCC</text>
+  <text x="155" y="191" class="no">x</text>
+
+  <!-- Embarrassment -->
+  <rect x="20" y="222" width="430" height="36" class="fail"/>
+  <text x="85" y="240" class="label">Embarrassment</text>
+  <text x="535" y="240" class="small">0 occurrences — not generated</text>
+  <text x="605" y="237" class="no">x</text>
+
+  <!-- Guilt -->
+  <rect x="20" y="268" width="430" height="36" class="fail"/>
+  <text x="85" y="286" class="label">Guilt (1)</text>
+  <text x="535" y="286" class="small">Too rare</text>
+  <text x="605" y="283" class="no">x</text>
+
+  <!-- Contempt -->
+  <rect x="20" y="314" width="430" height="36" class="fail"/>
+  <text x="85" y="332" class="label">Contempt (1)</text>
+  <text x="535" y="332" class="small">Too rare</text>
+  <text x="605" y="329" class="no">x</text>
+
+  <!-- Frustration -->
+  <rect x="20" y="360" width="580" height="36" class="defer"/>
+  <text x="85" y="378" class="label">Frustration (8)</text>
+  <text x="660" y="378" class="small">1.3%</text>
+  <text x="705" y="375" class="no">defer</text>
+
+  <!-- Disgust -->
+  <rect x="20" y="406" width="680" height="36" class="defer"/>
+  <text x="85" y="424" class="label">Disgust (14)</text>
+  <text x="660" y="424" class="small">2.3%</text>
+  <text x="705" y="421" class="no">defer</text>
+
+  <!-- Legend -->
+  <rect x="20" y="455" width="14" height="14" class="fail"/>
+  <text x="40" y="466" class="small" text-anchor="start">Failed test</text>
+  <rect x="120" y="455" width="14" height="14" class="defer"/>
+  <text x="140" y="466" class="small" text-anchor="start">Deferred — revisit with more data</text>
+  <rect x="340" y="455" width="14" height="14" class="pass"/>
+  <text x="360" y="466" class="small" text-anchor="start">Passed all tests (none this round)</text>
+</svg>
