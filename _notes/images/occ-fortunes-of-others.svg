@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320">
+  <style>
+    text { font-family: -apple-system, 'Segoe UI', sans-serif; }
+    .title { font-size: 13px; font-weight: 600; fill: #1a1a2e; }
+    .label { font-size: 12px; fill: #1a1a2e; }
+    .sublabel { font-size: 10px; fill: #666; }
+    .emotion { font-size: 14px; font-weight: 700; }
+    .filled { fill: #2d6a4f; }
+    .gap { fill: #d62828; }
+    .axis { font-size: 11px; fill: #444; font-weight: 600; }
+    .cell { rx: 8; ry: 8; }
+  </style>
+
+  <!-- Title -->
+  <text x="260" y="28" text-anchor="middle" class="title">OCC Fortunes-of-Others Matrix</text>
+
+  <!-- Axis labels -->
+  <text x="260" y="58" text-anchor="middle" class="axis">Other's fortune</text>
+  <text x="195" y="78" text-anchor="middle" class="sublabel">Desirable</text>
+  <text x="385" y="78" text-anchor="middle" class="sublabel">Undesirable</text>
+
+  <text x="52" y="160" text-anchor="middle" class="axis" transform="rotate(-90, 52, 160)">Subject's attitude</text>
+  <text x="82" y="140" text-anchor="middle" class="sublabel" transform="rotate(-90, 82, 140)">Likes other</text>
+  <text x="82" y="240" text-anchor="middle" class="sublabel" transform="rotate(-90, 82, 240)">Dislikes other</text>
+
+  <!-- Grid cells -->
+  <!-- Top-left: happy-for (was gap, now filled) -->
+  <rect x="105" y="88" width="175" height="80" class="cell" fill="#e8f5e9" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="192" y="122" text-anchor="middle" class="emotion filled">happy-for</text>
+  <text x="192" y="140" text-anchor="middle" class="sublabel">13 instances (Darwin)</text>
+  <text x="192" y="156" text-anchor="middle" class="sublabel" fill="#2d6a4f">✓ FILLED</text>
+
+  <!-- Top-right: pity -->
+  <rect x="295" y="88" width="175" height="80" class="cell" fill="#f0f0f0" stroke="#888" stroke-width="1"/>
+  <text x="382" y="122" text-anchor="middle" class="emotion" fill="#444">pity</text>
+  <text x="382" y="140" text-anchor="middle" class="sublabel">Frida + Napoleon</text>
+  <text x="382" y="156" text-anchor="middle" class="sublabel" fill="#666">covered</text>
+
+  <!-- Bottom-left: resentment -->
+  <rect x="105" y="183" width="175" height="80" class="cell" fill="#f0f0f0" stroke="#888" stroke-width="1"/>
+  <text x="192" y="217" text-anchor="middle" class="emotion" fill="#444">resentment</text>
+  <text x="192" y="235" text-anchor="middle" class="sublabel">Frida</text>
+  <text x="192" y="251" text-anchor="middle" class="sublabel" fill="#666">covered</text>
+
+  <!-- Bottom-right: gloating -->
+  <rect x="295" y="183" width="175" height="80" class="cell" fill="#f0f0f0" stroke="#888" stroke-width="1"/>
+  <text x="382" y="217" text-anchor="middle" class="emotion" fill="#444">gloating</text>
+  <text x="382" y="235" text-anchor="middle" class="sublabel">Napoleon (7)</text>
+  <text x="382" y="251" text-anchor="middle" class="sublabel" fill="#666">covered</text>
+
+  <!-- Coverage summary -->
+  <text x="260" y="300" text-anchor="middle" class="title" fill="#2d6a4f">22/22 OCC emotions covered across three biographies</text>
+</svg>
