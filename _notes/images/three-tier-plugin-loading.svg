@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#475569" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="420" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#1e293b">Three-Tier Plugin Loading</text>
+
+  <!-- Tier 1 -->
+  <rect x="40" y="60" width="200" height="130" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="140" y="82" text-anchor="middle" font-weight="600" fill="#1e40af" font-size="14">Tier 1 — Direct Import</text>
+  <text x="140" y="104" text-anchor="middle" fill="#334155" font-size="11">Monorepo components</text>
+  <line x1="60" y1="115" x2="220" y2="115" stroke="#93c5fd" stroke-width="0.5"/>
+  <text x="60" y="133" fill="#475569" font-size="11">Isolation: none</text>
+  <text x="60" y="150" fill="#475569" font-size="11">Latency: zero (bundled)</text>
+  <text x="60" y="167" fill="#475569" font-size="11">Shared deps: all</text>
+  <text x="60" y="184" fill="#475569" font-size="11">Build-time coordination</text>
+
+  <!-- Tier 2 -->
+  <rect x="260" y="60" width="200" height="130" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="360" y="82" text-anchor="middle" font-weight="700" fill="#15803d" font-size="14">Tier 2 — Federation ✦</text>
+  <text x="360" y="104" text-anchor="middle" fill="#334155" font-size="11">Third-party plugins</text>
+  <line x1="280" y1="115" x2="440" y2="115" stroke="#86efac" stroke-width="0.5"/>
+  <text x="280" y="133" fill="#475569" font-size="11">Isolation: element boundary</text>
+  <text x="280" y="150" fill="#475569" font-size="11">Latency: remoteEntry.js fetch</text>
+  <text x="280" y="167" fill="#475569" font-size="11">Shared deps: negotiated</text>
+  <text x="280" y="184" fill="#475569" font-size="11">Runtime loading, no iframe</text>
+
+  <!-- Tier 3 -->
+  <rect x="480" y="60" width="200" height="130" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="580" y="82" text-anchor="middle" font-weight="600" fill="#b45309" font-size="14">Tier 3 — iframe</text>
+  <text x="580" y="104" text-anchor="middle" fill="#334155" font-size="11">Legacy / untrusted</text>
+  <line x1="500" y1="115" x2="660" y2="115" stroke="#fcd34d" stroke-width="0.5"/>
+  <text x="500" y="133" fill="#475569" font-size="11">Isolation: full process</text>
+  <text x="500" y="150" fill="#475569" font-size="11">Latency: iframe + postMessage</text>
+  <text x="500" y="167" fill="#475569" font-size="11">Shared deps: none (duped)</text>
+  <text x="500" y="184" fill="#475569" font-size="11">Complete isolation</text>
+
+  <!-- Loading flow -->
+  <rect x="40" y="220" width="640" height="170" rx="8" fill="white" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="60" y="244" font-weight="600" fill="#1e293b" font-size="14">Tier 2 Loading Flow</text>
+
+  <!-- Flow boxes -->
+  <rect x="60" y="260" width="110" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="115" y="284" text-anchor="middle" fill="#334155" font-size="11">YAML plugins:</text>
+
+  <line x1="170" y1="280" x2="200" y2="280" stroke="#475569" marker-end="url(#arrow)"/>
+
+  <rect x="200" y="260" width="110" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="255" y="278" text-anchor="middle" fill="#334155" font-size="11">init() once</text>
+  <text x="255" y="292" text-anchor="middle" fill="#334155" font-size="10">+ loadRemote()</text>
+
+  <line x1="310" y1="280" x2="340" y2="280" stroke="#475569" marker-end="url(#arrow)"/>
+
+  <rect x="340" y="260" width="110" height="40" rx="6" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="395" y="284" text-anchor="middle" fill="#15803d" font-size="11">register()</text>
+
+  <line x1="450" y1="280" x2="480" y2="280" stroke="#475569" marker-end="url(#arrow)"/>
+
+  <rect x="480" y="260" width="120" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="540" y="284" text-anchor="middle" fill="#334155" font-size="11">registerPanel()</text>
+
+  <!-- Fallback path -->
+  <line x1="255" y1="300" x2="255" y2="340" stroke="#f59e0b" stroke-dasharray="4,3"/>
+  <text x="265" y="330" fill="#b45309" font-size="10">fail</text>
+
+  <rect x="200" y="340" width="130" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="265" y="362" text-anchor="middle" fill="#b45309" font-size="11">iframe fallback</text>
+
+  <line x1="330" y1="358" x2="480" y2="295" stroke="#f59e0b" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <!-- Error path -->
+  <rect x="400" y="340" width="130" height="36" rx="6" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="465" y="362" text-anchor="middle" fill="#b91c1c" font-size="11">error element</text>
+  <text x="390" y="355" fill="#b45309" font-size="10">or</text>
+</svg>
