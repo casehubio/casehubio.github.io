@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 120">
+  <style>
+    text { font-family: -apple-system, system-ui, sans-serif; font-size: 11px; fill: #1a1a2e; }
+    .label { font-weight: 600; text-anchor: middle; }
+    .arrow { fill: none; stroke: #4a5568; stroke-width: 1.5; marker-end: url(#arrowhead); }
+    rect { rx: 6; ry: 6; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect x="10" y="30" width="90" height="50" fill="#e8f4f8" stroke="#2b6cb0" stroke-width="1.5"/>
+  <text x="55" y="52" class="label">Pre-</text>
+  <text x="55" y="66" class="label">tokenise</text>
+  <line x1="100" y1="55" x2="120" y2="55" class="arrow"/>
+
+  <rect x="122" y="30" width="90" height="50" fill="#e8f4f8" stroke="#2b6cb0" stroke-width="1.5"/>
+  <text x="167" y="52" class="label">Word</text>
+  <text x="167" y="66" class="label">classes</text>
+  <line x1="212" y1="55" x2="232" y2="55" class="arrow"/>
+
+  <rect x="234" y="30" width="90" height="50" fill="#fefcbf" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="279" y="52" class="label">Shape</text>
+  <text x="279" y="66" class="label">match</text>
+  <line x1="324" y1="55" x2="344" y2="55" class="arrow"/>
+
+  <rect x="346" y="30" width="90" height="50" fill="#fefcbf" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="391" y="52" class="label">Phrase</text>
+  <text x="391" y="66" class="label">resolve</text>
+  <line x1="436" y1="55" x2="456" y2="55" class="arrow"/>
+
+  <rect x="458" y="30" width="90" height="50" fill="#c6f6d5" stroke="#276749" stroke-width="1.5"/>
+  <text x="503" y="52" class="label">Bind &amp;</text>
+  <text x="503" y="66" class="label">type-check</text>
+  <line x1="548" y1="55" x2="568" y2="55" class="arrow"/>
+
+  <rect x="570" y="30" width="90" height="50" fill="#c6f6d5" stroke="#276749" stroke-width="1.5"/>
+  <text x="615" y="52" class="label">Normalise</text>
+  <text x="615" y="66" class="label">&amp; dedup</text>
+  <line x1="660" y1="55" x2="680" y2="55" class="arrow"/>
+
+  <rect x="682" y="30" width="90" height="50" fill="#fed7e2" stroke="#b83280" stroke-width="1.5"/>
+  <text x="727" y="52" class="label">Typed</text>
+  <text x="727" y="66" class="label">tree</text>
+
+  <text x="55" y="100" font-size="9" fill="#718096" text-anchor="middle">text</text>
+  <text x="279" y="100" font-size="9" fill="#718096" text-anchor="middle">model-aware</text>
+  <text x="503" y="100" font-size="9" fill="#718096" text-anchor="middle">type-safe</text>
+  <text x="727" y="100" font-size="9" fill="#718096" text-anchor="middle">output</text>
+</svg>

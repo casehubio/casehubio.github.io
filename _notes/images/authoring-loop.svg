@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200">
+  <style>
+    text { font-family: -apple-system, system-ui, sans-serif; font-size: 11px; fill: #1a1a2e; }
+    .label { font-weight: 600; text-anchor: middle; }
+    .small { font-size: 9px; fill: #718096; text-anchor: middle; }
+    .arrow { fill: none; stroke: #4a5568; stroke-width: 1.5; marker-end: url(#ah); }
+    .reject { fill: none; stroke: #e53e3e; stroke-width: 1.5; stroke-dasharray: 5,3; marker-end: url(#ahr); }
+    rect { rx: 6; ry: 6; }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#4a5568"/>
+    </marker>
+    <marker id="ahr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#e53e3e"/>
+    </marker>
+  </defs>
+
+  <rect x="30" y="50" width="100" height="50" fill="#e8f4f8" stroke="#2b6cb0" stroke-width="1.5"/>
+  <text x="80" y="72" class="label">Schema</text>
+  <text x="80" y="85" class="label">+ request</text>
+
+  <line x1="130" y1="75" x2="160" y2="75" class="arrow"/>
+
+  <rect x="162" y="50" width="100" height="50" fill="#fefcbf" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="212" y="72" class="label">Author</text>
+  <text x="212" y="85" class="label">model</text>
+  <text x="212" y="118" class="small">writes rule</text>
+
+  <line x1="262" y1="75" x2="292" y2="75" class="arrow"/>
+
+  <rect x="294" y="50" width="100" height="50" fill="#c6f6d5" stroke="#276749" stroke-width="1.5"/>
+  <text x="344" y="72" class="label">Clause</text>
+  <text x="344" y="85" class="label">checker</text>
+  <text x="344" y="118" class="small">verifies</text>
+
+  <line x1="394" y1="75" x2="424" y2="75" class="arrow"/>
+
+  <rect x="426" y="50" width="120" height="50" fill="#fed7e2" stroke="#b83280" stroke-width="1.5"/>
+  <text x="486" y="72" class="label">Accepted ✓</text>
+  <text x="486" y="85" class="label">typed tree</text>
+
+  <path d="M 344 100 L 344 160 L 212 160 L 212 100" class="reject"/>
+  <text x="278" y="153" font-size="10" fill="#e53e3e" text-anchor="middle">diagnostics</text>
+  <text x="278" y="175" class="small">retry with feedback</text>
+</svg>

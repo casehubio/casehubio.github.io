@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Aggregate Pipeline: Input → Tree → DRL</text>
+
+  <!-- Input -->
+  <rect x="20" y="44" width="680" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="360" y="67" text-anchor="middle" fill="#334155" font-size="12" font-style="italic">"the number of overdue invoices of the customer is over 5"</text>
+
+  <!-- Arrow down -->
+  <line x1="360" y1="80" x2="360" y2="100" stroke="#475569" marker-end="url(#arrow)"/>
+
+  <!-- Shape Match -->
+  <rect x="100" y="104" width="520" height="44" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="360" y="122" text-anchor="middle" font-weight="600" fill="#1e40af">ClauseShapes — Template Match</text>
+  <text x="360" y="138" text-anchor="middle" font-size="11" fill="#3b82f6">COUNT_GT: "the number of ${count-things} of ${owner} is over ${value}"</text>
+
+  <!-- Arrow down with slots -->
+  <line x1="200" y1="148" x2="200" y2="174" stroke="#475569" marker-end="url(#arrow)"/>
+  <line x1="360" y1="148" x2="360" y2="174" stroke="#475569" marker-end="url(#arrow)"/>
+  <line x1="520" y1="148" x2="520" y2="174" stroke="#475569" marker-end="url(#arrow)"/>
+
+  <!-- Resolver boxes -->
+  <rect x="120" y="178" width="160" height="36" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="200" y="200" text-anchor="middle" font-size="11" fill="#92400e">"overdue invoices" → ThingIntro</text>
+
+  <rect x="290" y="178" width="140" height="36" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="360" y="200" text-anchor="middle" font-size="11" fill="#92400e">"the customer" → ThingRef</text>
+
+  <rect x="440" y="178" width="160" height="36" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="520" y="200" text-anchor="middle" font-size="11" fill="#92400e">"5" → Literal</text>
+
+  <!-- Label -->
+  <text x="60" y="200" text-anchor="middle" font-size="11" fill="#6b7280">Resolve</text>
+
+  <!-- Arrow down -->
+  <line x1="360" y1="214" x2="360" y2="234" stroke="#475569" marker-end="url(#arrow)"/>
+
+  <!-- Binder -->
+  <rect x="100" y="238" width="520" height="36" rx="8" fill="#dcfce7" stroke="#86efac"/>
+  <text x="360" y="260" text-anchor="middle" font-weight="600" fill="#166534">ClauseBinder → Clause.Compare( Value.Aggregate(COUNT), GE, Literal(6) )</text>
+
+  <!-- Arrow down -->
+  <line x1="360" y1="274" x2="360" y2="294" stroke="#475569" marker-end="url(#arrow)"/>
+
+  <!-- DRL output -->
+  <rect x="100" y="298" width="520" height="36" rx="8" fill="#f3e8ff" stroke="#c084fc"/>
+  <text x="360" y="320" text-anchor="middle" font-size="11" fill="#6b21a8">accumulate( Invoice(status == OVERDUE) from $b0.invoices, $countResult : count(1); $countResult >= 6 )</text>
+</svg>
