@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-family="system-ui, -apple-system, sans-serif">
+  <style>
+    .title { font-size: 14px; font-weight: 600; fill: #93c5fd; }
+    .cat { font-size: 11px; font-weight: 600; fill: #e0e0e0; text-transform: uppercase; letter-spacing: 0.05em; }
+    .item { font-size: 10px; fill: #999; }
+    .count { font-size: 10px; fill: #666; font-style: italic; }
+    .arrow { fill: none; stroke: #4a4a62; stroke-width: 2; marker-end: url(#arrowhead); }
+    .box { fill: #1e1e2e; stroke: #3a3a52; stroke-width: 1; rx: 6; }
+    .highlight { fill: #1a2744; stroke: #3b82f6; stroke-width: 1; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#4a4a62"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="480" fill="#1a1a2e" rx="8"/>
+
+  <!-- BEFORE -->
+  <text x="170" y="30" text-anchor="middle" class="title">Before — 6 categories</text>
+
+  <rect x="20" y="45" width="300" height="260" class="highlight"/>
+  <text x="30" y="65" class="cat">Components</text>
+  <text x="280" y="65" class="count" text-anchor="end">27 items</text>
+  <text x="35" y="82" class="item">Work Item Row, Inbox, Detail, Queue</text>
+  <text x="35" y="95" class="item">SLA Indicator, KPI Metric Row</text>
+  <text x="35" y="108" class="item">Approval Gate, Confirm Dialog, Data Table</text>
+  <text x="35" y="121" class="item">Notifications, Audit Trail Viewer</text>
+  <text x="35" y="134" class="item">Timeline (Events, Commitment, Custom)</text>
+  <text x="35" y="147" class="item">Trust Score, Channel Activity</text>
+  <text x="35" y="160" class="item">Commitment Lifecycle, Similarity Panel</text>
+  <text x="35" y="173" class="item">Trust Feedback, Compliance Summary</text>
+  <text x="35" y="186" class="item">GDPR Erasure, SLA Breach Policy</text>
+  <text x="35" y="199" class="item">Grouped Data View, Case Explorer</text>
+  <text x="35" y="212" class="item">Preferences Editor, Session Workbench</text>
+  <text x="35" y="225" class="item">Commitment Viz, Case Dependency Graph</text>
+  <text x="35" y="238" class="item">Contributor Workbench, Avatar</text>
+  <text x="35" y="260" class="item" fill="#ef4444">⚠ 8 domains mixed in one list</text>
+  <text x="35" y="275" class="item" fill="#ef4444">⚠ Trust items split across categories</text>
+  <text x="35" y="290" class="item" fill="#ef4444">⚠ Unnavigable at 27 items</text>
+
+  <rect x="20" y="310" width="300" height="22" class="box"/>
+  <text x="30" y="325" class="cat">Orchestration</text><text x="280" y="325" class="count" text-anchor="end">7</text>
+  <rect x="20" y="336" width="300" height="22" class="box"/>
+  <text x="30" y="351" class="cat">Diagrams</text><text x="280" y="351" class="count" text-anchor="end">5</text>
+  <rect x="20" y="362" width="300" height="22" class="box"/>
+  <text x="30" y="377" class="cat">Composed</text><text x="280" y="377" class="count" text-anchor="end">6</text>
+  <rect x="20" y="388" width="300" height="22" class="box"/>
+  <text x="30" y="403" class="cat">Document Workbench</text><text x="280" y="403" class="count" text-anchor="end">9</text>
+  <rect x="20" y="414" width="300" height="22" class="box"/>
+  <text x="30" y="429" class="cat">Agent Setup</text><text x="280" y="429" class="count" text-anchor="end">2</text>
+
+  <!-- Arrow -->
+  <path d="M 350 240 L 420 240" class="arrow"/>
+
+  <!-- AFTER -->
+  <text x="610" y="30" text-anchor="middle" class="title">After — 14 domain categories</text>
+
+  <rect x="440" y="45" width="170" height="22" class="box"/>
+  <text x="450" y="60" class="cat">Work Items</text><text x="600" y="60" class="count" text-anchor="end">6</text>
+  <rect x="440" y="71" width="170" height="22" class="box"/>
+  <text x="450" y="86" class="cat">Agent Config</text><text x="600" y="86" class="count" text-anchor="end">8</text>
+  <rect x="440" y="97" width="170" height="22" class="box"/>
+  <text x="450" y="112" class="cat">Trust &amp; Compliance</text><text x="600" y="112" class="count" text-anchor="end">7</text>
+  <rect x="440" y="123" width="170" height="22" class="box"/>
+  <text x="450" y="138" class="cat">SLA &amp; GDPR</text><text x="600" y="138" class="count" text-anchor="end">3</text>
+  <rect x="440" y="149" width="170" height="22" class="box"/>
+  <text x="450" y="164" class="cat">Case &amp; Diagrams</text><text x="600" y="164" class="count" text-anchor="end">10</text>
+  <rect x="440" y="175" width="170" height="22" class="box"/>
+  <text x="450" y="190" class="cat">Agency &amp; Orch.</text><text x="600" y="190" class="count" text-anchor="end">7</text>
+  <rect x="440" y="201" width="170" height="22" class="box"/>
+  <text x="450" y="216" class="cat">Channel &amp; Conv.</text><text x="600" y="216" class="count" text-anchor="end">5</text>
+
+  <rect x="620" y="45" width="170" height="22" class="box"/>
+  <text x="630" y="60" class="cat">Audit &amp; Events</text><text x="780" y="60" class="count" text-anchor="end">6</text>
+  <rect x="620" y="71" width="170" height="22" class="box"/>
+  <text x="630" y="86" class="cat">Evolution</text><text x="780" y="86" class="count" text-anchor="end">2</text>
+  <rect x="620" y="97" width="170" height="22" class="box"/>
+  <text x="630" y="112" class="cat">Infra &amp; Ops</text><text x="780" y="112" class="count" text-anchor="end">7</text>
+  <rect x="620" y="123" width="170" height="22" class="box"/>
+  <text x="630" y="138" class="cat">Notifications</text><text x="780" y="138" class="count" text-anchor="end">2</text>
+  <rect x="620" y="149" width="170" height="22" class="box"/>
+  <text x="630" y="164" class="cat">Sessions</text><text x="780" y="164" class="count" text-anchor="end">5</text>
+  <rect x="620" y="175" width="170" height="22" class="box"/>
+  <text x="630" y="190" class="cat">Documents</text><text x="780" y="190" class="count" text-anchor="end">10</text>
+  <rect x="620" y="201" width="170" height="22" class="box"/>
+  <text x="630" y="216" class="cat">Layout</text><text x="780" y="216" class="count" text-anchor="end">4</text>
+
+  <!-- Summary stats -->
+  <rect x="440" y="250" width="350" height="90" class="highlight"/>
+  <text x="460" y="275" class="item" fill="#e0e0e0">Largest category: 10 items (was 27)</text>
+  <text x="460" y="295" class="item" fill="#e0e0e0">Total pages: 82 (was 59)</text>
+  <text x="460" y="315" class="item" fill="#e0e0e0">renderPage(): 4 lines (was 60-line switch)</text>
+  <text x="460" y="330" class="item" fill="#22c55e">Adding a component: 1 NAV entry (was 3 files)</text>
+
+  <!-- Infrastructure box -->
+  <rect x="440" y="360" width="350" height="90" class="box"/>
+  <text x="460" y="380" class="cat">Infrastructure extracted</text>
+  <text x="460" y="400" class="item" fill="#e0e0e0">examplePageStyles — shared CSS (~800 lines eliminated)</text>
+  <text x="460" y="416" class="item" fill="#e0e0e0">EventLogMixin — shared event logging (16 copies eliminated)</text>
+  <text x="460" y="432" class="item" fill="#e0e0e0">generateMosaicAliases() — auto vite aliases (41 manual → scan)</text>
+</svg>
