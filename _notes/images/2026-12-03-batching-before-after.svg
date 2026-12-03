@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Classification-Aware Batching: Before and After</text>
+
+  <!-- BEFORE section -->
+  <text x="180" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#c33">Before — Single Pass</text>
+
+  <!-- Experience boxes -->
+  <rect x="20" y="66" width="120" height="36" rx="4" fill="#fce4e4" stroke="#c33" stroke-width="1"/>
+  <text x="80" y="80" text-anchor="middle" font-size="10" fill="#c33" font-weight="bold">Threat ×10</text>
+  <text x="80" y="93" text-anchor="middle" font-size="9" fill="#666">phys_threat: 0.8</text>
+
+  <rect x="160" y="66" width="120" height="36" rx="4" fill="#e4ecf7" stroke="#36c" stroke-width="1"/>
+  <text x="220" y="80" text-anchor="middle" font-size="10" fill="#36c" font-weight="bold">Social ×10</text>
+  <text x="220" y="93" text-anchor="middle" font-size="9" fill="#666">social_threat: 0.7</text>
+
+  <!-- Arrow down to max-pool -->
+  <line x1="140" y1="102" x2="140" y2="120" stroke="#555" marker-end="url(#arrow)"/>
+  <line x1="220" y1="102" x2="180" y2="120" stroke="#555" marker-end="url(#arrow)"/>
+
+  <!-- Max-pool box -->
+  <rect x="80" y="124" width="160" height="32" rx="4" fill="#fff3cd" stroke="#b8860b" stroke-width="1"/>
+  <text x="160" y="145" text-anchor="middle" font-size="10" fill="#6b4c00" font-weight="bold">Max-Pool All → Composite</text>
+
+  <!-- Arrow to settle -->
+  <line x1="160" y1="156" x2="160" y2="176" stroke="#555" marker-end="url(#arrow)"/>
+
+  <!-- CAPS settle -->
+  <rect x="100" y="180" width="120" height="32" rx="4" fill="#e8e8e8" stroke="#555" stroke-width="1"/>
+  <text x="160" y="200" text-anchor="middle" font-size="10" font-weight="bold" fill="#333">CAPS Settle ×1</text>
+
+  <!-- Arrow to result -->
+  <line x1="160" y1="212" x2="160" y2="232" stroke="#555" marker-end="url(#arrow)"/>
+
+  <!-- Result -->
+  <rect x="60" y="236" width="200" height="48" rx="4" fill="#fce4e4" stroke="#c33" stroke-width="1.5"/>
+  <text x="160" y="254" text-anchor="middle" font-size="10" fill="#c33" font-weight="bold">16 attractors</text>
+  <text x="160" y="268" text-anchor="middle" font-size="10" fill="#c33">ALL physical_threat dominant</text>
+  <text x="160" y="280" text-anchor="middle" font-size="9" fill="#999">social_threat: 0 nodes</text>
+
+  <!-- Divider -->
+  <line x1="355" y1="44" x2="355" y2="380" stroke="#ccc" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- AFTER section -->
+  <text x="540" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#2a7">After — Per-Partition</text>
+
+  <!-- Experience boxes -->
+  <rect x="390" y="66" width="110" height="36" rx="4" fill="#fce4e4" stroke="#c33" stroke-width="1"/>
+  <text x="445" y="80" text-anchor="middle" font-size="10" fill="#c33" font-weight="bold">Threat ×10</text>
+  <text x="445" y="93" text-anchor="middle" font-size="9" fill="#666">phys_threat: 0.8</text>
+
+  <rect x="520" y="66" width="110" height="36" rx="4" fill="#e4ecf7" stroke="#36c" stroke-width="1"/>
+  <text x="575" y="80" text-anchor="middle" font-size="10" fill="#36c" font-weight="bold">Social ×10</text>
+  <text x="575" y="93" text-anchor="middle" font-size="9" fill="#666">social_threat: 0.7</text>
+
+  <!-- Partition label -->
+  <text x="510" y="118" text-anchor="middle" font-size="9" fill="#666" font-style="italic">partition by dominant input</text>
+
+  <!-- Arrows to separate pools -->
+  <line x1="445" y1="102" x2="445" y2="140" stroke="#c33" marker-end="url(#arrow)"/>
+  <line x1="575" y1="102" x2="575" y2="140" stroke="#36c" marker-end="url(#arrow)"/>
+
+  <!-- Pool boxes -->
+  <rect x="385" y="144" width="120" height="28" rx="4" fill="#fff3cd" stroke="#b8860b" stroke-width="1"/>
+  <text x="445" y="162" text-anchor="middle" font-size="9" fill="#6b4c00">Max-Pool (threat)</text>
+
+  <rect x="515" y="144" width="120" height="28" rx="4" fill="#fff3cd" stroke="#b8860b" stroke-width="1"/>
+  <text x="575" y="162" text-anchor="middle" font-size="9" fill="#6b4c00">Max-Pool (social)</text>
+
+  <!-- Arrows to settles -->
+  <line x1="445" y1="172" x2="445" y2="192" stroke="#c33" marker-end="url(#arrow)"/>
+  <line x1="575" y1="172" x2="575" y2="192" stroke="#36c" marker-end="url(#arrow)"/>
+
+  <!-- CAPS settles -->
+  <rect x="390" y="196" width="110" height="28" rx="4" fill="#e8e8e8" stroke="#c33" stroke-width="1"/>
+  <text x="445" y="214" text-anchor="middle" font-size="9" font-weight="bold" fill="#c33">CAPS Settle</text>
+
+  <rect x="520" y="196" width="110" height="28" rx="4" fill="#e8e8e8" stroke="#36c" stroke-width="1"/>
+  <text x="575" y="214" text-anchor="middle" font-size="9" font-weight="bold" fill="#36c">CAPS Settle</text>
+
+  <!-- Arrows to results -->
+  <line x1="445" y1="224" x2="445" y2="244" stroke="#c33" marker-end="url(#arrow)"/>
+  <line x1="575" y1="224" x2="575" y2="244" stroke="#36c" marker-end="url(#arrow)"/>
+
+  <!-- Results -->
+  <rect x="385" y="248" width="120" height="40" rx="4" fill="#fce4e4" stroke="#c33" stroke-width="1"/>
+  <text x="445" y="264" text-anchor="middle" font-size="9" fill="#c33" font-weight="bold">12 attractors</text>
+  <text x="445" y="278" text-anchor="middle" font-size="9" fill="#c33">physical_threat</text>
+
+  <rect x="515" y="248" width="120" height="40" rx="4" fill="#e4ecf7" stroke="#36c" stroke-width="1"/>
+  <text x="575" y="264" text-anchor="middle" font-size="9" fill="#36c" font-weight="bold">12 attractors</text>
+  <text x="575" y="278" text-anchor="middle" font-size="9" fill="#36c">social_threat</text>
+
+  <!-- Combined result -->
+  <rect x="410" y="300" width="200" height="40" rx="4" fill="#d4edda" stroke="#2a7" stroke-width="1.5"/>
+  <text x="510" y="316" text-anchor="middle" font-size="10" fill="#155724" font-weight="bold">24 attractors total</text>
+  <text x="510" y="330" text-anchor="middle" font-size="9" fill="#155724">Both contexts represented</text>
+
+  <line x1="445" y1="288" x2="480" y2="300" stroke="#555" marker-end="url(#arrow)"/>
+  <line x1="575" y1="288" x2="540" y2="300" stroke="#555" marker-end="url(#arrow)"/>
+
+  <!-- Footer note -->
+  <text x="360" y="390" text-anchor="middle" font-size="9" fill="#999">Weight learning collected across all partitions, applied in one save</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 280" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <!-- Title -->
+  <text x="260" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Batch vs Sequential Consolidation — Attractor Diversity</text>
+
+  <!-- Batched pipeline -->
+  <rect x="30" y="50" width="220" height="200" rx="8" fill="#fff3e0" stroke="#ff9800" stroke-width="1.5"/>
+  <text x="140" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#e65100">Batched (mixed/day)</text>
+
+  <!-- Input mix -->
+  <rect x="50" y="85" width="80" height="28" rx="4" fill="#ef5350" opacity="0.8"/>
+  <text x="90" y="103" text-anchor="middle" font-size="10" fill="white">10 threat</text>
+  <rect x="140" y="85" width="80" height="28" rx="4" fill="#42a5f5" opacity="0.8"/>
+  <text x="180" y="103" text-anchor="middle" font-size="10" fill="white">10 social</text>
+
+  <!-- Arrow down -->
+  <line x1="140" y1="118" x2="140" y2="140" stroke="#888" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <text x="200" y="133" font-size="9" fill="#888">max-pool</text>
+
+  <!-- Composite vector -->
+  <rect x="60" y="145" width="160" height="25" rx="4" fill="#ffcc80"/>
+  <text x="140" y="162" text-anchor="middle" font-size="10" fill="#5d4037">composite: threat dominates</text>
+
+  <!-- Arrow down -->
+  <line x1="140" y1="175" x2="140" y2="195" stroke="#888" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+  <!-- Result -->
+  <rect x="60" y="200" width="160" height="35" rx="4" fill="#ef5350" opacity="0.3" stroke="#ef5350"/>
+  <text x="140" y="215" text-anchor="middle" font-size="11" font-weight="bold" fill="#c62828">16 nodes</text>
+  <text x="140" y="228" text-anchor="middle" font-size="9" fill="#c62828">ALL physical_threat</text>
+
+  <!-- Sequential pipeline -->
+  <rect x="270" y="50" width="220" height="200" rx="8" fill="#e8f5e9" stroke="#4caf50" stroke-width="1.5"/>
+  <text x="380" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e7d32">Sequential (separated)</text>
+
+  <!-- Phase 1 -->
+  <rect x="290" y="85" width="80" height="28" rx="4" fill="#ef5350" opacity="0.8"/>
+  <text x="330" y="103" text-anchor="middle" font-size="10" fill="white">threat days</text>
+  <text x="375" y="103" font-size="10" fill="#888">→</text>
+  <rect x="385" y="85" width="80" height="28" rx="4" fill="#ef5350" opacity="0.3" stroke="#ef5350"/>
+  <text x="425" y="103" text-anchor="middle" font-size="9" fill="#c62828">9 nodes</text>
+
+  <!-- Phase 2 -->
+  <rect x="290" y="125" width="80" height="28" rx="4" fill="#42a5f5" opacity="0.8"/>
+  <text x="330" y="143" text-anchor="middle" font-size="10" fill="white">social days</text>
+  <text x="375" y="143" font-size="10" fill="#888">→</text>
+  <rect x="385" y="125" width="80" height="28" rx="4" fill="#42a5f5" opacity="0.3" stroke="#42a5f5"/>
+  <text x="425" y="143" text-anchor="middle" font-size="9" fill="#1565c0">15 nodes</text>
+
+  <!-- Result -->
+  <rect x="300" y="200" width="160" height="35" rx="4" fill="#4caf50" opacity="0.2" stroke="#4caf50"/>
+  <text x="380" y="215" text-anchor="middle" font-size="11" font-weight="bold" fill="#2e7d32">24 nodes</text>
+  <text x="380" y="228" text-anchor="middle" font-size="9" fill="#2e7d32">physical_threat + social_threat</text>
+
+  <!-- Arrow marker -->
+  <defs>
+    <marker id="arr2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6" fill="none" stroke="#888" stroke-width="1"/>
+    </marker>
+  </defs>
+</svg>
