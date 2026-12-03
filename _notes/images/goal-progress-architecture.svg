@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="Inter, -apple-system, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1e2e"/>
+      <stop offset="100%" stop-color="#181825"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="720" height="400" fill="url(#bg)" rx="8"/>
+
+  <text x="360" y="32" text-anchor="middle" fill="#cdd6f4" font-size="14" font-weight="600">pages-goal-progress — Component Architecture</text>
+
+  <!-- Host element -->
+  <rect x="30" y="55" width="660" height="310" rx="6" fill="none" stroke="#585b70" stroke-width="1.5" stroke-dasharray="6 3"/>
+  <text x="50" y="75" fill="#7f849c" font-size="11">&lt;pages-goal-progress&gt;  role="region"  aria-label="Goal progress"</text>
+
+  <!-- Sidebar -->
+  <rect x="50" y="95" width="200" height="255" rx="4" fill="#282a3a" stroke="#3b3d52"/>
+  <text x="150" y="115" text-anchor="middle" fill="#89b4fa" font-size="11" font-weight="600">&lt;nav&gt; Sidebar</text>
+
+  <!-- Breadcrumb items -->
+  <rect x="65" y="130" width="170" height="36" rx="4" fill="rgba(166,227,161,0.1)" stroke="rgba(166,227,161,0.3)"/>
+  <circle cx="80" cy="148" r="8" fill="#a6e3a1"/>
+  <text cx="80" cy="148" x="80" y="152" text-anchor="middle" fill="#1e1e2e" font-size="9" font-weight="700">✓</text>
+  <text x="95" y="152" fill="#cdd6f4" font-size="11">Database installed</text>
+
+  <rect x="85" y="170" width="2" height="8" fill="#74c7a4"/>
+
+  <rect x="65" y="182" width="170" height="36" rx="4" fill="rgba(137,180,250,0.15)" stroke="rgba(137,180,250,0.3)"/>
+  <circle cx="80" cy="200" r="8" fill="#89b4fa"/>
+  <text x="95" y="204" fill="#cdd6f4" font-size="11" font-weight="500">Configure conn.</text>
+  <text x="225" y="204" fill="#89b4fa" font-size="9">← active</text>
+
+  <rect x="85" y="222" width="2" height="8" fill="#45475a"/>
+
+  <rect x="65" y="234" width="170" height="36" rx="4" fill="transparent"/>
+  <circle cx="80" cy="252" r="7" fill="none" stroke="#585b70" stroke-width="2"/>
+  <text x="95" y="256" fill="#7f849c" font-size="11">App ready</text>
+
+  <!-- Content area -->
+  <rect x="275" y="95" width="395" height="255" rx="4" fill="#282a3a" stroke="#3b3d52"/>
+  <text x="472" y="115" text-anchor="middle" fill="#89b4fa" font-size="11" font-weight="600">&lt;slot&gt; Content Area</text>
+  <rect x="295" y="130" width="355" height="200" rx="4" fill="rgba(255,255,255,0.03)" stroke="#3b3d52" stroke-dasharray="4 2"/>
+  <text x="472" y="220" text-anchor="middle" fill="#585b70" font-size="12">Consumer-rendered content</text>
+  <text x="472" y="240" text-anchor="middle" fill="#585b70" font-size="11">for the selected goal</text>
+
+  <!-- Event arrow -->
+  <line x1="250" y1="380" x2="470" y2="380" stroke="#f9e2af" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f9e2af"/>
+    </marker>
+  </defs>
+  <text x="360" y="375" text-anchor="middle" fill="#f9e2af" font-size="10">pages-event  topic: goal:selected  payload: { id }</text>
+</svg>
