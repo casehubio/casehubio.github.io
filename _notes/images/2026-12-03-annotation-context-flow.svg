@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#334155" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="320" rx="8" fill="#f8fafc"/>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">AnnotationContext Flow Through PlaybookRunnerCore</text>
+
+  <!-- Raw YAML -->
+  <rect x="30" y="60" width="120" height="50" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="90" y="82" text-anchor="middle" font-weight="500" fill="#0c4a6e">Raw YAML</text>
+  <text x="90" y="97" text-anchor="middle" font-size="11" fill="#475569">#@ annotations</text>
+
+  <!-- AnnotationExtractor -->
+  <rect x="200" y="60" width="150" height="50" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="275" y="82" text-anchor="middle" font-weight="500" fill="#78350f">AnnotationExtractor</text>
+  <text x="275" y="97" text-anchor="middle" font-size="11" fill="#475569">extract(yaml)</text>
+
+  <!-- Arrow YAML -> Extractor -->
+  <line x1="150" y1="85" x2="195" y2="85" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- AnnotationMap -->
+  <rect x="410" y="60" width="120" height="50" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="470" y="82" text-anchor="middle" font-weight="500" fill="#14532d">AnnotationMap</text>
+  <text x="470" y="97" text-anchor="middle" font-size="11" fill="#475569">step -> annotations</text>
+
+  <!-- Arrow Extractor -> AnnotationMap -->
+  <line x1="350" y1="85" x2="405" y2="85" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Walker.resolve -->
+  <rect x="200" y="150" width="150" height="50" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2"/>
+  <text x="275" y="172" text-anchor="middle" font-weight="500" fill="#312e81">Walker.resolve()</text>
+  <text x="275" y="187" text-anchor="middle" font-size="11" fill="#475569">steps + annotations</text>
+
+  <!-- Arrow AnnotationMap -> Walker.resolve -->
+  <line x1="470" y1="110" x2="470" y2="140" stroke="#334155" stroke-width="1.2" stroke-dasharray="4"/>
+  <line x1="470" y1="140" x2="355" y2="175" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- ResolvedSteps -->
+  <rect x="410" y="150" width="130" height="50" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="475" y="172" text-anchor="middle" font-weight="500" fill="#14532d">ResolvedSteps</text>
+  <text x="475" y="187" text-anchor="middle" font-size="11" fill="#475569">with annotations</text>
+
+  <!-- Arrow Walker -> ResolvedSteps -->
+  <line x1="350" y1="175" x2="405" y2="175" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Walker.callHandlers -->
+  <rect x="200" y="240" width="150" height="50" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2"/>
+  <text x="275" y="257" text-anchor="middle" font-weight="500" fill="#312e81">callHandlers()</text>
+  <text x="275" y="275" text-anchor="middle" font-size="11" fill="#475569">resolved + handlers</text>
+
+  <!-- Arrow ResolvedSteps -> callHandlers -->
+  <line x1="475" y1="200" x2="475" y2="230" stroke="#334155" stroke-width="1.2" stroke-dasharray="4"/>
+  <line x1="475" y1="230" x2="355" y2="265" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- AnnotationContext -->
+  <rect x="410" y="240" width="180" height="50" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.2"/>
+  <text x="500" y="257" text-anchor="middle" font-weight="500" fill="#831843">AnnotationContext</text>
+  <text x="500" y="275" text-anchor="middle" font-size="11" fill="#475569">"playbook", {name: ...}</text>
+
+  <!-- Arrow context -> callHandlers -->
+  <line x1="410" y1="265" x2="355" y2="265" stroke="#db2777" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- DomainAnnotationHandler -->
+  <rect x="30" y="240" width="140" height="50" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="100" y="257" text-anchor="middle" font-weight="500" fill="#78350f">Handler</text>
+  <text x="100" y="275" text-anchor="middle" font-size="11" fill="#475569">handle(step, ctx)</text>
+
+  <!-- Arrow callHandlers -> Handler -->
+  <line x1="200" y1="265" x2="175" y2="265" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Before label -->
+  <text x="640" y="90" font-size="11" fill="#94a3b8">Before: UNKNOWN</text>
+  <text x="640" y="270" font-size="11" fill="#db2777" font-weight="500">After: "playbook"</text>
+</svg>
