@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <!-- Background -->
+  <rect width="820" height="420" fill="#fafafa" rx="4"/>
+
+  <!-- BEFORE -->
+  <text x="195" y="28" font-size="15" font-weight="600" text-anchor="middle" fill="#333">Before</text>
+
+  <!-- Topology box -->
+  <rect x="40" y="42" width="310" height="340" rx="6" fill="#fff" stroke="#c44" stroke-width="2"/>
+  <text x="195" y="66" font-size="14" font-weight="600" fill="#c44" text-anchor="middle">CentralisedTopology</text>
+
+  <!-- Immutable config -->
+  <rect x="56" y="80" width="278" height="68" rx="4" fill="#e8f5e9" stroke="#66bb6a"/>
+  <text x="195" y="98" font-size="12" font-weight="500" fill="#2e7d32" text-anchor="middle">Immutable Config</text>
+  <text x="195" y="116" font-size="11" fill="#555" text-anchor="middle">routingStrategy, aggregationStrategy,</text>
+  <text x="195" y="132" font-size="11" fill="#555" text-anchor="middle">terminationCondition, candidateSupplier</text>
+
+  <!-- Mutable per-case state -->
+  <rect x="56" y="158" width="278" height="68" rx="4" fill="#ffebee" stroke="#ef5350"/>
+  <text x="195" y="176" font-size="12" font-weight="500" fill="#c62828" text-anchor="middle">Mutable Per-Case State ⚠</text>
+  <text x="195" y="194" font-size="11" fill="#555" text-anchor="middle">loops, cascadeHandler, bridgedStates,</text>
+  <text x="195" y="210" font-size="11" fill="#555" text-anchor="middle">groupId, tenancyId — overwritten!</text>
+
+  <!-- Methods -->
+  <rect x="56" y="236" width="278" height="68" rx="4" fill="#fff3e0" stroke="#ffa726"/>
+  <text x="195" y="254" font-size="12" font-weight="500" fill="#e65100" text-anchor="middle">Interface Methods</text>
+  <text x="195" y="272" font-size="11" fill="#555" text-anchor="middle">configure() → CoordinationPlan</text>
+  <text x="195" y="288" font-size="11" fill="#555" text-anchor="middle">onFeedback(), onSwarmEvent(), onDegradation()</text>
+
+  <!-- Warning -->
+  <rect x="56" y="316" width="278" height="52" rx="4" fill="#fce4ec" stroke="#e53935" stroke-dasharray="4,2"/>
+  <text x="195" y="338" font-size="11" font-weight="500" fill="#b71c1c" text-anchor="middle">Case B configure() overwrites Case A state</text>
+  <text x="195" y="354" font-size="11" fill="#b71c1c" text-anchor="middle">→ shared loops, budgets, cascade handlers</text>
+
+  <!-- Arrow -->
+  <path d="M 380 210 L 430 210" stroke="#666" stroke-width="2" marker-end="url(#arrow)"/>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#666"/></marker></defs>
+
+  <!-- AFTER -->
+  <text x="620" y="28" font-size="15" font-weight="600" text-anchor="middle" fill="#333">After</text>
+
+  <!-- Topology box (smaller) -->
+  <rect x="460" y="42" width="320" height="140" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+  <text x="620" y="66" font-size="14" font-weight="600" fill="#2e7d32" text-anchor="middle">CentralisedTopology</text>
+
+  <!-- Immutable only -->
+  <rect x="476" y="80" width="288" height="48" rx="4" fill="#e8f5e9" stroke="#66bb6a"/>
+  <text x="620" y="98" font-size="12" font-weight="500" fill="#2e7d32" text-anchor="middle">Immutable Config Only</text>
+  <text x="620" y="114" font-size="11" fill="#555" text-anchor="middle">strategies, policies, candidate supplier</text>
+
+  <!-- configure returns -->
+  <text x="620" y="150" font-size="12" font-weight="500" fill="#1565c0" text-anchor="middle">configure() → SwarmAwareRuntime</text>
+  <text x="620" y="168" font-size="11" fill="#555" text-anchor="middle">each call creates a fresh runtime</text>
+
+  <!-- Runtime A -->
+  <rect x="460" y="200" width="150" height="176" rx="6" fill="#e3f2fd" stroke="#1976d2" stroke-width="1.5"/>
+  <text x="535" y="220" font-size="12" font-weight="600" fill="#1565c0" text-anchor="middle">Runtime (Case A)</text>
+  <text x="535" y="242" font-size="10" fill="#555" text-anchor="middle">loops</text>
+  <text x="535" y="258" font-size="10" fill="#555" text-anchor="middle">cascadeHandler</text>
+  <text x="535" y="274" font-size="10" fill="#555" text-anchor="middle">budgetPool</text>
+  <line x1="476" y1="288" x2="596" y2="288" stroke="#90caf9"/>
+  <text x="535" y="306" font-size="10" fill="#555" text-anchor="middle">onSwarmEvent()</text>
+  <text x="535" y="322" font-size="10" fill="#555" text-anchor="middle">onFeedback()</text>
+  <text x="535" y="338" font-size="10" fill="#555" text-anchor="middle">onDegradation()</text>
+  <text x="535" y="358" font-size="10" fill="#555" text-anchor="middle">plan()</text>
+
+  <!-- Runtime B -->
+  <rect x="630" y="200" width="150" height="176" rx="6" fill="#e3f2fd" stroke="#1976d2" stroke-width="1.5"/>
+  <text x="705" y="220" font-size="12" font-weight="600" fill="#1565c0" text-anchor="middle">Runtime (Case B)</text>
+  <text x="705" y="242" font-size="10" fill="#555" text-anchor="middle">loops</text>
+  <text x="705" y="258" font-size="10" fill="#555" text-anchor="middle">cascadeHandler</text>
+  <text x="705" y="274" font-size="10" fill="#555" text-anchor="middle">budgetPool</text>
+  <line x1="646" y1="288" x2="766" y2="288" stroke="#90caf9"/>
+  <text x="705" y="306" font-size="10" fill="#555" text-anchor="middle">onSwarmEvent()</text>
+  <text x="705" y="322" font-size="10" fill="#555" text-anchor="middle">onFeedback()</text>
+  <text x="705" y="338" font-size="10" fill="#555" text-anchor="middle">onDegradation()</text>
+  <text x="705" y="358" font-size="10" fill="#555" text-anchor="middle">plan()</text>
+
+  <!-- Independent label -->
+  <text x="620" y="400" font-size="11" font-weight="500" fill="#1565c0" text-anchor="middle">Independent state — no cross-case contamination</text>
+</svg>
