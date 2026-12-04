@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1e2e"/>
+      <stop offset="100%" stop-color="#181825"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="720" height="420" fill="url(#bg)" rx="12"/>
+
+  <!-- Layer labels -->
+  <text x="30" y="40" fill="#6c7086" font-size="11" font-weight="600" letter-spacing="1.5">PRIMITIVE LAYERS</text>
+  <text x="470" y="40" fill="#6c7086" font-size="11" font-weight="600" letter-spacing="1.5">DOMAIN CONSUMERS</text>
+
+  <!-- Layer 1: Types -->
+  <rect x="30" y="310" width="400" height="70" rx="8" fill="#313244" stroke="#45475a" stroke-width="1"/>
+  <text x="50" y="338" fill="#cdd6f4" font-size="13" font-weight="600">Layer 1 — Types</text>
+  <text x="50" y="358" fill="#a6adc8" font-size="11">StatusStepNode { id, label, variant }</text>
+  <text x="50" y="372" fill="#a6adc8" font-size="11">StatusStepVariant: success | warning | danger | neutral | info | accent</text>
+
+  <!-- Layer 2: Render function -->
+  <rect x="30" y="220" width="400" height="70" rx="8" fill="#313244" stroke="#45475a" stroke-width="1"/>
+  <text x="50" y="248" fill="#cdd6f4" font-size="13" font-weight="600">Layer 2 — Item Render Function</text>
+  <text x="50" y="268" fill="#a6adc8" font-size="11">renderStatusStepItem(node, content?) → TemplateResult</text>
+  <text x="50" y="282" fill="#a6adc8" font-size="11">statusStepItemStyles — dot + label CSS</text>
+
+  <!-- Layer 3: Web component -->
+  <rect x="30" y="60" width="400" height="140" rx="8" fill="#313244" stroke="#89b4fa" stroke-width="1.5"/>
+  <text x="50" y="88" fill="#89b4fa" font-size="13" font-weight="600">&lt;pages-status-step-list&gt;</text>
+  <text x="50" y="110" fill="#a6adc8" font-size="11">direction: vertical | horizontal</text>
+  <text x="50" y="126" fill="#a6adc8" font-size="11">items, selectedId, renderItem, renderConnector</text>
+  <text x="50" y="142" fill="#a6adc8" font-size="11">additionalStyles — shadow DOM styling injection</text>
+  <text x="50" y="162" fill="#a6adc8" font-size="11">RovingTabindexMixin → keyboard nav</text>
+  <text x="50" y="178" fill="#a6adc8" font-size="11">emitPagesEvent('status-step:select')</text>
+
+  <!-- Consumer 1: Goal Progress -->
+  <rect x="470" y="60" width="220" height="100" rx="8" fill="#313244" stroke="#a6e3a1" stroke-width="1.5"/>
+  <text x="490" y="88" fill="#a6e3a1" font-size="13" font-weight="600">PagesGoalProgress</text>
+  <text x="490" y="108" fill="#a6adc8" font-size="11">goalToStepNode() mapping</text>
+  <text x="490" y="124" fill="#a6adc8" font-size="11">renderItem → dot + label + desc</text>
+  <text x="490" y="140" fill="#a6adc8" font-size="11">status-step:select → goal:selected</text>
+
+  <!-- Consumer 2: Event Timeline -->
+  <rect x="470" y="180" width="220" height="120" rx="8" fill="#313244" stroke="#f9e2af" stroke-width="1.5"/>
+  <text x="490" y="208" fill="#f9e2af" font-size="13" font-weight="600">PagesEventTimeline</text>
+  <text x="490" y="228" fill="#a6adc8" font-size="11">eventToStepNode() mapping</text>
+  <text x="490" y="244" fill="#a6adc8" font-size="11">renderItem → timestamps, detail</text>
+  <text x="490" y="260" fill="#a6adc8" font-size="11">renderConnector (horizontal)</text>
+  <text x="490" y="276" fill="#a6adc8" font-size="11">status-step:select →</text>
+  <text x="490" y="290" fill="#a6adc8" font-size="11">  event-timeline:node-selected</text>
+
+  <!-- Arrows from consumers to primitive -->
+  <path d="M 470 110 L 440 110" stroke="#a6e3a1" stroke-width="1.5" fill="none" marker-end="url(#arrow-green)"/>
+  <path d="M 470 240 L 440 150" stroke="#f9e2af" stroke-width="1.5" fill="none" marker-end="url(#arrow-yellow)"/>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#a6e3a1"/>
+    </marker>
+    <marker id="arrow-yellow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#f9e2af"/>
+    </marker>
+  </defs>
+
+  <!-- Layer arrows (upward) -->
+  <path d="M 230 310 L 230 295" stroke="#585b70" stroke-width="1" fill="none" marker-end="url(#arrow-dim)"/>
+  <path d="M 230 220 L 230 205" stroke="#585b70" stroke-width="1" fill="none" marker-end="url(#arrow-dim)"/>
+  <defs>
+    <marker id="arrow-dim" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <path d="M 0 0 L 6 2.5 L 0 5 Z" fill="#585b70"/>
+    </marker>
+  </defs>
+
+  <!-- Package label -->
+  <text x="30" y="406" fill="#585b70" font-size="10">@casehubio/pages-primitives/status-step</text>
+  <text x="470" y="406" fill="#585b70" font-size="10">pages-goal-progress, pages-viz</text>
+</svg>
