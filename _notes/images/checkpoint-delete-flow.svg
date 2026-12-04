@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Checkpoint Lifecycle on Terminal Completion</text>
+
+  <!-- CheckpointingListener -->
+  <rect x="30" y="50" width="180" height="50" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="120" y="72" text-anchor="middle" font-weight="600" fill="#0c4a6e">CheckpointingListener</text>
+  <text x="120" y="88" text-anchor="middle" font-size="11" fill="#475569">onTermination()</text>
+
+  <!-- Decision diamond -->
+  <polygon points="360,55 430,80 360,105 290,80" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="360" y="84" text-anchor="middle" font-size="12" font-weight="500" fill="#92400e">Continue?</text>
+
+  <!-- Continue path -->
+  <rect x="510" y="55" width="180" height="50" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="600" y="72" text-anchor="middle" font-weight="600" fill="#0c4a6e">writeCheckpoint()</text>
+  <text x="600" y="88" text-anchor="middle" font-size="11" fill="#475569">persist to EventLog</text>
+
+  <!-- Terminal path label -->
+  <text x="360" y="135" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="600">Terminal</text>
+
+  <!-- DeleteFn -->
+  <rect x="270" y="150" width="180" height="50" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="360" y="172" text-anchor="middle" font-weight="600" fill="#991b1b">deleteFn.delete()</text>
+  <text x="360" y="188" text-anchor="middle" font-size="11" fill="#475569">caseId, patternId, tenancyId</text>
+
+  <!-- PatternCheckpointStore -->
+  <rect x="270" y="230" width="180" height="50" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="360" y="252" text-anchor="middle" font-weight="600" fill="#166534">PatternCheckpointStore</text>
+  <text x="360" y="268" text-anchor="middle" font-size="11" fill="#475569">delete()</text>
+
+  <!-- EventLogRepository -->
+  <rect x="250" y="300" width="220" height="36" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="360" y="323" text-anchor="middle" font-weight="500" fill="#166534">EventLogRepository.deleteByCaseAndWorkerAndType()</text>
+
+  <!-- Arrows -->
+  <!-- Listener to Decision -->
+  <line x1="210" y1="80" x2="288" y2="80" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Decision to Continue -->
+  <line x1="430" y1="80" x2="508" y2="80" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="468" y="72" text-anchor="middle" font-size="11" fill="#16a34a" font-weight="600">Yes</text>
+
+  <!-- Decision to DeleteFn -->
+  <line x1="360" y1="105" x2="360" y2="148" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <text x="348" y="125" text-anchor="end" font-size="11" fill="#dc2626" font-weight="600">No</text>
+
+  <!-- DeleteFn to Store -->
+  <line x1="360" y1="200" x2="360" y2="228" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+  <!-- Store to Repository -->
+  <line x1="360" y1="280" x2="360" y2="298" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Was no-op label -->
+  <rect x="490" y="238" width="140" height="30" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="560" y="252" text-anchor="middle" font-size="11" fill="#991b1b">was no-op until #578</text>
+  <line x1="490" y1="253" x2="452" y2="253" stroke="#fca5a5" stroke-width="1" stroke-dasharray="4,3"/>
+</svg>
