@@ -1,88 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <style>
+    .title { font-size: 14px; font-weight: 600; fill: #374151; }
+    .label { font-size: 12px; fill: #374151; }
+    .sublabel { font-size: 11px; fill: #6b7280; }
+    .box { rx: 6; ry: 6; stroke-width: 1.5; }
+    .arrow { stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+    .gate { fill: #fef2f2; stroke: #ef4444; }
+    .producer { fill: #eff6ff; stroke: #3b82f6; }
+    .consumer { fill: #f0fdf4; stroke: #22c55e; }
+    .new { fill: #faf5ff; stroke: #a855f7; }
+    .dim { opacity: 0.4; }
+  </style>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
-    </marker>
-    <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#dc2626"/>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#6b7280"/>
     </marker>
   </defs>
 
-  <!-- Title -->
-  <text x="400" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">Per-Tick CAPS Settlement — Before and After</text>
+  <!-- Before -->
+  <text x="170" y="22" text-anchor="middle" class="title">Before</text>
+  <line x1="10" y1="30" x2="330" y2="30" stroke="#e5e7eb" stroke-width="1"/>
 
-  <!-- BEFORE -->
-  <text x="200" y="58" text-anchor="middle" font-size="14" font-weight="600" fill="#dc2626">Before</text>
+  <rect x="40" y="45" width="260" height="150" class="box gate" stroke-dasharray="4,3"/>
+  <text x="170" y="63" text-anchor="middle" class="label">EmotionRegulationTickParticipant</text>
 
-  <rect x="30" y="70" width="160" height="36" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="110" y="93" text-anchor="middle" fill="#991b1b" font-size="12">settleSituation()</text>
+  <rect x="60" y="78" width="220" height="28" class="box producer"/>
+  <text x="170" y="97" text-anchor="middle" class="label">settleSituation()</text>
 
-  <rect x="210" y="70" width="160" height="36" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="290" y="88" text-anchor="middle" fill="#991b1b" font-size="11">assembleSocialContext</text>
-  <text x="290" y="101" text-anchor="middle" fill="#991b1b" font-size="10">(duplicate call)</text>
+  <rect x="60" y="114" width="220" height="28" class="box producer"/>
+  <text x="170" y="133" text-anchor="middle" class="label">assembleSocialContextInputs()</text>
 
-  <!-- SQLite reads -->
-  <rect x="30" y="120" width="78" height="28" rx="4" fill="#fee2e2" stroke="#ef4444"/>
-  <text x="69" y="139" text-anchor="middle" fill="#991b1b" font-size="10">loadState #1</text>
-  <rect x="112" y="120" width="78" height="28" rx="4" fill="#fee2e2" stroke="#ef4444"/>
-  <text x="151" y="139" text-anchor="middle" fill="#991b1b" font-size="10">settle + rest</text>
+  <text x="170" y="168" text-anchor="middle" class="sublabel">Gated: regulation on + emotions + discrepancy</text>
+  <text x="170" y="183" text-anchor="middle" class="sublabel">Situational personality gets nothing when gate closed</text>
 
-  <rect x="210" y="120" width="78" height="28" rx="4" fill="#fee2e2" stroke="#ef4444"/>
-  <text x="249" y="139" text-anchor="middle" fill="#991b1b" font-size="10">loadState #2</text>
-  <rect x="292" y="120" width="78" height="28" rx="4" fill="#fee2e2" stroke="#ef4444"/>
-  <text x="331" y="139" text-anchor="middle" fill="#991b1b" font-size="10">settle (dup)</text>
+  <rect x="40" y="210" width="120" height="32" class="box consumer"/>
+  <text x="100" y="230" text-anchor="middle" class="label">Coping</text>
 
-  <!-- Consumers before -->
-  <rect x="30" y="165" width="110" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
-  <text x="85" y="184" text-anchor="middle" fill="#334155" font-size="11">Regulation</text>
-  <rect x="155" y="165" width="110" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
-  <text x="210" y="184" text-anchor="middle" fill="#334155" font-size="11">Coping</text>
-  <rect x="280" y="165" width="110" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
-  <text x="335" y="184" text-anchor="middle" fill="#334155" font-size="11">Sit. Personality</text>
+  <rect x="180" y="210" width="120" height="32" class="box consumer dim"/>
+  <text x="240" y="230" text-anchor="middle" class="label">Situational</text>
 
-  <!-- learning -->
-  <rect x="100" y="210" width="120" height="28" rx="4" fill="#fee2e2" stroke="#ef4444"/>
-  <text x="160" y="229" text-anchor="middle" fill="#991b1b" font-size="10">loadState #3–7</text>
-  <text x="160" y="244" fill="#991b1b" font-size="9" text-anchor="middle">(updateAndSave retries)</text>
+  <path d="M170,195 L100,210" class="arrow" stroke="#6b7280"/>
+  <path d="M170,195 L240,210" class="arrow" stroke="#d1d5db"/>
 
-  <text x="200" y="272" text-anchor="middle" font-size="12" fill="#991b1b" font-weight="600">3–7 SQLite reads per tick</text>
+  <!-- After -->
+  <text x="540" y="22" text-anchor="middle" class="title">After</text>
+  <line x1="380" y1="30" x2="710" y2="30" stroke="#e5e7eb" stroke-width="1"/>
 
-  <!-- AFTER -->
-  <text x="600" y="58" text-anchor="middle" font-size="14" font-weight="600" fill="#16a34a">After</text>
+  <rect x="430" y="45" width="220" height="50" class="box new"/>
+  <text x="540" y="68" text-anchor="middle" class="label">CapsSettlementParticipant</text>
+  <text x="540" y="84" text-anchor="middle" class="sublabel">any fresh appraisal → settle</text>
 
-  <rect x="500" y="70" width="200" height="36" rx="6" fill="#f0fdf4" stroke="#86efac"/>
-  <text x="600" y="93" text-anchor="middle" fill="#166534" font-size="12">settleSituation() — once</text>
+  <rect x="390" y="125" width="130" height="40" class="box consumer"/>
+  <text x="455" y="142" text-anchor="middle" class="label">Regulation</text>
+  <text x="455" y="156" text-anchor="middle" class="sublabel">(cascade + learn)</text>
 
-  <!-- Single load + cache -->
-  <rect x="510" y="120" width="88" height="28" rx="4" fill="#dcfce7" stroke="#4ade80"/>
-  <text x="554" y="139" text-anchor="middle" fill="#166534" font-size="10">loadState</text>
-  <rect x="602" y="120" width="88" height="28" rx="4" fill="#dcfce7" stroke="#4ade80"/>
-  <text x="646" y="139" text-anchor="middle" fill="#166534" font-size="10">settle + rest</text>
+  <rect x="550" y="125" width="130" height="40" class="box consumer"/>
+  <text x="615" y="142" text-anchor="middle" class="label">Coping</text>
+  <text x="615" y="156" text-anchor="middle" class="sublabel">(attractors)</text>
 
-  <!-- SettledSituation artifact -->
-  <rect x="525" y="162" width="150" height="28" rx="12" fill="#dbeafe" stroke="#93c5fd"/>
-  <text x="600" y="181" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="600">SettledSituation</text>
+  <rect x="430" y="190" width="220" height="40" class="box consumer"/>
+  <text x="540" y="210" text-anchor="middle" class="label">Situational Personality</text>
+  <text x="540" y="223" text-anchor="middle" class="sublabel">(activations — always present)</text>
 
-  <!-- arrows to consumers -->
-  <line x1="560" y1="190" x2="510" y2="215" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow)"/>
-  <line x1="600" y1="190" x2="600" y2="215" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow)"/>
-  <line x1="640" y1="190" x2="690" y2="215" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path d="M500,95 L455,125" class="arrow" stroke="#6b7280"/>
+  <path d="M580,95 L615,125" class="arrow" stroke="#6b7280"/>
+  <path d="M540,95 L540,190" class="arrow" stroke="#6b7280"/>
 
-  <!-- Consumers after -->
-  <rect x="470" y="218" width="90" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
-  <text x="515" y="237" text-anchor="middle" fill="#334155" font-size="11">Regulation</text>
-  <rect x="565" y="218" width="90" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
-  <text x="610" y="237" text-anchor="middle" fill="#334155" font-size="11">Coping</text>
-  <rect x="660" y="218" width="90" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
-  <text x="705" y="237" text-anchor="middle" fill="#334155" font-size="11">Sit. Personality</text>
+  <!-- Principle -->
+  <rect x="40" y="275" width="640" height="50" rx="8" ry="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="360" y="297" text-anchor="middle" class="label" font-weight="600">The producer of a shared computation should understand the inputs,</text>
+  <text x="360" y="314" text-anchor="middle" class="label" font-weight="600">not one use of the output.</text>
 
-  <!-- Cache box -->
-  <rect x="530" y="265" width="140" height="28" rx="4" fill="#dcfce7" stroke="#4ade80"/>
-  <text x="600" y="284" text-anchor="middle" fill="#166534" font-size="10">Engine cache (ConcurrentHashMap)</text>
-
-  <text x="600" y="310" text-anchor="middle" font-size="12" fill="#166534" font-weight="600">1 SQLite read per tick (cached)</text>
-
-  <!-- Journal -->
-  <rect x="530" y="325" width="140" height="28" rx="4" fill="#fef3c7" stroke="#fbbf24"/>
-  <text x="600" y="344" text-anchor="middle" fill="#92400e" font-size="10">CapsSettled journal entry</text>
+  <!-- Legend -->
+  <rect x="80" y="345" width="12" height="12" class="box gate"/>
+  <text x="98" y="355" class="sublabel">Consumer-owned (before)</text>
+  <rect x="280" y="345" width="12" height="12" class="box new"/>
+  <text x="298" y="355" class="sublabel">Independent producer (after)</text>
+  <rect x="480" y="345" width="12" height="12" class="box consumer"/>
+  <text x="498" y="355" class="sublabel">Consumer</text>
 </svg>
