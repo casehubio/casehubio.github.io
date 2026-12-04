@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <style>
+      text { font-size: 12px; fill: #1a1a2e; }
+      .title { font-size: 14px; font-weight: 600; }
+      .subtitle { font-size: 11px; fill: #555; }
+      .count { font-size: 20px; font-weight: 700; }
+      .label { font-size: 11px; font-weight: 500; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="420" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" class="title">Methodology Prescription vs Engine Consumption</text>
+  <text x="360" y="48" text-anchor="middle" class="subtitle">What the extraction pipeline was told to produce vs what the cognitive engine actually needs</text>
+
+  <!-- Left column: Before -->
+  <rect x="30" y="70" width="210" height="320" fill="#fff" stroke="#ddd" rx="6"/>
+  <text x="135" y="95" text-anchor="middle" class="label" fill="#c0392b">BEFORE AUDIT</text>
+  <text x="135" y="115" text-anchor="middle" class="subtitle">Methodology prescribed</text>
+
+  <text x="135" y="150" text-anchor="middle" class="count" fill="#c0392b">16</text>
+  <text x="135" y="168" text-anchor="middle" class="label">enrichment dimensions</text>
+
+  <text x="50" y="200" class="subtitle">PAD, OCC (22), SEC (8),</text>
+  <text x="50" y="215" class="subtitle">tendencies, drives, CAPS,</text>
+  <text x="50" y="230" class="subtitle">goals, relationships,</text>
+  <text x="50" y="245" class="subtitle">confidence, sub-thoughts,</text>
+  <text x="50" y="260" class="subtitle">habituation, traits,</text>
+  <text x="50" y="275" class="subtitle">temporal, reflection,</text>
+  <text x="50" y="290" class="subtitle">mood, gut feeling</text>
+
+  <line x1="50" y1="310" x2="220" y2="310" stroke="#eee"/>
+  <text x="50" y="330" class="subtitle" fill="#c0392b">5 disposition axes</text>
+  <text x="50" y="345" class="subtitle" fill="#c0392b">0 PID-5 facets</text>
+  <text x="50" y="360" class="subtitle" fill="#c0392b">0 personality frameworks</text>
+  <text x="50" y="375" class="subtitle" fill="#c0392b">0 cognitive schemas</text>
+
+  <!-- Arrow -->
+  <path d="M 260 230 L 290 230" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#333"/></marker></defs>
+
+  <!-- Middle column: Gap -->
+  <rect x="300" y="70" width="120" height="320" fill="#fff3cd" stroke="#ffc107" rx="6"/>
+  <text x="360" y="95" text-anchor="middle" class="label" fill="#856404">GAP</text>
+  <text x="360" y="115" text-anchor="middle" class="subtitle">Engine needs,</text>
+  <text x="360" y="130" text-anchor="middle" class="subtitle">not prescribed</text>
+
+  <text x="360" y="170" text-anchor="middle" class="count" fill="#856404">23</text>
+  <text x="360" y="188" text-anchor="middle" class="label">missing</text>
+
+  <text x="315" y="215" class="subtitle">12 implemented</text>
+  <text x="315" y="233" class="subtitle">11 planned</text>
+
+  <line x1="315" y1="250" x2="405" y2="250" stroke="#f0e0a0"/>
+  <text x="315" y="270" class="subtitle" fill="#856404">25 PID-5 facets</text>
+  <text x="315" y="285" class="subtitle" fill="#856404">13 frameworks</text>
+  <text x="315" y="300" class="subtitle" fill="#856404">5 sit. modes</text>
+  <text x="315" y="315" class="subtitle" fill="#856404">5 schema types</text>
+  <text x="315" y="330" class="subtitle" fill="#856404">6 moral dims</text>
+  <text x="315" y="345" class="subtitle" fill="#856404">16 defense mech.</text>
+  <text x="315" y="360" class="subtitle" fill="#856404">+ 7 more</text>
+
+  <!-- Arrow -->
+  <path d="M 440 230 L 470 230" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Right column: After -->
+  <rect x="480" y="70" width="210" height="320" fill="#fff" stroke="#ddd" rx="6"/>
+  <text x="585" y="95" text-anchor="middle" class="label" fill="#27ae60">AFTER AUDIT</text>
+  <text x="585" y="115" text-anchor="middle" class="subtitle">Methodology prescribes</text>
+
+  <text x="585" y="150" text-anchor="middle" class="count" fill="#27ae60">35</text>
+  <text x="585" y="168" text-anchor="middle" class="label">enrichment dimensions</text>
+
+  <text x="500" y="200" class="subtitle">Original 16 (updated)</text>
+  <text x="500" y="215" class="subtitle" fill="#27ae60">+ OCC 23, SEC 10</text>
+  <text x="500" y="230" class="subtitle" fill="#27ae60">+ goal taxonomy</text>
+
+  <line x1="500" y1="245" x2="670" y2="245" stroke="#eee"/>
+  <text x="500" y="265" class="subtitle" fill="#27ae60">§4.17 Personality (13 fw)</text>
+  <text x="500" y="280" class="subtitle" fill="#27ae60">§4.18 Situational (5 modes)</text>
+  <text x="500" y="295" class="subtitle" fill="#27ae60">§4.19 Cognitive schemas</text>
+  <text x="500" y="310" class="subtitle" fill="#27ae60">§4.20-21 Identity, attractors</text>
+  <text x="500" y="325" class="subtitle" fill="#27ae60">§4.22-24 Cultural, BDI, beliefs</text>
+  <text x="500" y="340" class="subtitle" fill="#27ae60">§4.25-29 Psych frameworks</text>
+  <text x="500" y="355" class="subtitle" fill="#27ae60">§4.30-35 Data dimensions</text>
+
+  <!-- Bottom bar -->
+  <rect x="30" y="400" width="660" height="16" fill="none"/>
+  <text x="360" y="412" text-anchor="middle" class="subtitle">1738 lines → 2507 lines | 3 extraction phases | 6 dead-schema issues filed</text>
+</svg>
