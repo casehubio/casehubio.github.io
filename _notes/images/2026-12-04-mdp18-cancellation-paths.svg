@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#444"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#c44"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">TurnExecutor Cancellation Paths</text>
+
+  <!-- Column headers -->
+  <text x="130" y="58" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">Mid-Streaming</text>
+  <text x="370" y="58" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">Pre-LLM</text>
+  <text x="600" y="58" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">Concurrent</text>
+
+  <!-- Dividers -->
+  <line x1="245" y1="45" x2="245" y2="400" stroke="#ddd" stroke-width="1" stroke-dasharray="4"/>
+  <line x1="485" y1="45" x2="485" y2="400" stroke="#ddd" stroke-width="1" stroke-dasharray="4"/>
+
+  <!-- === Column 1: Mid-Streaming === -->
+  <rect x="50" y="72" width="160" height="30" rx="4" fill="#e8f4e8" stroke="#4a4"/>
+  <text x="130" y="92" text-anchor="middle" fill="#2a2" font-size="12">Sentence 1 → TTS</text>
+
+  <line x1="130" y1="102" x2="130" y2="122" stroke="#444" marker-end="url(#arrow)"/>
+
+  <rect x="50" y="125" width="160" height="30" rx="4" fill="#fde8e8" stroke="#c44"/>
+  <text x="130" y="145" text-anchor="middle" fill="#a22" font-size="12" font-weight="bold">cancelCurrentTurn()</text>
+
+  <line x1="130" y1="155" x2="130" y2="175" stroke="#c44" marker-end="url(#arrow-red)"/>
+
+  <rect x="50" y="178" width="160" height="30" rx="4" fill="#f5f5f5" stroke="#999" stroke-dasharray="4"/>
+  <text x="130" y="198" text-anchor="middle" fill="#888" font-size="12">Sentence 2 — skipped</text>
+
+  <line x1="130" y1="208" x2="130" y2="228" stroke="#c44" marker-end="url(#arrow-red)"/>
+
+  <rect x="50" y="231" width="160" height="30" rx="4" fill="#f5f5f5" stroke="#999" stroke-dasharray="4"/>
+  <text x="130" y="251" text-anchor="middle" fill="#888" font-size="12">TTS futures cancelled</text>
+
+  <line x1="130" y1="261" x2="130" y2="281" stroke="#444" marker-end="url(#arrow)"/>
+
+  <rect x="40" y="284" width="180" height="34" rx="4" fill="#e8e8f4" stroke="#44a"/>
+  <text x="130" y="306" text-anchor="middle" fill="#228" font-size="12" font-weight="bold">TurnComplete(cancelled)</text>
+
+  <!-- Flag label -->
+  <text x="130" y="340" text-anchor="middle" font-size="11" fill="#c44">volatile flag + cancel(true)</text>
+
+  <!-- === Column 2: Pre-LLM === -->
+  <rect x="290" y="72" width="160" height="30" rx="4" fill="#e8f4e8" stroke="#4a4"/>
+  <text x="370" y="92" text-anchor="middle" fill="#2a2" font-size="12">assemblePrompt()</text>
+
+  <line x1="370" y1="102" x2="370" y2="122" stroke="#444" marker-end="url(#arrow)"/>
+
+  <rect x="290" y="125" width="160" height="30" rx="4" fill="#fde8e8" stroke="#c44"/>
+  <text x="370" y="145" text-anchor="middle" fill="#a22" font-size="12" font-weight="bold">cancel → interrupt</text>
+
+  <line x1="370" y1="155" x2="370" y2="175" stroke="#c44" marker-end="url(#arrow-red)"/>
+
+  <rect x="280" y="178" width="180" height="30" rx="4" fill="#fff3e0" stroke="#e88"/>
+  <text x="370" y="198" text-anchor="middle" fill="#a55" font-size="12">InterruptedException ↑</text>
+
+  <line x1="370" y1="208" x2="370" y2="228" stroke="#c44" marker-end="url(#arrow-red)"/>
+
+  <rect x="290" y="231" width="160" height="30" rx="4" fill="#f5f5f5" stroke="#999" stroke-dasharray="4"/>
+  <text x="370" y="251" text-anchor="middle" fill="#888" font-size="12">LLM — never called</text>
+
+  <line x1="370" y1="261" x2="370" y2="281" stroke="#444" marker-end="url(#arrow)"/>
+
+  <rect x="280" y="284" width="180" height="34" rx="4" fill="#e8e8f4" stroke="#44a"/>
+  <text x="370" y="306" text-anchor="middle" fill="#228" font-size="12" font-weight="bold">TurnComplete(cancelled)</text>
+
+  <text x="370" y="340" text-anchor="middle" font-size="11" fill="#c44">exception IS the control flow</text>
+
+  <!-- === Column 3: Concurrent === -->
+  <rect x="520" y="72" width="160" height="30" rx="4" fill="#e8f4e8" stroke="#4a4"/>
+  <text x="600" y="92" text-anchor="middle" fill="#2a2" font-size="12">LLM running…</text>
+
+  <line x1="600" y1="102" x2="600" y2="122" stroke="#444" marker-end="url(#arrow)"/>
+
+  <rect x="520" y="125" width="160" height="30" rx="4" fill="#fde8e8" stroke="#c44"/>
+  <text x="600" y="145" text-anchor="middle" fill="#a22" font-size="12" font-weight="bold">polling thread cancels</text>
+
+  <line x1="600" y1="155" x2="600" y2="175" stroke="#444" marker-end="url(#arrow)"/>
+
+  <rect x="520" y="178" width="160" height="30" rx="4" fill="#e8f4e8" stroke="#4a4"/>
+  <text x="600" y="198" text-anchor="middle" fill="#2a2" font-size="12">LLM returns response</text>
+
+  <line x1="600" y1="208" x2="600" y2="228" stroke="#c44" marker-end="url(#arrow-red)"/>
+
+  <rect x="520" y="231" width="160" height="30" rx="4" fill="#f5f5f5" stroke="#999" stroke-dasharray="4"/>
+  <text x="600" y="251" text-anchor="middle" fill="#888" font-size="12">TTS — skipped</text>
+
+  <line x1="600" y1="261" x2="600" y2="281" stroke="#444" marker-end="url(#arrow)"/>
+
+  <rect x="520" y="284" width="180" height="34" rx="4" fill="#e8e8f4" stroke="#44a"/>
+  <text x="600" y="306" text-anchor="middle" fill="#228" font-size="12" font-weight="bold">TurnComplete(cancelled)</text>
+
+  <text x="600" y="340" text-anchor="middle" font-size="11" fill="#c44">volatile visibility guarantee</text>
+
+  <!-- Footer -->
+  <text x="360" y="390" text-anchor="middle" font-size="11" fill="#777">Green = executed  |  Dashed = skipped  |  Red arrows = cancellation propagation</text>
+  <text x="360" y="408" text-anchor="middle" font-size="11" fill="#777">All three paths reach TurnComplete(cancelled=true) via the finally block</text>
+</svg>
