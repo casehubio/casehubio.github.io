@@ -1,6 +1,4 @@
 ---
-layout: post
-
 title: "Closing the Feedback Loop's Blind Spots"
 date: 2026-08-30
 author: mdp
