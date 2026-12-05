@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#6c7086" stroke-width="1.5"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#e78284" stroke-width="1.5"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#a6d189" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="420" rx="8" fill="#1e1e2e"/>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" fill="#cdd6f4" font-size="15" font-weight="600">patchSlotReferences: grid vs items property mismatch</text>
+
+  <!-- BEFORE section -->
+  <text x="20" y="60" fill="#e78284" font-size="12" font-weight="600">BEFORE (bug)</text>
+
+  <!-- Component box -->
+  <rect x="30" y="75" width="310" height="140" rx="6" fill="#313244" stroke="#45475a"/>
+  <text x="45" y="95" fill="#89b4fa" font-size="12" font-weight="500">patchSlotReferences(page, resolved)</text>
+
+  <!-- Read from grid -->
+  <rect x="50" y="108" width="130" height="28" rx="4" fill="#1e1e2e" stroke="#a6d189"/>
+  <text x="115" y="126" text-anchor="middle" fill="#a6d189" font-size="11">READ: .grid</text>
+
+  <!-- Patch arrow -->
+  <line x1="180" y1="122" x2="210" y2="122" stroke="#6c7086" marker-end="url(#arr)"/>
+  <text x="195" y="115" text-anchor="middle" fill="#6c7086" font-size="10">patch</text>
+
+  <!-- Write to items -->
+  <rect x="215" y="108" width="110" height="28" rx="4" fill="#1e1e2e" stroke="#e78284"/>
+  <text x="270" y="126" text-anchor="middle" fill="#e78284" font-size="11">WRITE: .items</text>
+
+  <!-- Result -->
+  <rect x="50" y="148" width="275" height="55" rx="4" fill="#1e1e2e" stroke="#45475a"/>
+  <text x="60" y="166" fill="#6c7086" font-size="11">return { ...component,</text>
+  <text x="75" y="182" fill="#e78284" font-size="11" font-weight="600">items: patchedGrid,  // wrong key!</text>
+  <text x="75" y="196" fill="#6c7086" font-size="11">slots: patchedSlots }</text>
+
+  <!-- X mark -->
+  <text x="300" y="85" fill="#e78284" font-size="20" font-weight="700">✗</text>
+
+  <!-- Result explanation -->
+  <rect x="30" y="225" width="310" height="50" rx="6" fill="#302030" stroke="#e78284" stroke-dasharray="4,3"/>
+  <text x="185" y="245" text-anchor="middle" fill="#e78284" font-size="11">spread preserves original .grid</text>
+  <text x="185" y="261" text-anchor="middle" fill="#e78284" font-size="11">→ patched grid silently lost</text>
+
+  <!-- AFTER section -->
+  <text x="390" y="60" fill="#a6d189" font-size="12" font-weight="600">AFTER (fix)</text>
+
+  <!-- Component box -->
+  <rect x="380" y="75" width="310" height="140" rx="6" fill="#313244" stroke="#45475a"/>
+  <text x="395" y="95" fill="#89b4fa" font-size="12" font-weight="500">patchSlotReferences(page, resolved)</text>
+
+  <!-- Read from grid -->
+  <rect x="400" y="108" width="130" height="28" rx="4" fill="#1e1e2e" stroke="#a6d189"/>
+  <text x="465" y="126" text-anchor="middle" fill="#a6d189" font-size="11">READ: .grid</text>
+
+  <!-- Patch arrow -->
+  <line x1="530" y1="122" x2="560" y2="122" stroke="#6c7086" marker-end="url(#arr)"/>
+  <text x="545" y="115" text-anchor="middle" fill="#6c7086" font-size="10">patch</text>
+
+  <!-- Write to grid -->
+  <rect x="565" y="108" width="110" height="28" rx="4" fill="#1e1e2e" stroke="#a6d189"/>
+  <text x="620" y="126" text-anchor="middle" fill="#a6d189" font-size="11">WRITE: .grid</text>
+
+  <!-- Result -->
+  <rect x="400" y="148" width="275" height="55" rx="4" fill="#1e1e2e" stroke="#45475a"/>
+  <text x="410" y="166" fill="#6c7086" font-size="11">return { ...component,</text>
+  <text x="425" y="182" fill="#a6d189" font-size="11" font-weight="600">grid: patchedGrid,  // correct key</text>
+  <text x="425" y="196" fill="#6c7086" font-size="11">slots: patchedSlots }</text>
+
+  <!-- Check mark -->
+  <text x="660" y="85" fill="#a6d189" font-size="20" font-weight="700">✓</text>
+
+  <!-- Result explanation -->
+  <rect x="380" y="225" width="310" height="50" rx="6" fill="#203020" stroke="#a6d189" stroke-dasharray="4,3"/>
+  <text x="535" y="245" text-anchor="middle" fill="#a6d189" font-size="11">spread overridden by correct key</text>
+  <text x="535" y="261" text-anchor="middle" fill="#a6d189" font-size="11">→ recursive nav resolution works</text>
+
+  <!-- Bottom: the cascade -->
+  <text x="360" y="305" text-anchor="middle" fill="#cdd6f4" font-size="13" font-weight="600">The cascade that broke</text>
+
+  <!-- Pills → Tree View → Tree → Dashboard -->
+  <rect x="30" y="320" width="100" height="40" rx="5" fill="#313244" stroke="#89b4fa"/>
+  <text x="80" y="344" text-anchor="middle" fill="#89b4fa" font-size="11">pills</text>
+
+  <line x1="130" y1="340" x2="170" y2="340" stroke="#6c7086" marker-end="url(#arr)"/>
+  <text x="150" y="333" text-anchor="middle" fill="#6c7086" font-size="9">slot</text>
+
+  <rect x="175" y="320" width="120" height="40" rx="5" fill="#313244" stroke="#89b4fa"/>
+  <text x="235" y="344" text-anchor="middle" fill="#89b4fa" font-size="11">Tree View page</text>
+
+  <line x1="295" y1="340" x2="335" y2="340" stroke="#6c7086" marker-end="url(#arr)"/>
+  <text x="315" y="333" text-anchor="middle" fill="#6c7086" font-size="9">grid</text>
+
+  <rect x="340" y="320" width="100" height="40" rx="5" fill="#313244" stroke="#89b4fa"/>
+  <text x="390" y="344" text-anchor="middle" fill="#89b4fa" font-size="11">tree</text>
+
+  <line x1="440" y1="340" x2="480" y2="340" stroke="#6c7086" marker-end="url(#arr)"/>
+  <text x="460" y="333" text-anchor="middle" fill="#6c7086" font-size="9">slots</text>
+
+  <rect x="485" y="320" width="100" height="40" rx="5" fill="#313244" stroke="#89b4fa"/>
+  <text x="535" y="344" text-anchor="middle" fill="#89b4fa" font-size="11">Dashboard</text>
+
+  <!-- Annotation -->
+  <rect x="175" y="370" width="370" height="35" rx="4" fill="#302030" stroke="#e78284" stroke-opacity="0.5"/>
+  <text x="360" y="392" text-anchor="middle" fill="#f38ba8" font-size="11">patchSlotReferences should propagate resolved pages at every level</text>
+
+</svg>
