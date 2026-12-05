@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400">
+  <style>
+    text { font-family: system-ui, -apple-system, sans-serif; }
+    .title { font-size: 13px; font-weight: 600; fill: #cdd6f4; }
+    .label { font-size: 11px; fill: #cdd6f4; }
+    .sublabel { font-size: 10px; fill: #a6adc8; }
+    .fix { font-size: 10px; fill: #a6e3a1; font-weight: 500; }
+    .bug { font-size: 10px; fill: #f38ba8; font-weight: 500; }
+    .box { rx: 6; ry: 6; }
+    .arrow { stroke: #585b70; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#585b70"/>
+    </marker>
+  </defs>
+  <rect width="720" height="400" fill="#1e1e2e" rx="8"/>
+
+  <!-- gallery.sh layer -->
+  <rect x="20" y="20" width="680" height="60" fill="#313244" class="box"/>
+  <text x="40" y="45" class="title">gallery.sh</text>
+  <text x="40" y="60" class="sublabel">Entry point — installs deps, builds packages, starts dev server</text>
+  <text x="460" y="45" class="fix">✓ Stale dist detection (mtime compare)</text>
+  <text x="460" y="60" class="fix">✓ Clean + rebuild when src newer than dist</text>
+
+  <!-- webpack / entry layer -->
+  <rect x="20" y="100" width="680" height="60" fill="#313244" class="box"/>
+  <text x="40" y="125" class="title">webpack.config.js + casehub-entry.ts</text>
+  <text x="40" y="140" class="sublabel">Aliases, component registration, bundle compilation</text>
+  <text x="460" y="125" class="fix">✓ 3 new aliases (step-viewer, three-way-viewer, filter-bar)</text>
+  <text x="460" y="140" class="fix">✓ 3 new component imports</text>
+
+  <!-- samples layer -->
+  <rect x="20" y="180" width="680" height="60" fill="#313244" class="box"/>
+  <text x="40" y="205" class="title">samples/ + generate-samples.js</text>
+  <text x="40" y="220" class="sublabel">YAML page definitions, companion TS scripts, tag metadata</text>
+  <text x="460" y="205" class="fix">✓ 4 new showcase samples (8 files)</text>
+  <text x="460" y="220" class="fix">✓ 4 slot-target div fixes across existing samples</text>
+
+  <!-- runtime layer -->
+  <rect x="20" y="260" width="330" height="60" fill="#313244" class="box"/>
+  <text x="40" y="285" class="title">pages-runtime (site.ts)</text>
+  <text x="40" y="300" class="sublabel">Page loading, URL params, navigation</text>
+  <text x="210" y="285" class="bug">Bug: paramDefs crash</text>
+  <text x="210" y="300" class="fix">✓ Array.isArray guard</text>
+
+  <!-- parser layer -->
+  <rect x="370" y="260" width="330" height="60" fill="#313244" class="box"/>
+  <text x="390" y="285" class="title">pages-ui (page-parser.ts)</text>
+  <text x="390" y="300" class="sublabel">Grid item parsing, component desugaring</text>
+  <text x="560" y="285" class="bug">Bug: shorthand keys dropped</text>
+  <text x="560" y="300" class="fix">✓ Generic key check</text>
+
+  <!-- arrows -->
+  <path d="M 360 80 L 360 100" class="arrow"/>
+  <path d="M 360 160 L 360 180" class="arrow"/>
+  <path d="M 200 240 L 200 260" class="arrow"/>
+  <path d="M 535 240 L 535 260" class="arrow"/>
+
+  <!-- legend -->
+  <rect x="20" y="340" width="680" height="45" fill="#181825" class="box"/>
+  <text x="40" y="362" class="fix">✓ = fixed this session</text>
+  <text x="220" y="362" class="bug">Bug = pre-existing, uncovered by testing</text>
+  <text x="480" y="362" class="sublabel">7 commits across 4 layers</text>
+</svg>
