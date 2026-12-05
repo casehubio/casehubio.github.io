@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#555"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="680" height="420" fill="#fafafa" rx="6"/>
+
+  <!-- Title -->
+  <text x="340" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">CBR Outcome Feedback: Two Indirect Pathways</text>
+
+  <!-- Consolidation time box -->
+  <rect x="20" y="48" width="310" height="340" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="175" y="68" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">CONSOLIDATION TIME</text>
+
+  <!-- Render time box -->
+  <rect x="350" y="48" width="310" height="340" rx="4" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="505" y="68" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">RENDER TIME</text>
+
+  <!-- Left pathway: Formation Speed -->
+  <rect x="40" y="84" width="270" height="36" rx="3" fill="#3b82f6" stroke="none"/>
+  <text x="175" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="white">Pathway 1: Formation Speed</text>
+
+  <rect x="50" y="134" width="250" height="30" rx="3" fill="white" stroke="#93c5fd"/>
+  <text x="175" y="153" text-anchor="middle" font-size="11" fill="#1e3a5f">CAPS Settle &rarr; SettlingResult</text>
+
+  <line x1="175" y1="164" x2="175" y2="178" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="50" y="180" width="250" height="30" rx="3" fill="white" stroke="#93c5fd"/>
+  <text x="175" y="199" text-anchor="middle" font-size="11" fill="#1e3a5f">ClassificationOutcomeEvaluator</text>
+
+  <line x1="175" y1="210" x2="175" y2="224" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="50" y="226" width="250" height="30" rx="3" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="175" y="245" text-anchor="middle" font-size="11" font-weight="500" fill="#1e3a5f">successRate &rarr; EMA update</text>
+
+  <line x1="175" y1="256" x2="175" y2="270" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="40" y="272" width="270" height="44" rx="3" fill="#2563eb" stroke="none"/>
+  <text x="175" y="290" text-anchor="middle" font-size="10" fill="white">boostedStrength x (floor + ema x (1-floor))</text>
+  <text x="175" y="306" text-anchor="middle" font-size="10" fill="#bfdbfe">Modulates asymptotic strength</text>
+
+  <!-- Shared property -->
+  <rect x="100" y="332" width="200" height="36" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="200" y="347" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">context-outcome-ema</text>
+  <text x="200" y="361" text-anchor="middle" font-size="10" fill="#92400e">on BEHAVIORAL nodes</text>
+
+  <!-- Arrow from property to right side -->
+  <line x1="300" y1="350" x2="410" y2="350" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <!-- Right pathway: Arousal Threshold -->
+  <rect x="370" y="84" width="270" height="36" rx="3" fill="#059669" stroke="none"/>
+  <text x="505" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="white">Pathway 2: Arousal Threshold</text>
+
+  <rect x="380" y="134" width="250" height="30" rx="3" fill="white" stroke="#6ee7b7"/>
+  <text x="505" y="153" text-anchor="middle" font-size="11" fill="#064e3b">BehavioralPromptSection</text>
+
+  <line x1="505" y1="164" x2="505" y2="178" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <rect x="380" y="180" width="250" height="30" rx="3" fill="white" stroke="#6ee7b7"/>
+  <text x="505" y="199" text-anchor="middle" font-size="11" fill="#064e3b">Read ema from matched habits</text>
+
+  <line x1="505" y1="210" x2="505" y2="224" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <rect x="380" y="226" width="250" height="30" rx="3" fill="#d1fae5" stroke="#059669"/>
+  <text x="505" y="245" text-anchor="middle" font-size="11" font-weight="500" fill="#064e3b">onset - (1-ema) x maxReduction</text>
+
+  <line x1="505" y1="256" x2="505" y2="270" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <rect x="370" y="272" width="270" height="44" rx="3" fill="#047857" stroke="none"/>
+  <text x="505" y="290" text-anchor="middle" font-size="10" fill="white">HabitReliabilityComputer.compute()</text>
+  <text x="505" y="306" text-anchor="middle" font-size="10" fill="#a7f3d0">Lowers arousal gate threshold</text>
+
+  <!-- Footer -->
+  <text x="340" y="408" text-anchor="middle" font-size="10" fill="#6b7280">Both pathways read the same property. Neither modifies habit strength directly.</text>
+</svg>
