@@ -48,4 +48,4 @@ The text-level checks are blunt instruments, deliberately. They don't try to par
 - Coordinated noun phrases with ambiguous trailing modifiers (`an invoice and a payment over $1,000`)
 - Text with no detectable verb — headline fragments and bare noun phrases
 
-One known issue carried forward: the possessive+kind rule (FIX 2.3 from round 11) that wrongly accepted "Anna's dog is owned by Mark." That's a clause checker concern — the construction rules can't fix it because by the time the tree reaches verification, the wrong reading has already been selected. The blind attack set for the run-time matching sub-project will re-evaluate it.
+dfs" That's a clause checker concern — the construction rules can't fix it because by the time the tree reaches verification, the wrong reading has already been selected. The blind attack set for the run-time matching sub-project will re-evaluate it.
