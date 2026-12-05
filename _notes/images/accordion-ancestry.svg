@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <!-- Title -->
+  <text x="260" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#374151">Accordion Ancestry — Depth 3</text>
+
+  <!-- Collapsed row 1: Signal -->
+  <rect x="20" y="40" width="480" height="52" rx="8" fill="#f8fafc" stroke="#e5e7eb" filter="url(#shadow)"/>
+  <text x="48" y="60" font-size="11" fill="#94a3b8">&#9656;</text>
+  <text x="64" y="62" font-size="13" font-weight="600" fill="#374151">Signal</text>
+  <text x="120" y="62" font-size="11" fill="#94a3b8">-- phone: from SMS provider</text>
+  <!-- Dep badges -->
+  <rect x="64" y="70" width="58" height="16" rx="4" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="93" y="81" text-anchor="middle" font-size="9" fill="#15803d">Numbrrs &#10003;</text>
+  <text x="128" y="81" font-size="9" fill="#cbd5e1">&#8594;</text>
+  <rect x="138" y="70" width="58" height="16" rx="4" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="167" y="81" text-anchor="middle" font-size="9" font-weight="600" fill="#1e40af">Gateway</text>
+
+  <!-- Collapsed row 2: Numbrrs -->
+  <rect x="20" y="98" width="480" height="52" rx="0" fill="#f8fafc" stroke="#e5e7eb"/>
+  <text x="48" y="118" font-size="11" fill="#94a3b8">&#9656;</text>
+  <text x="64" y="120" font-size="13" font-weight="600" fill="#374151">Numbrrs</text>
+  <text x="128" y="120" font-size="11" fill="#94a3b8">-- SMS for Signal</text>
+  <!-- Dep badge -->
+  <rect x="64" y="128" width="58" height="16" rx="4" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="93" y="139" text-anchor="middle" font-size="9" font-weight="600" fill="#1e40af">Gateway</text>
+
+  <!-- Expanded node: Gateway -->
+  <rect x="20" y="156" width="480" height="250" rx="0 0 8 8" fill="white" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+
+  <!-- Gateway header -->
+  <rect x="21" y="157" width="478" height="36" fill="#eff6ff"/>
+  <text x="48" y="179" font-size="11" fill="#2563eb">&#9662;</text>
+  <text x="64" y="180" font-size="14" font-weight="600" fill="#1e293b">Gateway</text>
+  <text x="142" y="180" font-size="11" fill="#64748b">-- needed by Numbrrs</text>
+  <text x="460" y="180" text-anchor="end" font-size="11" fill="#64748b">Step 1 of 2</text>
+
+  <!-- Goal sidebar -->
+  <line x1="180" y1="197" x2="180" y2="400" stroke="#e5e7eb"/>
+
+  <!-- Sidebar items -->
+  <circle cx="60" cy="220" r="5" fill="#2563eb"/>
+  <text x="74" y="224" font-size="12" font-weight="600" fill="#1e293b">Credentials</text>
+  <line x1="60" y1="230" x2="60" y2="248" stroke="#d1d5db" stroke-width="2"/>
+  <circle cx="60" cy="258" r="5" fill="#d1d5db"/>
+  <text x="74" y="262" font-size="12" fill="#9ca3af">Ready</text>
+
+  <!-- Content area -->
+  <text x="200" y="224" font-size="12" font-weight="600" fill="#374151">Gateway URL</text>
+  <rect x="200" y="232" width="280" height="30" rx="4" fill="white" stroke="#ccc"/>
+  <text x="210" y="252" font-size="12" fill="#999">https://gateway.example.com</text>
+
+  <text x="200" y="284" font-size="12" font-weight="600" fill="#374151">API Key</text>
+  <rect x="200" y="292" width="280" height="30" rx="4" fill="white" stroke="#ccc"/>
+  <text x="210" y="312" font-size="12" fill="#999">Enter API key</text>
+
+  <!-- Save button -->
+  <rect x="200" y="340" width="280" height="34" rx="4" fill="#2563eb"/>
+  <text x="340" y="362" text-anchor="middle" font-size="13" fill="white" font-weight="500">Save credentials</text>
+
+  <!-- Annotations -->
+  <text x="260" y="414" text-anchor="middle" font-size="10" fill="#6b7280">Collapsed rows show depth (dependency chain). Expanded node shows breadth (internal steps).</text>
+</svg>
