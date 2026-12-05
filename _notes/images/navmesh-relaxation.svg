@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <pattern id="wall" patternUnits="userSpaceOnUse" width="8" height="8">
+      <path d="M0 8L8 0M-1 1L1 -1M7 9L9 7" stroke="#94a3b8" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Title -->
+  <text x="340" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">enforceWall: Tile Truncation vs NavMesh Relaxation</text>
+
+  <!-- Left panel: Tile Truncation (Before) -->
+  <rect x="20" y="44" width="300" height="260" rx="6" fill="#fafafa" stroke="#e2e8f0"/>
+  <text x="170" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Before: (int) truncation</text>
+
+  <!-- Grid cells -->
+  <g transform="translate(50, 85)">
+    <!-- Walkable tiles -->
+    <rect x="0" y="0" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <rect x="40" y="0" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <rect x="80" y="0" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <rect x="0" y="40" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <rect x="40" y="40" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <!-- Wall tiles (diagonal staircase) -->
+    <rect x="80" y="40" width="40" height="40" fill="url(#wall)" stroke="#94a3b8"/>
+    <rect x="120" y="0" width="40" height="40" fill="url(#wall)" stroke="#94a3b8"/>
+    <rect x="120" y="40" width="40" height="40" fill="url(#wall)" stroke="#94a3b8"/>
+    <rect x="160" y="0" width="40" height="40" fill="url(#wall)" stroke="#94a3b8"/>
+    <rect x="160" y="40" width="40" height="40" fill="url(#wall)" stroke="#94a3b8"/>
+    <rect x="0" y="80" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <rect x="40" y="80" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <rect x="80" y="80" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <rect x="120" y="80" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <rect x="160" y="80" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+
+    <!-- NavMesh polygon boundary (inset) -->
+    <path d="M2 2 L78 2 L78 42 L42 42 L42 78 L2 78 Z" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4,3"/>
+    <path d="M82 118 L158 118 L158 82 L82 82 Z" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4,3"/>
+
+    <!-- The problem point: inside navmesh but truncates to wall tile -->
+    <circle cx="76" cy="44" r="6" fill="#ef4444" stroke="#b91c1c" stroke-width="1.5"/>
+    <text x="76" y="48" text-anchor="middle" font-size="9" fill="white" font-weight="bold">P</text>
+
+    <!-- Annotation arrow -->
+    <line x1="82" y1="38" x2="110" y2="20" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="112" y="18" font-size="10" fill="#ef4444" font-weight="500">inside navmesh</text>
+    <text x="112" y="30" font-size="10" fill="#ef4444" font-weight="500">(int) → wall tile</text>
+    <text x="112" y="42" font-size="10" fill="#b91c1c" font-weight="700">FALSE BLOCK</text>
+  </g>
+
+  <!-- Legend for left -->
+  <rect x="55" y="275" width="12" height="12" fill="#dcfce7" stroke="#86efac"/>
+  <text x="72" y="286" font-size="10" fill="#64748b">walkable</text>
+  <rect x="120" y="275" width="12" height="12" fill="url(#wall)" stroke="#94a3b8"/>
+  <text x="137" y="286" font-size="10" fill="#64748b">wall</text>
+  <line x="195" y1="281" x2="220" y2="281" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="225" y="286" font-size="10" fill="#64748b">navmesh</text>
+
+  <!-- Arrow between panels -->
+  <text x="340" y="185" text-anchor="middle" font-size="22" fill="#64748b">→</text>
+
+  <!-- Right panel: NavMesh Relaxation (After) -->
+  <rect x="360" y="44" width="300" height="260" rx="6" fill="#fafafa" stroke="#e2e8f0"/>
+  <text x="510" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">After: navmesh relaxation</text>
+
+  <!-- Grid cells -->
+  <g transform="translate(390, 85)">
+    <!-- Walkable tiles -->
+    <rect x="0" y="0" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <rect x="40" y="0" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <rect x="80" y="0" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <rect x="0" y="40" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <rect x="40" y="40" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <!-- Wall tiles (diagonal staircase) -->
+    <rect x="80" y="40" width="40" height="40" fill="url(#wall)" stroke="#94a3b8"/>
+    <rect x="120" y="0" width="40" height="40" fill="url(#wall)" stroke="#94a3b8"/>
+    <rect x="120" y="40" width="40" height="40" fill="url(#wall)" stroke="#94a3b8"/>
+    <rect x="160" y="0" width="40" height="40" fill="url(#wall)" stroke="#94a3b8"/>
+    <rect x="160" y="40" width="40" height="40" fill="url(#wall)" stroke="#94a3b8"/>
+    <rect x="0" y="80" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <rect x="40" y="80" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <rect x="80" y="80" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <rect x="120" y="80" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+    <rect x="160" y="80" width="40" height="40" fill="#dcfce7" stroke="#86efac"/>
+
+    <!-- NavMesh polygon boundary -->
+    <path d="M2 2 L78 2 L78 42 L42 42 L42 78 L2 78 Z" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4,3"/>
+    <path d="M82 118 L158 118 L158 82 L82 82 Z" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4,3"/>
+
+    <!-- The same point: now allowed -->
+    <circle cx="76" cy="44" r="6" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/>
+    <text x="76" y="48" text-anchor="middle" font-size="9" fill="white" font-weight="bold">P</text>
+
+    <!-- Annotation -->
+    <line x1="82" y1="38" x2="110" y2="20" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="112" y="18" font-size="10" fill="#22c55e" font-weight="500">inside navmesh</text>
+    <text x="112" y="30" font-size="10" fill="#22c55e" font-weight="500">locate() ≠ null</text>
+    <text x="112" y="42" font-size="10" fill="#15803d" font-weight="700">ALLOWED ✓</text>
+  </g>
+
+  <!-- Legend for right -->
+  <text x="395" y="286" font-size="10" fill="#64748b">tile says WALL, but</text>
+  <text x="395" y="298" font-size="10" fill="#15803d" font-weight="600">navmesh overrides → walkable</text>
+</svg>
