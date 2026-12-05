@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <!-- Title -->
+  <text x="400" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a2e">Aggregation Result Flow — Before and After</text>
+
+  <!-- BEFORE section -->
+  <text x="200" y="58" text-anchor="middle" font-size="14" font-weight="bold" fill="#c0392b">Before</text>
+
+  <!-- Before boxes -->
+  <rect x="30" y="70" width="120" height="36" rx="6" fill="#f8f9fa" stroke="#6c757d" stroke-width="1.5"/>
+  <text x="90" y="93" text-anchor="middle" fill="#1a1a2e">Dispatch</text>
+
+  <rect x="170" y="70" width="120" height="36" rx="6" fill="#fff3cd" stroke="#ffc107" stroke-width="1.5"/>
+  <text x="230" y="93" text-anchor="middle" fill="#1a1a2e">Aggregate</text>
+
+  <rect x="310" y="70" width="140" height="36" rx="6" fill="#f8f9fa" stroke="#6c757d" stroke-width="1.5"/>
+  <text x="380" y="93" text-anchor="middle" fill="#1a1a2e">Terminate</text>
+
+  <!-- Before arrows -->
+  <line x1="150" y1="88" x2="168" y2="88" stroke="#6c757d" stroke-width="1.5" marker-end="url(#arrow-grey)"/>
+  <line x1="290" y1="88" x2="308" y2="88" stroke="#6c757d" stroke-width="1.5" marker-end="url(#arrow-grey)"/>
+
+  <!-- Before: result stored but not passed -->
+  <rect x="170" y="118" width="120" height="28" rx="4" fill="#f8d7da" stroke="#c0392b" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="230" y="137" text-anchor="middle" font-size="11" fill="#c0392b">stored in RunContext</text>
+
+  <!-- X mark showing it doesn't reach termination -->
+  <line x1="295" y1="125" x2="305" y2="135" stroke="#c0392b" stroke-width="2.5"/>
+  <line x1="305" y1="125" x2="295" y2="135" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="380" y="137" text-anchor="middle" font-size="11" fill="#c0392b">never sees result</text>
+
+  <!-- Before: voting result -->
+  <rect x="310" y="155" width="140" height="28" rx="4" fill="#f8d7da" stroke="#c0392b" stroke-width="1"/>
+  <text x="380" y="174" text-anchor="middle" font-size="11" fill="#c0392b">returns raw List</text>
+
+  <!-- AFTER section -->
+  <text x="200" y="220" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">After</text>
+
+  <!-- After boxes -->
+  <rect x="30" y="232" width="120" height="36" rx="6" fill="#f8f9fa" stroke="#6c757d" stroke-width="1.5"/>
+  <text x="90" y="255" text-anchor="middle" fill="#1a1a2e">Dispatch</text>
+
+  <rect x="170" y="232" width="120" height="36" rx="6" fill="#d4edda" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="230" y="255" text-anchor="middle" fill="#1a1a2e">Aggregate</text>
+
+  <rect x="310" y="232" width="140" height="36" rx="6" fill="#d4edda" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="380" y="255" text-anchor="middle" fill="#1a1a2e">Terminate</text>
+
+  <!-- After arrows with result flowing through -->
+  <line x1="150" y1="250" x2="168" y2="250" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <line x1="290" y1="250" x2="308" y2="250" stroke="#27ae60" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- After: result flows to termination -->
+  <text x="300" y="240" text-anchor="middle" font-size="10" fill="#27ae60" font-weight="bold">result</text>
+
+  <!-- After: Partial state feeds back -->
+  <path d="M 230 268 L 230 295 L 90 295 L 90 268" fill="none" stroke="#27ae60" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-green)"/>
+  <text x="160" y="310" text-anchor="middle" font-size="10" fill="#27ae60">Partial.nextState → next iteration</text>
+
+  <!-- After: voting extracts winner -->
+  <rect x="310" y="325" width="140" height="28" rx="4" fill="#d4edda" stroke="#27ae60" stroke-width="1"/>
+  <text x="380" y="344" text-anchor="middle" font-size="11" fill="#27ae60">returns winner value</text>
+
+  <!-- After: deadlock handled -->
+  <rect x="470" y="232" width="130" height="36" rx="6" fill="#d4edda" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="535" y="255" text-anchor="middle" fill="#1a1a2e">FailurePolicy</text>
+  <line x1="450" y1="250" x2="468" y2="250" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <text x="460" y="240" text-anchor="middle" font-size="10" fill="#27ae60">deadlock</text>
+
+  <!-- Retry loop -->
+  <rect x="470" y="325" width="130" height="36" rx="6" fill="#d4edda" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="535" y="348" text-anchor="middle" fill="#1a1a2e">Agent Retry</text>
+  <path d="M 535 361 L 535 390 L 90 390 L 90 268" fill="none" stroke="#27ae60" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-green)"/>
+  <text x="310" y="405" text-anchor="middle" font-size="10" fill="#27ae60">backoff → re-dispatch</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6c757d"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#27ae60"/>
+    </marker>
+  </defs>
+</svg>
