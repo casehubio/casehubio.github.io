@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <style>
+      text { font-size: 11px; fill: #1a1a2e; }
+      .title { font-size: 14px; font-weight: 600; }
+      .phase-label { font-size: 12px; font-weight: 600; fill: #fff; }
+      .dim-text { font-size: 10px; fill: #1a1a2e; }
+      .new-badge { font-size: 9px; font-weight: 600; fill: #fff; }
+      .arrow { stroke: #64748b; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" class="title">Extraction Pipeline — Dimension Coverage After #1289</text>
+
+  <!-- Phase 1: Structural -->
+  <rect x="20" y="50" width="160" height="90" rx="6" fill="#3b82f6" opacity="0.9"/>
+  <text x="100" y="70" text-anchor="middle" class="phase-label">Phase 1: Structural</text>
+  <rect x="30" y="80" width="140" height="20" rx="3" fill="#fff" opacity="0.9"/>
+  <text x="100" y="94" text-anchor="middle" class="dim-text">Entities, Edges, Memories</text>
+  <rect x="30" y="105" width="140" height="20" rx="3" fill="#bbf7d0"/>
+  <text x="100" y="119" text-anchor="middle" class="dim-text">Cultural Context</text>
+  <rect x="145" y="107" width="22" height="14" rx="2" fill="#16a34a"/>
+  <text x="156" y="117" text-anchor="middle" class="new-badge">NEW</text>
+
+  <!-- Phase 2a: Passage-Level -->
+  <rect x="200" y="50" width="240" height="160" rx="6" fill="#8b5cf6" opacity="0.9"/>
+  <text x="320" y="70" text-anchor="middle" class="phase-label">Phase 2a: Passage-Level</text>
+  <rect x="210" y="80" width="220" height="18" rx="3" fill="#fff" opacity="0.9"/>
+  <text x="320" y="93" text-anchor="middle" class="dim-text">PAD, OCC, SEC, Tendencies, Sub-thoughts (14 items)</text>
+  <rect x="210" y="102" width="220" height="18" rx="3" fill="#bbf7d0"/>
+  <text x="320" y="115" text-anchor="middle" class="dim-text">Belief Extraction (§4.24)</text>
+  <rect x="405" y="104" width="22" height="14" rx="2" fill="#16a34a"/>
+  <text x="416" y="114" text-anchor="middle" class="new-badge">NEW</text>
+  <rect x="210" y="124" width="220" height="18" rx="3" fill="#bbf7d0"/>
+  <text x="320" y="137" text-anchor="middle" class="dim-text">Expectation-Violation (§4.32)</text>
+  <rect x="405" y="126" width="22" height="14" rx="2" fill="#16a34a"/>
+  <text x="416" y="136" text-anchor="middle" class="new-badge">NEW</text>
+  <rect x="210" y="146" width="220" height="18" rx="3" fill="#bbf7d0"/>
+  <text x="320" y="159" text-anchor="middle" class="dim-text">CAPS Training Labels (§4.35)</text>
+  <rect x="405" y="148" width="22" height="14" rx="2" fill="#16a34a"/>
+  <text x="416" y="158" text-anchor="middle" class="new-badge">NEW</text>
+  <rect x="210" y="168" width="220" height="18" rx="3" fill="#bbf7d0"/>
+  <text x="320" y="181" text-anchor="middle" class="dim-text">Belief Entrenchment (§4.30)</text>
+  <rect x="405" y="170" width="22" height="14" rx="2" fill="#16a34a"/>
+  <text x="416" y="180" text-anchor="middle" class="new-badge">NEW</text>
+
+  <!-- Phase 2b: Entity-Level -->
+  <rect x="200" y="220" width="240" height="180" rx="6" fill="#ec4899" opacity="0.9"/>
+  <text x="320" y="240" text-anchor="middle" class="phase-label">Phase 2b: Entity-Level</text>
+  <rect x="210" y="250" width="220" height="18" rx="3" fill="#fff" opacity="0.9"/>
+  <text x="320" y="263" text-anchor="middle" class="dim-text">Drives, CAPS, Goals, Relationships, Mood</text>
+  <rect x="210" y="272" width="220" height="18" rx="3" fill="#bbf7d0"/>
+  <text x="320" y="285" text-anchor="middle" class="dim-text">Relationship BDI (§4.23)</text>
+  <rect x="405" y="274" width="22" height="14" rx="2" fill="#16a34a"/>
+  <text x="416" y="284" text-anchor="middle" class="new-badge">NEW</text>
+  <rect x="210" y="294" width="220" height="18" rx="3" fill="#bbf7d0"/>
+  <text x="320" y="307" text-anchor="middle" class="dim-text">Theory of Mind (§4.27)</text>
+  <rect x="405" y="296" width="22" height="14" rx="2" fill="#16a34a"/>
+  <text x="416" y="306" text-anchor="middle" class="new-badge">NEW</text>
+  <rect x="210" y="316" width="220" height="18" rx="3" fill="#bbf7d0"/>
+  <text x="320" y="329" text-anchor="middle" class="dim-text">Per-Relationship State (§4.31)</text>
+  <rect x="405" y="318" width="22" height="14" rx="2" fill="#16a34a"/>
+  <text x="416" y="328" text-anchor="middle" class="new-badge">NEW</text>
+  <rect x="210" y="338" width="220" height="18" rx="3" fill="#bbf7d0"/>
+  <text x="320" y="351" text-anchor="middle" class="dim-text">Motivation Taxonomy (§4.33)</text>
+  <rect x="405" y="340" width="22" height="14" rx="2" fill="#16a34a"/>
+  <text x="416" y="350" text-anchor="middle" class="new-badge">NEW</text>
+  <rect x="210" y="360" width="220" height="18" rx="3" fill="#bbf7d0"/>
+  <text x="320" y="373" text-anchor="middle" class="dim-text">Cognitive Schemas (§4.19)</text>
+  <rect x="405" y="362" width="22" height="14" rx="2" fill="#16a34a"/>
+  <text x="416" y="372" text-anchor="middle" class="new-badge">NEW</text>
+
+  <!-- Phase 3: Subject-Level -->
+  <rect x="460" y="50" width="240" height="180" rx="6" fill="#f59e0b" opacity="0.9"/>
+  <text x="580" y="70" text-anchor="middle" class="phase-label">Phase 3: Subject-Level</text>
+  <rect x="470" y="80" width="220" height="18" rx="3" fill="#fff" opacity="0.9"/>
+  <text x="580" y="93" text-anchor="middle" class="dim-text">Personality (13 frameworks), Disposition</text>
+  <rect x="470" y="102" width="220" height="18" rx="3" fill="#bbf7d0"/>
+  <text x="580" y="115" text-anchor="middle" class="dim-text">Moral Foundations (§4.25)</text>
+  <rect x="665" y="104" width="22" height="14" rx="2" fill="#16a34a"/>
+  <text x="676" y="114" text-anchor="middle" class="new-badge">NEW</text>
+  <rect x="470" y="124" width="220" height="18" rx="3" fill="#bbf7d0"/>
+  <text x="580" y="137" text-anchor="middle" class="dim-text">Defense Mechanisms (§4.26)</text>
+  <rect x="665" y="126" width="22" height="14" rx="2" fill="#16a34a"/>
+  <text x="676" y="136" text-anchor="middle" class="new-badge">NEW</text>
+  <rect x="470" y="146" width="220" height="18" rx="3" fill="#bbf7d0"/>
+  <text x="580" y="159" text-anchor="middle" class="dim-text">Decision-Making (§4.28)</text>
+  <rect x="665" y="148" width="22" height="14" rx="2" fill="#16a34a"/>
+  <text x="676" y="158" text-anchor="middle" class="new-badge">NEW</text>
+  <rect x="470" y="168" width="220" height="18" rx="3" fill="#bbf7d0"/>
+  <text x="580" y="181" text-anchor="middle" class="dim-text">Affinity Profile (§4.29)</text>
+  <rect x="665" y="170" width="22" height="14" rx="2" fill="#16a34a"/>
+  <text x="676" y="180" text-anchor="middle" class="new-badge">NEW</text>
+
+  <!-- Java Handler box -->
+  <rect x="460" y="260" width="240" height="100" rx="6" fill="#0ea5e9" opacity="0.9"/>
+  <text x="580" y="280" text-anchor="middle" class="phase-label">Java Import Handlers</text>
+  <rect x="470" y="290" width="220" height="18" rx="3" fill="#bbf7d0"/>
+  <text x="580" y="303" text-anchor="middle" class="dim-text">4 Entry records + 4 Handlers</text>
+  <rect x="470" y="312" width="220" height="18" rx="3" fill="#bbf7d0"/>
+  <text x="580" y="325" text-anchor="middle" class="dim-text">BiographyProfile + Loader wired</text>
+  <rect x="470" y="334" width="220" height="18" rx="3" fill="#bbf7d0"/>
+  <text x="580" y="347" text-anchor="middle" class="dim-text">110 tests (7 new handler tests)</text>
+
+  <!-- Arrows -->
+  <path d="M 180 95 L 198 95" class="arrow"/>
+  <path d="M 440 160 L 458 95" class="arrow"/>
+  <path d="M 440 320 L 458 310" class="arrow"/>
+</svg>
