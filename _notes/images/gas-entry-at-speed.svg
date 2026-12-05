@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320">
+  <style>
+    text { font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 12px; fill: #333; }
+    .label { font-size: 11px; fill: #666; }
+    .title { font-size: 14px; font-weight: 600; fill: #222; }
+    .speed { font-size: 10px; fill: #888; }
+    .accent { fill: #2563eb; }
+    .accent-line { stroke: #2563eb; }
+    .old { fill: #dc2626; }
+    .old-line { stroke: #dc2626; }
+    .building { fill: #94a3b8; stroke: #64748b; }
+    .walk { fill: none; stroke-width: 2; }
+  </style>
+
+  <text x="360" y="24" text-anchor="middle" class="title">Gas Walk Asymmetry — Entry at Speed</text>
+
+  <!-- Top: Before (symmetric) -->
+  <text x="20" y="56" class="label" font-weight="600">Before (#784):</text>
+  <text x="20" y="72" class="label">Both walks identical — full deceleration to v=0</text>
+
+  <!-- Base -->
+  <rect x="60" y="90" width="40" height="30" rx="3" class="building" stroke-width="1.5"/>
+  <text x="80" y="110" text-anchor="middle" font-size="10" fill="#fff" font-weight="600">TH</text>
+
+  <!-- Walk arrow (to geyser) -->
+  <line x1="105" y1="105" x2="290" y2="105" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="290,105 282,100 282,110" fill="#64748b"/>
+  <text x="197" y="98" text-anchor="middle" class="speed">52 loops →</text>
+
+  <!-- Walk arrow (return) -->
+  <line x1="290" y1="115" x2="105" y2="115" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="105,115 113,110 113,120" fill="#64748b"/>
+  <text x="197" y="130" text-anchor="middle" class="speed">← 52 loops</text>
+
+  <!-- Geyser -->
+  <rect x="295" y="90" width="40" height="30" rx="3" fill="#059669" stroke="#047857" stroke-width="1.5"/>
+  <text x="315" y="110" text-anchor="middle" font-size="10" fill="#fff" font-weight="600">Gas</text>
+
+  <!-- Speed profile (before) -->
+  <g transform="translate(380, 60)">
+    <text x="0" y="12" class="label" font-weight="600">Speed profile (symmetric)</text>
+    <line x1="0" y1="70" x2="280" y2="70" stroke="#ddd" stroke-width="1"/>
+    <text x="-5" y="34" class="speed" text-anchor="end">max</text>
+    <text x="-5" y="74" class="speed" text-anchor="end">0</text>
+    <!-- Trapezoidal profile -->
+    <polyline points="0,70 40,30 100,30 140,70 160,70 200,30 260,30 280,70"
+              class="walk old-line" stroke-width="2" stroke-dasharray="4,2"/>
+    <text x="70" y="86" text-anchor="middle" class="speed old">→ geyser</text>
+    <text x="220" y="86" text-anchor="middle" class="speed old">→ base</text>
+  </g>
+
+  <!-- Bottom: After (asymmetric) -->
+  <text x="20" y="186" class="label" font-weight="600">After (#784):</text>
+  <text x="20" y="202" class="label">Geyser absorbs worker at 39% of max speed</text>
+
+  <!-- Base -->
+  <rect x="60" y="220" width="40" height="30" rx="3" class="building" stroke-width="1.5"/>
+  <text x="80" y="240" text-anchor="middle" font-size="10" fill="#fff" font-weight="600">TH</text>
+
+  <!-- Walk arrow (to geyser — shorter) -->
+  <line x1="105" y1="235" x2="270" y2="235" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="270,235 262,230 262,240" fill="#2563eb"/>
+  <text x="187" y="228" text-anchor="middle" class="speed accent">46 loops →</text>
+
+  <!-- Entry zone -->
+  <rect x="270" y="218" width="25" height="34" rx="2" fill="#dbeafe" stroke="#93c5fd" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="282" y="265" text-anchor="middle" class="speed accent">0.57u</text>
+
+  <!-- Walk arrow (return — longer, starts from rest) -->
+  <line x1="295" y1="245" x2="105" y2="245" stroke="#64748b" stroke-width="2"/>
+  <polygon points="105,245 113,240 113,250" fill="#64748b"/>
+  <text x="200" y="260" text-anchor="middle" class="speed">← 47 loops (from rest)</text>
+
+  <!-- Geyser -->
+  <rect x="295" y="220" width="40" height="30" rx="3" fill="#059669" stroke="#047857" stroke-width="1.5"/>
+  <text x="315" y="240" text-anchor="middle" font-size="10" fill="#fff" font-weight="600">Gas</text>
+
+  <!-- Speed profile (after) -->
+  <g transform="translate(380, 190)">
+    <text x="0" y="12" class="label" font-weight="600">Speed profile (asymmetric)</text>
+    <line x1="0" y1="70" x2="280" y2="70" stroke="#ddd" stroke-width="1"/>
+    <text x="-5" y="34" class="speed" text-anchor="end">max</text>
+    <text x="-5" y="50" class="speed" text-anchor="end">39%</text>
+    <text x="-5" y="74" class="speed" text-anchor="end">0</text>
+    <line x1="0" y1="48" x2="280" y2="48" stroke="#93c5fd" stroke-width="1" stroke-dasharray="2,3"/>
+    <!-- To-geyser: truncated deceleration -->
+    <polyline points="0,70 35,30 90,30 115,48"
+              class="walk accent-line" stroke-width="2"/>
+    <circle cx="115" cy="48" r="4" fill="#2563eb"/>
+    <!-- From-geyser: starts at 0, full profile -->
+    <polyline points="145,70 185,30 245,30 280,70"
+              class="walk" stroke="#64748b" stroke-width="2"/>
+    <text x="57" y="86" text-anchor="middle" class="speed accent">→ geyser (entry)</text>
+    <text x="212" y="86" text-anchor="middle" class="speed">→ base (full decel)</text>
+  </g>
+
+  <!-- Legend -->
+  <text x="400" y="308" class="speed">● Entry point: worker enters geyser at speed, skipping final deceleration</text>
+</svg>
