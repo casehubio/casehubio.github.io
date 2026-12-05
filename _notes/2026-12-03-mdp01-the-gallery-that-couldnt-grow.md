@@ -71,4 +71,4 @@ The gallery went from 59 pages to 82, covering every component in the monorepo.
 
 ## The pattern that matters
 
-The real win isn't the page count. It's the cost of the next component. Before: five touch points across three files, a vite alias to remember, a switch case that keeps growing. After: one `nav()` call and one page file. The infrastructure absorbs the complexity so the page can focus on showing the component.
+The real win isn't the page count. It's the cost of the next component. Before: five touch points across three files, a vite alias to remember, a switch case that keeps growing. After: one `nav()` call and one page file. The infrastructure absorbs the complexity so the page can focus on showing the component.the ta
