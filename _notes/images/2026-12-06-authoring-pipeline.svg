@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Biography Authoring Quality Pipeline</text>
+
+  <!-- Pass 1 -->
+  <rect x="20" y="50" width="680" height="160" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="40" y="72" font-size="11" font-weight="600" fill="#64748b">PASS 1</text>
+
+  <!-- Author -->
+  <rect x="40" y="85" width="140" height="55" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="110" y="108" text-anchor="middle" font-size="13" font-weight="600" fill="#1e40af">Author</text>
+  <text x="110" y="125" text-anchor="middle" font-size="10" fill="#3b82f6">biography.md</text>
+  <text x="110" y="135" text-anchor="middle" font-size="10" fill="#3b82f6">+ omissions.yaml</text>
+
+  <!-- Arrow Author → Adversary -->
+  <line x1="180" y1="112" x2="230" y2="112" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Adversary -->
+  <rect x="232" y="85" width="140" height="55" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="302" y="108" text-anchor="middle" font-size="13" font-weight="600" fill="#92400e">Adversary</text>
+  <text x="302" y="122" text-anchor="middle" font-size="9" fill="#d97706">Phase A: blind scan</text>
+  <text x="302" y="132" text-anchor="middle" font-size="9" fill="#d97706">Phase B: challenge manifest</text>
+  <text x="302" y="135" text-anchor="middle" font-size="10" fill="#d97706"></text>
+
+  <!-- Arrow Adversary → Judge -->
+  <line x1="372" y1="112" x2="422" y2="112" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Judge -->
+  <rect x="424" y="85" width="140" height="55" rx="6" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+  <text x="494" y="108" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">Judge</text>
+  <text x="494" y="125" text-anchor="middle" font-size="10" fill="#059669">9 dimensions scored</text>
+  <text x="494" y="135" text-anchor="middle" font-size="10" fill="#059669">inclusions.yaml</text>
+
+  <!-- Arrow Judge → Author (incorporate) -->
+  <line x1="564" y1="112" x2="614" y2="112" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="616" y="90" width="70" height="35" rx="4" fill="#e0e7ff" stroke="#6366f1" stroke-width="1"/>
+  <text x="651" y="110" text-anchor="middle" font-size="10" font-weight="500" fill="#4338ca">Author</text>
+  <text x="651" y="121" text-anchor="middle" font-size="9" fill="#6366f1">incorporate</text>
+
+  <!-- Outputs row -->
+  <text x="110" y="165" text-anchor="middle" font-size="9" fill="#64748b">omissions.yaml</text>
+  <text x="302" y="165" text-anchor="middle" font-size="9" fill="#64748b">gaps.yaml</text>
+  <text x="494" y="165" text-anchor="middle" font-size="9" fill="#64748b">inclusions.yaml</text>
+
+  <!-- Scoring dimensions box -->
+  <rect x="40" y="185" width="660" height="22" rx="3" fill="#f1f5f9"/>
+  <text x="360" y="200" text-anchor="middle" font-size="10" fill="#475569">extraction value | uniqueness | pattern contribution | contradiction depth | source reliability | relationship richness | temporal coverage | emotional diversity | network density</text>
+
+  <!-- Pass 2 -->
+  <rect x="20" y="225" width="680" height="80" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="40" y="247" font-size="11" font-weight="600" fill="#64748b">PASS 2 (quality gate)</text>
+
+  <rect x="40" y="258" width="130" height="35" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="105" y="280" text-anchor="middle" font-size="12" font-weight="500" fill="#92400e">Adversary</text>
+
+  <line x1="170" y1="275" x2="220" y2="275" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="222" y="258" width="130" height="35" rx="6" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+  <text x="287" y="280" text-anchor="middle" font-size="12" font-weight="500" fill="#166534">Judge</text>
+
+  <line x1="352" y1="275" x2="420" y2="275" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <text x="500" y="280" font-size="12" font-weight="600" fill="#059669">all findings &lt; 0.55 composite?</text>
+  <text x="500" y="295" font-size="11" fill="#059669">biography ready for extraction</text>
+
+  <!-- Arrow to extraction pipeline -->
+  <line x1="360" y1="310" x2="360" y2="340" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Extraction pipeline box -->
+  <rect x="120" y="345" width="480" height="55" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="360" y="368" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">Extraction Pipeline</text>
+  <text x="360" y="386" text-anchor="middle" font-size="10" fill="#059669">NLP baseline  |  structural extraction  |  cognitive enrichment  |  assembly + dedup  |  verification</text>
+</svg>
