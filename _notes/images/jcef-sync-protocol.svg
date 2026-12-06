@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="340" fill="#0f172a" rx="8"/>
+
+  <!-- IntelliJ Editor box -->
+  <rect x="30" y="30" width="280" height="280" rx="6" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <text x="170" y="22" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="600">IntelliJ Editor</text>
+
+  <!-- Editor sub-components -->
+  <rect x="50" y="60" width="240" height="40" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="170" y="85" text-anchor="middle" fill="#e2e8f0" font-size="13">TextEditor</text>
+
+  <rect x="50" y="120" width="240" height="34" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="170" y="142" text-anchor="middle" fill="#cbd5e1" font-size="11">DocumentListener (300ms debounce)</text>
+
+  <rect x="50" y="170" width="240" height="34" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="170" y="192" text-anchor="middle" fill="#cbd5e1" font-size="11">CaretListener</text>
+
+  <rect x="50" y="225" width="240" height="34" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="170" y="247" text-anchor="middle" fill="#cbd5e1" font-size="11">JBCefJSQuery handler</text>
+
+  <!-- JCEF Panel box -->
+  <rect x="410" y="30" width="280" height="280" rx="6" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <text x="550" y="22" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="600">JCEF Panel</text>
+
+  <!-- JCEF sub-components -->
+  <rect x="430" y="60" width="240" height="40" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="550" y="85" text-anchor="middle" fill="#e2e8f0" font-size="13">&lt;pages-step-viewer&gt;</text>
+
+  <rect x="430" y="120" width="240" height="34" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="550" y="142" text-anchor="middle" fill="#cbd5e1" font-size="11">window.updateYaml()</text>
+
+  <rect x="430" y="170" width="240" height="34" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="550" y="192" text-anchor="middle" fill="#cbd5e1" font-size="11">window.syncCursorLine()</text>
+
+  <rect x="430" y="225" width="240" height="34" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="550" y="247" text-anchor="middle" fill="#cbd5e1" font-size="11">viewer-select event → callback</text>
+
+  <!-- Arrows: Editor → JCEF -->
+  <line x1="290" y1="137" x2="430" y2="137" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6,3"/>
+  <text x="360" y="132" text-anchor="middle" fill="#3b82f6" font-size="9">executeJS</text>
+
+  <line x1="290" y1="187" x2="430" y2="187" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6,3"/>
+  <text x="360" y="182" text-anchor="middle" fill="#3b82f6" font-size="9">executeJS</text>
+
+  <!-- Arrow: JCEF → Editor -->
+  <line x1="430" y1="242" x2="290" y2="242" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6,3"/>
+  <text x="360" y="237" text-anchor="middle" fill="#f59e0b" font-size="9">JBCefJSQuery</text>
+
+  <!-- Legend -->
+  <line x1="50" y1="295" x2="80" y2="295" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="85" y="299" fill="#94a3b8" font-size="10">Editor → Preview</text>
+  <line x1="210" y1="295" x2="240" y2="295" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="245" y="299" fill="#94a3b8" font-size="10">Preview → Editor</text>
+</svg>
