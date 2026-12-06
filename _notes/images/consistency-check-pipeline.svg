@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320">
+  <style>
+    text { font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 13px; fill: #1a1a2e; }
+    .title { font-size: 14px; font-weight: 600; }
+    .label { font-size: 11px; fill: #64748b; }
+    .new { fill: #dbeafe; stroke: #3b82f6; }
+    .existing { fill: #f1f5f9; stroke: #94a3b8; }
+    .reject { fill: #fee2e2; stroke: #ef4444; }
+    .arrow { stroke: #64748b; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <text x="360" y="24" text-anchor="middle" class="title">Verification Pipeline — before and after</text>
+
+  <!-- Before row -->
+  <text x="20" y="80" class="label">BEFORE</text>
+  <rect x="80" y="60" width="120" height="40" rx="6" class="existing"/>
+  <text x="140" y="84" text-anchor="middle">StatementForm</text>
+  <line x1="200" y1="80" x2="224" y2="80" class="arrow"/>
+
+  <rect x="228" y="60" width="120" height="40" rx="6" class="existing"/>
+  <text x="288" y="84" text-anchor="middle">Conservation</text>
+  <line x1="348" y1="80" x2="372" y2="80" class="arrow"/>
+
+  <rect x="376" y="60" width="130" height="40" rx="6" class="existing"/>
+  <text x="441" y="84" text-anchor="middle">Construction</text>
+  <line x1="506" y1="80" x2="530" y2="80" class="arrow"/>
+
+  <rect x="534" y="60" width="160" height="40" rx="6" class="existing"/>
+  <text x="614" y="76" text-anchor="middle">Consistency</text>
+  <text x="614" y="92" text-anchor="middle" class="label">(properties only)</text>
+
+  <!-- After row -->
+  <text x="20" y="180" class="label">AFTER</text>
+  <rect x="80" y="160" width="120" height="40" rx="6" class="existing"/>
+  <text x="140" y="184" text-anchor="middle">StatementForm</text>
+  <line x1="200" y1="180" x2="224" y2="180" class="arrow"/>
+
+  <rect x="228" y="160" width="120" height="40" rx="6" class="existing"/>
+  <text x="288" y="184" text-anchor="middle">Conservation</text>
+  <line x1="348" y1="180" x2="372" y2="180" class="arrow"/>
+
+  <rect x="376" y="160" width="130" height="40" rx="6" class="existing"/>
+  <text x="441" y="184" text-anchor="middle">Construction</text>
+  <line x1="506" y1="180" x2="530" y2="180" class="arrow"/>
+
+  <rect x="534" y="155" width="170" height="50" rx="6" class="new"/>
+  <text x="619" y="175" text-anchor="middle">Consistency</text>
+  <text x="619" y="193" text-anchor="middle" class="label">(properties + relations)</text>
+
+  <!-- Reject annotation -->
+  <line x1="619" y1="205" x2="619" y2="250" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4"/>
+  <rect x="519" y="250" width="200" height="45" rx="6" class="reject"/>
+  <text x="619" y="270" text-anchor="middle" font-size="12">Two owners on a</text>
+  <text x="619" y="286" text-anchor="middle" font-size="12">single-valued relation → REJECT</text>
+</svg>
