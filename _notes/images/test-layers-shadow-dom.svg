@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#666"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="340" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Two Testing Layers for Lit Components</text>
+
+  <!-- Left: Method-call tests -->
+  <rect x="20" y="50" width="300" height="130" rx="8" fill="#f0f9ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="170" y="74" text-anchor="middle" font-size="13" font-weight="600" fill="#1e40af">Method-Call Tests (existing)</text>
+  <text x="170" y="96" text-anchor="middle" font-size="11" fill="#374151">new SetupDependencyWizard()</text>
+  <text x="170" y="114" text-anchor="middle" font-size="11" fill="#374151">el._drillInto('twilio')</text>
+  <text x="170" y="132" text-anchor="middle" font-size="11" fill="#374151">expect(el._ancestorStack).toHaveLength(1)</text>
+  <line x1="40" y1="148" x2="300" y2="148" stroke="#93c5fd" stroke-width="0.5"/>
+  <text x="170" y="168" text-anchor="middle" font-size="11" fill="#6b7280" font-style="italic">Verifies: state transitions, internal logic</text>
+
+  <!-- Right: Rendering tests -->
+  <rect x="360" y="50" width="300" height="130" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="510" y="74" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">Rendering Tests (new)</text>
+  <text x="510" y="96" text-anchor="middle" font-size="11" fill="#374151">document.body.appendChild(el)</text>
+  <text x="510" y="114" text-anchor="middle" font-size="11" fill="#374151">el.shadowRoot.querySelector('.collapsed-row')</text>
+  <text x="510" y="132" text-anchor="middle" font-size="11" fill="#374151">readyPill.click() → event.composed === true</text>
+  <line x1="380" y1="148" x2="640" y2="148" stroke="#86efac" stroke-width="0.5"/>
+  <text x="510" y="168" text-anchor="middle" font-size="11" fill="#6b7280" font-style="italic">Verifies: DOM output, event propagation, shadow DOM</text>
+
+  <!-- Bottom: What each catches -->
+  <rect x="20" y="210" width="300" height="110" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1"/>
+  <text x="170" y="234" text-anchor="middle" font-size="12" font-weight="500" fill="#374151">Catches</text>
+  <text x="40" y="256" font-size="11" fill="#6b7280">✓ Wrong state after method call</text>
+  <text x="40" y="276" font-size="11" fill="#6b7280">✓ Incorrect conditional logic</text>
+  <text x="40" y="296" font-size="11" fill="#dc2626">✗ Missing composed: true on events</text>
+  <text x="40" y="316" font-size="11" fill="#dc2626">✗ Shadow DOM query failures</text>
+
+  <rect x="360" y="210" width="300" height="110" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1"/>
+  <text x="510" y="234" text-anchor="middle" font-size="12" font-weight="500" fill="#374151">Catches</text>
+  <text x="380" y="256" font-size="11" fill="#16a34a">✓ Missing composed: true on events</text>
+  <text x="380" y="276" font-size="11" fill="#16a34a">✓ Shadow DOM query failures</text>
+  <text x="380" y="296" font-size="11" fill="#16a34a">✓ FormData extraction from real inputs</text>
+  <text x="380" y="316" font-size="11" fill="#16a34a">✓ CSS-driven visibility (disabled state)</text>
+
+  <!-- Arrows -->
+  <line x1="170" y1="180" x2="170" y2="204" stroke="#666" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="510" y1="180" x2="510" y2="204" stroke="#666" stroke-width="1" marker-end="url(#arrow)"/>
+</svg>
