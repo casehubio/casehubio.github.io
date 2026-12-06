@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <!-- Before -->
+  <text x="200" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#374151">Before</text>
+
+  <rect x="30" y="40" width="160" height="44" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="110" y="66" text-anchor="middle" font-weight="600" fill="#1e40af">AgentRegistry</text>
+
+  <rect x="220" y="40" width="160" height="44" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="300" y="58" text-anchor="middle" font-size="12" fill="#1e40af">findById()</text>
+  <text x="300" y="74" text-anchor="middle" font-size="12" fill="#1e40af">findEffective()</text>
+
+  <line x1="190" y1="62" x2="220" y2="62" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="30" y="110" width="160" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="110" y="130" text-anchor="middle" font-size="12" fill="#92400e">JpaAgentRegistry</text>
+  <text x="110" y="146" text-anchor="middle" font-size="11" fill="#92400e" font-style="italic">duplicated logic</text>
+
+  <rect x="220" y="110" width="160" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="300" y="130" text-anchor="middle" font-size="12" fill="#92400e">InMemoryAgentRegistry</text>
+  <text x="300" y="146" text-anchor="middle" font-size="11" fill="#92400e" font-style="italic">duplicated logic</text>
+
+  <line x1="110" y1="84" x2="110" y2="110" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4"/>
+  <line x1="300" y1="84" x2="300" y2="110" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4"/>
+
+  <rect x="100" y="180" width="200" height="38" rx="6" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="200" y="204" text-anchor="middle" font-size="12" fill="#9d174d">LivedDispositionSource</text>
+
+  <line x1="110" y1="154" x2="160" y2="180" stroke="#ec4899" stroke-width="1" stroke-dasharray="4"/>
+  <line x1="300" y1="154" x2="240" y2="180" stroke="#ec4899" stroke-width="1" stroke-dasharray="4"/>
+
+  <text x="200" y="240" text-anchor="middle" font-size="11" fill="#6b7280">Disposition only. Duplicated in both impls.</text>
+  <text x="200" y="256" text-anchor="middle" font-size="11" fill="#6b7280">No extension point for other overlays.</text>
+
+  <!-- After -->
+  <text x="620" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#374151">After</text>
+
+  <rect x="450" y="40" width="160" height="44" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="530" y="58" text-anchor="middle" font-weight="600" fill="#1e40af">AgentRegistry</text>
+  <text x="530" y="74" text-anchor="middle" font-size="12" fill="#1e40af">findById() only</text>
+
+  <rect x="640" y="40" width="160" height="44" rx="6" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="720" y="58" text-anchor="middle" font-weight="600" fill="#065f46">EffectiveAgent</text>
+  <text x="720" y="74" text-anchor="middle" font-weight="600" fill="#065f46">Resolver</text>
+
+  <line x1="610" y1="62" x2="640" y2="62" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <rect x="540" y="120" width="180" height="38" rx="6" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="630" y="144" text-anchor="middle" font-size="12" fill="#5b21b6">AgentIdentityOverlay</text>
+
+  <line x1="720" y1="84" x2="720" y2="120" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+  <text x="748" y="106" font-size="10" fill="#8b5cf6">discovers</text>
+
+  <rect x="460" y="190" width="160" height="38" rx="6" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="540" y="210" text-anchor="middle" font-size="11" fill="#9d174d">DispositionOverlay</text>
+  <text x="540" y="224" text-anchor="middle" font-size="10" fill="#9d174d">Adapter (p=1000)</text>
+
+  <rect x="660" y="190" width="140" height="38" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4"/>
+  <text x="730" y="210" text-anchor="middle" font-size="11" fill="#4338ca">Future overlays</text>
+  <text x="730" y="224" text-anchor="middle" font-size="10" fill="#4338ca">(any field)</text>
+
+  <line x1="580" y1="158" x2="540" y2="190" stroke="#ec4899" stroke-width="1"/>
+  <line x1="680" y1="158" x2="730" y2="190" stroke="#6366f1" stroke-width="1" stroke-dasharray="4"/>
+
+  <rect x="460" y="260" width="160" height="38" rx="6" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="540" y="284" text-anchor="middle" font-size="12" fill="#9d174d">LivedDispositionSource</text>
+
+  <line x1="540" y1="228" x2="540" y2="260" stroke="#ec4899" stroke-width="1" marker-end="url(#arrow-pink)"/>
+  <text x="568" y="248" font-size="10" fill="#ec4899">wraps</text>
+
+  <text x="620" y="330" text-anchor="middle" font-size="11" fill="#6b7280">Single composition path. Any field overlayable.</text>
+  <text x="620" y="346" text-anchor="middle" font-size="11" fill="#6b7280">Priority ordering. Identity assertion post-chain.</text>
+
+  <!-- Divider -->
+  <line x1="410" y1="10" x2="410" y2="370" stroke="#d1d5db" stroke-width="1" stroke-dasharray="6"/>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#8b5cf6"/>
+    </marker>
+    <marker id="arrow-pink" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#ec4899"/>
+    </marker>
+  </defs>
+</svg>
