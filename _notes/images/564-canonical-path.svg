@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="340" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">One Path, One Truth</text>
+
+  <!-- Three front ends -->
+  <rect x="30" y="50" width="160" height="40" rx="6" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+  <text x="110" y="75" text-anchor="middle" fill="#1a56db" font-weight="600">YAML</text>
+
+  <rect x="260" y="50" width="160" height="40" rx="6" fill="#fef3e0" stroke="#f9a825" stroke-width="1.5"/>
+  <text x="340" y="75" text-anchor="middle" fill="#b8860b" font-weight="600">Annotations</text>
+
+  <rect x="490" y="50" width="160" height="40" rx="6" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+  <text x="570" y="75" text-anchor="middle" fill="#2e7d32" font-weight="600">Java DSL</text>
+
+  <!-- Mappers -->
+  <rect x="30" y="130" width="160" height="36" rx="4" fill="#f5f5f5" stroke="#999" stroke-width="1"/>
+  <text x="110" y="153" text-anchor="middle" fill="#444" font-size="11">PatternDefinitionMapper</text>
+
+  <rect x="260" y="130" width="160" height="36" rx="4" fill="#f5f5f5" stroke="#999" stroke-width="1"/>
+  <text x="340" y="153" text-anchor="middle" fill="#444" font-size="11">PatternDescriptorMapper</text>
+
+  <rect x="490" y="130" width="160" height="36" rx="4" fill="#f5f5f5" stroke="#999" stroke-width="1"/>
+  <text x="570" y="153" text-anchor="middle" fill="#444" font-size="11">PatternModels (builder)</text>
+
+  <!-- Arrows from front ends to mappers -->
+  <line x1="110" y1="90" x2="110" y2="128" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="340" y1="90" x2="340" y2="128" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="570" y1="90" x2="570" y2="128" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Canonical model -->
+  <rect x="195" y="210" width="290" height="48" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+  <text x="340" y="233" text-anchor="middle" fill="#bf360c" font-weight="bold" font-size="15">PatternModel</text>
+  <text x="340" y="249" text-anchor="middle" fill="#bf360c" font-size="10">(+ GovernanceModel)</text>
+
+  <!-- Arrows from mappers to canonical model -->
+  <line x1="110" y1="166" x2="240" y2="210" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="340" y1="166" x2="340" y2="208" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="570" y1="166" x2="440" y2="210" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Compiler -->
+  <rect x="195" y="300" width="290" height="40" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+  <text x="340" y="320" text-anchor="middle" fill="#0d47a1" font-weight="600" font-size="13">PatternModelCompiler + AgentResolver</text>
+
+  <!-- Arrow from model to compiler -->
+  <line x1="340" y1="258" x2="340" y2="298" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Execution model -->
+  <rect x="230" y="380" width="220" height="36" rx="6" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.5"/>
+  <text x="340" y="403" text-anchor="middle" fill="#4a148c" font-weight="bold">ExecutionModel</text>
+
+  <!-- Arrow from compiler to execution -->
+  <line x1="340" y1="340" x2="340" y2="378" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Strike-through on old direct paths -->
+  <text x="22" y="295" fill="#c62828" font-size="10" font-weight="bold" transform="rotate(-35, 22, 295)">&#x2718; no direct path</text>
+</svg>
