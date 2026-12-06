@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="system-ui, -apple-system, sans-serif" font-size="14">
+  <defs>
+    <style>
+      .header { font-weight: 600; font-size: 15px; fill: #1a1a2e; }
+      .label { font-size: 13px; fill: #333; }
+      .sublabel { font-size: 11px; fill: #666; }
+      .error-bg { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.5; rx: 8; }
+      .warn-bg { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 8; }
+      .arrow { stroke: #94a3b8; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" class="header" font-size="16">Goal Graph Validation — Two-Tier Severity</text>
+
+  <!-- Error section -->
+  <rect x="30" y="55" width="310" height="220" class="error-bg"/>
+  <text x="185" y="80" text-anchor="middle" class="header" fill="#dc2626">Hard Errors (always fail)</text>
+
+  <text x="50" y="110" class="label" font-weight="600">Dangling named refs</text>
+  <text x="50" y="128" class="sublabel">#@requires(goal-x) → goal-x not on classpath</text>
+
+  <text x="50" y="158" class="label" font-weight="600">Duplicate goal names</text>
+  <text x="50" y="176" class="sublabel">Two YAMLs declare #@goal(same-name)</text>
+
+  <text x="50" y="206" class="label" font-weight="600">Cycles</text>
+  <text x="50" y="224" class="sublabel">goal-a → goal-b → goal-a</text>
+
+  <text x="185" y="260" text-anchor="middle" class="sublabel" fill="#dc2626">Concrete pointers — always broken</text>
+
+  <!-- Warning section -->
+  <rect x="380" y="55" width="310" height="220" class="warn-bg"/>
+  <text x="535" y="80" text-anchor="middle" class="header" fill="#d97706">Warnings (default)</text>
+
+  <text x="400" y="110" class="label" font-weight="600">Unresolvable capabilities</text>
+  <text x="400" y="128" class="sublabel">#@requires(capability: sms, sub: receive)</text>
+  <text x="400" y="146" class="sublabel">No provider on classpath</text>
+
+  <text x="400" y="180" class="label" font-weight="600">Manifest requires</text>
+  <text x="400" y="198" class="sublabel">connector requires: email[receive]</text>
+  <text x="400" y="216" class="sublabel">No provider on classpath</text>
+
+  <text x="535" y="260" text-anchor="middle" class="sublabel" fill="#d97706">Abstract needs — may be intentional</text>
+
+  <!-- Config note -->
+  <text x="360" y="305" text-anchor="middle" class="sublabel">casehub.goal-graph.validation = warn | strict | off</text>
+</svg>
