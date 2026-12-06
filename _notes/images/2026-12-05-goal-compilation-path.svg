@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#666"/>
+    </marker>
+    <marker id="arrow-new" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="400" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a2e">Goal System Compilation Path</text>
+
+  <!-- BEFORE section -->
+  <text x="200" y="65" text-anchor="middle" font-size="14" font-weight="600" fill="#888">Before</text>
+  <line x1="60" y1="72" x2="340" y2="72" stroke="#ddd" stroke-width="1"/>
+
+  <!-- Topology YAML → GoalCompiler → DesiredNode graph -->
+  <rect x="60" y="85" width="130" height="36" rx="4" fill="#f8f9fa" stroke="#ccc"/>
+  <text x="125" y="108" text-anchor="middle" fill="#333">Topology YAML</text>
+
+  <line x1="190" y1="103" x2="220" y2="103" stroke="#666" marker-end="url(#arrow)"/>
+
+  <rect x="225" y="85" width="130" height="36" rx="4" fill="#f8f9fa" stroke="#ccc"/>
+  <text x="290" y="103" text-anchor="middle" font-size="12" fill="#333">GoalCompiler</text>
+  <text x="290" y="116" text-anchor="middle" font-size="10" fill="#999">(procedural)</text>
+
+  <!-- Strikethrough on GoalCompiler -->
+  <line x1="230" y1="103" x2="350" y2="103" stroke="#e74c3c" stroke-width="2"/>
+
+  <!-- AFTER section -->
+  <text x="400" y="170" text-anchor="middle" font-size="14" font-weight="600" fill="#2563eb">After</text>
+  <line x1="60" y1="177" x2="740" y2="177" stroke="#2563eb" stroke-width="1" opacity="0.3"/>
+
+  <!-- YAML Goals -->
+  <rect x="30" y="200" width="130" height="50" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="95" y="222" text-anchor="middle" font-weight="500" fill="#1e40af">YAML Goals</text>
+  <text x="95" y="238" text-anchor="middle" font-size="10" fill="#3b82f6">#@ annotations</text>
+
+  <!-- GoalDiscovery -->
+  <line x1="160" y1="225" x2="195" y2="225" stroke="#2563eb" marker-end="url(#arrow-new)"/>
+  <rect x="200" y="200" width="120" height="50" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="260" y="222" text-anchor="middle" font-weight="500" fill="#1e40af">GoalDiscovery</text>
+  <text x="260" y="238" text-anchor="middle" font-size="10" fill="#3b82f6">classpath scan</text>
+
+  <!-- GoalResolver -->
+  <line x1="320" y1="225" x2="355" y2="225" stroke="#2563eb" marker-end="url(#arrow-new)"/>
+  <rect x="360" y="195" width="120" height="60" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="420" y="218" text-anchor="middle" font-weight="500" fill="#1e40af">GoalResolver</text>
+  <text x="420" y="234" text-anchor="middle" font-size="10" fill="#3b82f6">backward chain</text>
+  <text x="420" y="248" text-anchor="middle" font-size="10" fill="#3b82f6">or GOAP+ A*</text>
+
+  <!-- GoalGraphCompiler -->
+  <line x1="480" y1="225" x2="515" y2="225" stroke="#2563eb" marker-end="url(#arrow-new)"/>
+  <rect x="520" y="200" width="130" height="50" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="585" y="218" text-anchor="middle" font-weight="500" fill="#1e40af">GoalGraph</text>
+  <text x="585" y="234" text-anchor="middle" font-weight="500" fill="#1e40af">Compiler</text>
+
+  <!-- DesiredNode graph -->
+  <line x1="650" y1="225" x2="685" y2="225" stroke="#2563eb" marker-end="url(#arrow-new)"/>
+  <rect x="690" y="204" width="60" height="42" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="720" y="222" text-anchor="middle" font-size="11" fill="#16a34a">DS</text>
+  <text x="720" y="236" text-anchor="middle" font-size="11" fill="#16a34a">Graph</text>
+
+  <!-- Capabilities below -->
+  <text x="400" y="300" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a2e">New capabilities the annotations unlock</text>
+
+  <!-- Five capability boxes -->
+  <rect x="30" y="315" width="130" height="34" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="95" y="336" text-anchor="middle" font-size="10" fill="#92400e">Capability Resolution</text>
+
+  <rect x="175" y="315" width="120" height="34" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="235" y="336" text-anchor="middle" font-size="10" fill="#92400e">GOAP+ Cost A*</text>
+
+  <rect x="310" y="315" width="120" height="34" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="370" y="336" text-anchor="middle" font-size="10" fill="#92400e">Human Gating</text>
+
+  <rect x="445" y="315" width="140" height="34" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="515" y="336" text-anchor="middle" font-size="10" fill="#92400e">Drift Reconciliation</text>
+
+  <rect x="600" y="315" width="130" height="34" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="665" y="336" text-anchor="middle" font-size="10" fill="#92400e">Conditional Goals</text>
+
+  <!-- Domain labels -->
+  <text x="95" y="366" text-anchor="middle" font-size="9" fill="#999">Deployment</text>
+  <text x="235" y="366" text-anchor="middle" font-size="9" fill="#999">Container</text>
+  <text x="370" y="366" text-anchor="middle" font-size="9" fill="#999">Compliance</text>
+  <text x="515" y="366" text-anchor="middle" font-size="9" fill="#999">Deployment</text>
+  <text x="665" y="366" text-anchor="middle" font-size="9" fill="#999">Compliance</text>
+
+  <!-- Level labels -->
+  <text x="95" y="380" text-anchor="middle" font-size="9" font-weight="500" fill="#6b7280">Level 17</text>
+  <text x="235" y="380" text-anchor="middle" font-size="9" font-weight="500" fill="#6b7280">Level 18</text>
+  <text x="370" y="380" text-anchor="middle" font-size="9" font-weight="500" fill="#6b7280">Level 19</text>
+  <text x="515" y="380" text-anchor="middle" font-size="9" font-weight="500" fill="#6b7280">Level 20</text>
+  <text x="665" y="380" text-anchor="middle" font-size="9" font-weight="500" fill="#6b7280">Level 21</text>
+</svg>
