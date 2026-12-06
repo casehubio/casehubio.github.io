@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#666"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="380" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">Walk-to-Patch Distance: Three Fixes, One Convergence</text>
+
+  <!-- Chart area -->
+  <g transform="translate(80, 50)">
+    <!-- Y axis -->
+    <line x1="0" y1="0" x2="0" y2="260" stroke="#ccc" stroke-width="1"/>
+    <!-- X axis -->
+    <line x1="0" y1="260" x2="580" y2="260" stroke="#ccc" stroke-width="1"/>
+
+    <!-- Y labels -->
+    <text x="-10" y="5" text-anchor="end" font-size="11" fill="#666">4.0u</text>
+    <text x="-10" y="70" text-anchor="end" font-size="11" fill="#666">3.5u</text>
+    <text x="-10" y="135" text-anchor="end" font-size="11" fill="#666">3.0u</text>
+    <text x="-10" y="200" text-anchor="end" font-size="11" fill="#666">2.5u</text>
+    <text x="-10" y="265" text-anchor="end" font-size="11" fill="#666">2.0u</text>
+
+    <!-- Grid lines -->
+    <line x1="0" y1="0" x2="580" y2="0" stroke="#eee" stroke-width="1"/>
+    <line x1="0" y1="65" x2="580" y2="65" stroke="#eee" stroke-width="1"/>
+    <line x1="0" y1="130" x2="580" y2="130" stroke="#eee" stroke-width="1"/>
+    <line x1="0" y1="195" x2="580" y2="195" stroke="#eee" stroke-width="1"/>
+
+    <!-- SC2 target line at 2.92u -->
+    <!-- 2.92u: (4.0 - 2.92) / (4.0 - 2.0) * 260 = 1.08/2.0 * 260 = 140.4 -->
+    <line x1="0" y1="140" x2="580" y2="140" stroke="#2196F3" stroke-width="2" stroke-dasharray="8,4"/>
+    <text x="585" y="144" font-size="10" fill="#2196F3" font-weight="bold">SC2: 2.92u</text>
+
+    <!-- X labels (saturations) -->
+    <text x="58" y="280" text-anchor="middle" font-size="11" fill="#666">1.0</text>
+    <text x="174" y="280" text-anchor="middle" font-size="11" fill="#666">1.5</text>
+    <text x="290" y="280" text-anchor="middle" font-size="11" fill="#666">2.0</text>
+    <text x="406" y="280" text-anchor="middle" font-size="11" fill="#666">3.0</text>
+    <text x="522" y="280" text-anchor="middle" font-size="11" fill="#666">4.5</text>
+    <text x="290" y="300" text-anchor="middle" font-size="12" fill="#999">workers per patch</text>
+
+    <!-- Before line (MINERAL_PATCH_RADIUS=1.0, K_return=0): 3.44, 3.26, 3.70, 4.06, 4.94 -->
+    <!-- y = (4.0 - value) / 2.0 * 260 -->
+    <!-- 3.44: (4.0-3.44)/2*260 = 72.8 -->
+    <!-- 3.26: (4.0-3.26)/2*260 = 96.2 -->
+    <!-- 3.70: (4.0-3.70)/2*260 = 39 -->
+    <!-- 4.06: above chart, clip to y=0 → actually (4.0-4.06)/2*260 = -7.8, clip -->
+    <!-- Let me recalculate with range 2.0-5.0: y = (5.0 - value) / 3.0 * 260 -->
+    <!-- Actually let me use range 2.5-4.5 for better visibility -->
+    <!-- y = (4.5 - value) / 2.0 * 260 -->
+    <!-- 3.44: (4.5-3.44)/2*260 = 137.8 -->
+    <!-- 3.26: (4.5-3.26)/2*260 = 161.2 -->
+    <!-- 3.70: (4.5-3.70)/2*260 = 104 -->
+    <!-- 4.06: (4.5-4.06)/2*260 = 57.2 -->
+    <!-- 4.94: (4.5-4.94)/2*260 = -57.2 → clip -->
+    <!-- Too much clipping. Let me just use a simpler approach with labeled bars -->
+  </g>
+
+  <!-- Simplified: Before/After bar chart for 1.0 w/p -->
+  <g transform="translate(60, 55)">
+    <!-- Column headers -->
+    <text x="100" y="0" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">Before</text>
+    <text x="300" y="0" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">After #825</text>
+    <text x="500" y="0" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">SC2 Target</text>
+
+    <!-- 1.0 w/p row -->
+    <text x="0" y="40" font-size="11" fill="#666">1.0 w/p</text>
+    <!-- Before: 3.44u — bar width proportional -->
+    <rect x="40" y="25" width="130" height="22" fill="#ef5350" rx="3" opacity="0.8"/>
+    <text x="105" y="41" text-anchor="middle" font-size="11" fill="white" font-weight="bold">3.44u (+18%)</text>
+    <!-- After: 3.00u -->
+    <rect x="240" y="25" width="113" height="22" fill="#66BB6A" rx="3" opacity="0.8"/>
+    <text x="296" y="41" text-anchor="middle" font-size="11" fill="white" font-weight="bold">3.00u (+2.7%)</text>
+    <!-- SC2: 2.92u -->
+    <rect x="440" y="25" width="110" height="22" fill="#2196F3" rx="3" opacity="0.8"/>
+    <text x="495" y="41" text-anchor="middle" font-size="11" fill="white" font-weight="bold">2.92u</text>
+
+    <!-- 1.5 w/p row -->
+    <text x="0" y="75" font-size="11" fill="#666">1.5 w/p</text>
+    <rect x="40" y="60" width="123" height="22" fill="#ef5350" rx="3" opacity="0.8"/>
+    <text x="101" y="76" text-anchor="middle" font-size="11" fill="white" font-weight="bold">3.26u (+9%)</text>
+    <rect x="240" y="60" width="118" height="22" fill="#66BB6A" rx="3" opacity="0.8"/>
+    <text x="299" y="76" text-anchor="middle" font-size="11" fill="white" font-weight="bold">3.14u (+5%)</text>
+    <rect x="440" y="60" width="113" height="22" fill="#2196F3" rx="3" opacity="0.8"/>
+    <text x="496" y="76" text-anchor="middle" font-size="11" fill="white" font-weight="bold">2.99u</text>
+
+    <!-- 2.0 w/p row -->
+    <text x="0" y="110" font-size="11" fill="#666">2.0 w/p</text>
+    <rect x="40" y="95" width="140" height="22" fill="#ef5350" rx="3" opacity="0.8"/>
+    <text x="110" y="111" text-anchor="middle" font-size="11" fill="white" font-weight="bold">3.70u (+6%)</text>
+    <rect x="240" y="95" width="125" height="22" fill="#66BB6A" rx="3" opacity="0.8"/>
+    <text x="302" y="111" text-anchor="middle" font-size="11" fill="white" font-weight="bold">3.31u (-5%)</text>
+    <rect x="440" y="95" width="131" height="22" fill="#2196F3" rx="3" opacity="0.8"/>
+    <text x="505" y="111" text-anchor="middle" font-size="11" fill="white" font-weight="bold">3.48u</text>
+
+    <!-- 3.0 w/p row -->
+    <text x="0" y="145" font-size="11" fill="#666">3.0 w/p</text>
+    <rect x="40" y="130" width="153" height="22" fill="#ef5350" rx="3" opacity="0.8"/>
+    <text x="116" y="146" text-anchor="middle" font-size="11" fill="white" font-weight="bold">4.06u (-8%)</text>
+    <rect x="240" y="130" width="160" height="22" fill="#66BB6A" rx="3" opacity="0.8"/>
+    <text x="320" y="146" text-anchor="middle" font-size="11" fill="white" font-weight="bold">4.25u (-4%)</text>
+    <rect x="440" y="130" width="167" height="22" fill="#2196F3" rx="3" opacity="0.8"/>
+    <text x="523" y="146" text-anchor="middle" font-size="11" fill="white" font-weight="bold">4.43u</text>
+
+    <!-- Legend -->
+    <rect x="40" y="180" width="12" height="12" fill="#ef5350" rx="2" opacity="0.8"/>
+    <text x="58" y="191" font-size="10" fill="#666">Before (R=1.0, no return steering)</text>
+
+    <rect x="260" y="180" width="12" height="12" fill="#66BB6A" rx="2" opacity="0.8"/>
+    <text x="278" y="191" font-size="10" fill="#666">After (R=1.5, K_return=0.02)</text>
+
+    <rect x="460" y="180" width="12" height="12" fill="#2196F3" rx="2" opacity="0.8"/>
+    <text x="478" y="191" font-size="10" fill="#666">SC2 profiler</text>
+
+    <!-- Summary -->
+    <text x="300" y="225" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">All saturations 1.0–3.0 w/p now within ±5% of SC2</text>
+    <text x="300" y="245" text-anchor="middle" font-size="11" fill="#999">4.5 w/p excluded — #826 reroute cascade (separate architectural issue)</text>
+  </g>
+</svg>
