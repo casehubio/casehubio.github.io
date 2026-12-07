@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="480" fill="#fafaf9" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#1e293b">Rule Validation Architecture</text>
+
+  <!-- RuleTree input -->
+  <rect x="20" y="55" width="140" height="50" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="90" y="75" text-anchor="middle" font-weight="600" fill="#0c4a6e" font-size="12">RuleTree</text>
+  <text x="90" y="90" text-anchor="middle" fill="#0369a1" font-size="10">ConditionGroup</text>
+
+  <!-- Arrow to extractor -->
+  <line x1="160" y1="80" x2="195" y2="80" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Constraint Extractor -->
+  <rect x="200" y="50" width="160" height="60" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="280" y="72" text-anchor="middle" font-weight="600" fill="#92400e" font-size="12">Constraint Extractor</text>
+  <text x="280" y="88" text-anchor="middle" fill="#b45309" font-size="10">Clause → PropertyConstraint</text>
+
+  <!-- Clause types box -->
+  <rect x="200" y="120" width="160" height="90" rx="4" fill="#fff" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="210" y="138" fill="#6b7280" font-size="10">Compare → IntervalSet</text>
+  <text x="210" y="155" fill="#6b7280" font-size="10">Between → IntervalSet</text>
+  <text x="210" y="172" fill="#6b7280" font-size="10">State → Discrete</text>
+  <text x="210" y="189" fill="#6b7280" font-size="10">Exists → Relation assertion</text>
+  <text x="210" y="203" fill="#9ca3af" font-size="9">Not(clause) → complement</text>
+
+  <!-- Arrow to group analysis -->
+  <line x1="360" y1="80" x2="395" y2="80" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Group Analysis -->
+  <rect x="400" y="45" width="300" height="70" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="550" y="68" text-anchor="middle" font-weight="600" fill="#166534" font-size="12">Group Analysis (bottom-up)</text>
+  <text x="550" y="85" text-anchor="middle" fill="#15803d" font-size="10">per GroupKind → errors + warnings + combined</text>
+
+  <!-- Group kinds -->
+  <rect x="400" y="125" width="300" height="110" rx="4" fill="#fff" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="415" y="145" font-weight="600" fill="#374151" font-size="11">All</text>
+  <text x="460" y="145" fill="#6b7280" font-size="10">intersect → empty = contradiction</text>
+  <text x="415" y="163" font-weight="600" fill="#374151" font-size="11">Any</text>
+  <text x="460" y="163" fill="#6b7280" font-size="10">contradictory branch = unreachable</text>
+  <text x="415" y="181" font-weight="600" fill="#374151" font-size="11">None</text>
+  <text x="460" y="181" fill="#6b7280" font-size="10">union covers domain = contradiction</text>
+  <text x="415" y="199" font-weight="600" fill="#374151" font-size="11">Exactly1</text>
+  <text x="490" y="199" fill="#6b7280" font-size="10">pairwise overlap = violation</text>
+  <text x="415" y="217" font-weight="600" fill="#374151" font-size="11">AtLeast(n)</text>
+  <text x="505" y="217" fill="#6b7280" font-size="10">satisfiable &lt; n = error</text>
+
+  <!-- Arrow to output -->
+  <line x1="550" y1="235" x2="550" y2="265" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- VerificationResult -->
+  <rect x="420" y="270" width="260" height="55" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+  <text x="550" y="292" text-anchor="middle" font-weight="600" fill="#9d174d" font-size="12">VerificationResult</text>
+  <text x="550" y="308" text-anchor="middle" fill="#be185d" font-size="10">errors (reject) + warnings (inform)</text>
+
+  <!-- Integration box -->
+  <rect x="20" y="350" width="680" height="110" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6,3"/>
+  <text x="40" y="373" font-weight="600" fill="#334155" font-size="12">Pipeline Integration</text>
+
+  <!-- Per-clause phase -->
+  <rect x="40" y="385" width="200" height="55" rx="4" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="140" y="405" text-anchor="middle" font-weight="600" fill="#475569" font-size="11">Per-clause (parsing)</text>
+  <text x="140" y="422" text-anchor="middle" fill="#64748b" font-size="10">StatementFormCheck</text>
+  <text x="140" y="435" text-anchor="middle" fill="#64748b" font-size="10">ConstructionRules</text>
+
+  <!-- Arrow -->
+  <line x1="240" y1="412" x2="275" y2="412" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Rule-level phase -->
+  <rect x="280" y="385" width="200" height="55" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="380" y="405" text-anchor="middle" font-weight="600" fill="#166534" font-size="11">Rule-level (assembly)</text>
+  <text x="380" y="422" text-anchor="middle" fill="#15803d" font-size="10">RuleValidation.validate()</text>
+  <text x="380" y="435" text-anchor="middle" fill="#15803d" font-size="10">subsumes ConsistencyCheck</text>
+
+  <!-- Arrow -->
+  <line x1="480" y1="412" x2="515" y2="412" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Result -->
+  <rect x="520" y="385" width="160" height="55" rx="4" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="600" y="405" text-anchor="middle" font-weight="600" fill="#475569" font-size="11">RuleParser output</text>
+  <text x="600" y="422" text-anchor="middle" fill="#16a34a" font-size="10">Accepted + warnings</text>
+  <text x="600" y="435" text-anchor="middle" fill="#dc2626" font-size="10">Rejected + diagnostics</text>
+</svg>
