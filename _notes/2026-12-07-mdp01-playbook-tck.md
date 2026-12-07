@@ -107,9 +107,7 @@ There's a known limitation we chose to accept. The TS port's `isTruthy()` only h
 
 ![Pages executor conformance — per-level status](images/tck-conformance-status.svg)
 
-96 TCK tests pass. 8 gaps closed. 11 tracking issues remain (#773–#783). The conformance declaration is in `docs/conformance.md` — it reports PASS for schema acceptance and L4 (Advanced), PARTIAL for levels 1, 2, 3, and 5 with specific issue references for each gap.
-
-L4's full pass is worth noting. Orchestration — signals, semaphores, channels, state machines, barriers, quorum, all of it — is at complete parity. The TS port implemented every orchestration primitive. The remaining gaps are infrastructure SPIs (CompositeStepExecutionListener, OTelStepExecutionListener), template match dispatch, and the WaitProvider. The largest remaining gap is N9 (template match dispatch with `UnifiedTemplateRegistry` and `MatchCompiler`) at effort L. Everything else is M or below.
+119 TCK tests pass. 10 gaps closed. L3 (Intermediate) and L4 (Advanced) are both at full parity — ModuleLoader was the last L3 gap, and orchestration has been complete for a while. The remaining gaps cluster at L1 (foundational — platform features that haven't propagated), L2 (badge rendering), and L5 (listener SPIs, icons). The largest remaining gap is N9 (template match dispatch with `UnifiedTemplateRegistry` and `MatchCompiler`) at effort L. Everything else is M or below.
 
 The hardest part was deciding what conformance means. The implementation followed from that decision.
 
@@ -152,3 +150,44 @@ Returning `null` means the user cancelled. No provider configured means the step
 The manual scope was the only part that required thinking. The TCK runner's `runTckTestWithRecovery` maintains a `manualAccumulator` object. Each prompt-user recovery appends to it. The resolver gets the accumulator via `withObjectScope('manual', manualAccumulator)`. Because the resolver holds a reference to the mutable object, later accumulations are visible to subsequent steps without re-binding — which is the same behaviour Java gets from passing a mutable `LinkedHashMap` to the resolver.
 
 The YAML fixtures test the full path: a step fails with `failureCategory: 'unmet-requirement'`, the `PromptUserTestHandler` extracts the prompt config from the failure detail, the mock provider returns a value, and the next step asserts `${manual.sms}` equals the provided input. Three test cases cover success, cancellation (null return), and no-provider fallback.
+
+## WaitProvider and the await step
+
+The second SPI gap was `WaitProvider` — the request-intervention pattern. A playbook step says "I need human approval before continuing" and blocks until an external system signals completion, timeout, or cancellation. Java models this as a `@FunctionalInterface` with a sealed result type: `Completed` carries a payload map, `TimedOut` carries the step name, `Cancelled` carries a reason.
+
+The TS types follow the same discriminated union pattern that worked for `RecoveryAction`:
+
+```typescript
+export type WaitResult =
+  | { kind: 'completed'; payload: Record<string, unknown> }
+  | { kind: 'timed-out'; name: string }
+  | { kind: 'cancelled'; name: string; reason: string };
+```
+
+The design decision that mattered was wiring. Java passes `WaitProvider` as a constructor field on the evaluator — `withWaitProvider()` returns a new instance. The TS evaluator already resolves optional runtime capabilities through `ServiceRegistry` — `EventEmitter`, `ExpressionEngineRegistry`, `PagesEventDispatch` all use the same pattern. Adding another constructor parameter would have broken every consumer. `services.lookup({ name: 'WaitProvider' })` at evaluation time was the obvious choice.
+
+`AwaitStep` itself is a new variant in the Walker's `ResolvedStep` union. The YAML form uses `await:` as a structural key with `intervention:` as the required sub-key:
+
+```yaml
+await:
+  intervention: approval-required
+  description: "Waiting for ${var.approverName} approval"
+  context:
+    requestId: "${var.id}"
+```
+
+The evaluator resolves variables in `description` and `context` entries before building the `WaitRequest` — same pattern as Java's `evaluateAwait`, which calls `ctx.resolver().resolveString()` on each field. No provider registered means a categorised failure with `'no-provider'` — fail-closed, matching Java exactly. The code review caught that the initial implementation used bare `stepFailure()` for all four error paths instead of `stepFailureWithCategory()`. Without categories, recovery handlers can't distinguish "no provider configured" from "provider timed out" — different operational failures needing different responses.
+
+## ModuleLoader and cross-root resolution
+
+Modules in the playbook language are reusable YAML fragments — parameterised sections that get expanded into the host document via `imports:`. Until now, the TS port only supported inline modules declared in the YAML's `modules:` block. Java's `FileSystemModuleLoader` resolves modules from a `modules/` directory relative to the playbook file, with a classpath fallback for shared libraries. That filesystem loading path was the N4 gap.
+
+The TS `ModuleLoader` is a type alias: `(imports: YamlImport[], basePath: string) => Record<string, YamlModule>`. Synchronous, matching Java. The browser doesn't have `fs`, but the expansion pipeline is synchronous too — making the loader async would have required making `expand()` async, a bigger change than this gap warrants. Browser consumers can pre-load modules and pass them inline.
+
+`FileSystemModuleLoader` resolves `modules/<name>.yaml` relative to `basePath`. No classpath fallback — TS has no classpath equivalent, and the interface is pluggable, so consumers can add search paths in their own implementation. Path traversal protection rejects names containing `..` or starting with `/` or `\`, then verifies the normalised path stays within the modules directory. `ModuleNotFoundError` reports the name and the paths that were searched.
+
+![Module resolution — expand() with ModuleLoader](images/module-loader-resolution.svg)
+
+The integration point was `expand()` in `expand.ts`. Adding `moduleLoader` and `basePath` to `ExpandOptions` keeps the change additive — when no loader is provided, behaviour is unchanged. When present, the expand function identifies imports referencing modules not in the inline `modules:` block, calls the loader for the unresolved ones, and merges the results. Inline modules take precedence on name collision.
+
+The module files themselves need parsing into `YamlModuleFile` — the same structure that `ModuleExpander.resolveExtensions()` expects. A `parseModuleFile()` utility handles this, and the loader calls `resolveExtensions()` on the loaded set, so module inheritance (`extendsModule:`) works across external files the same as it does inline.
