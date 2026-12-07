@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .title { font-size: 14px; font-weight: bold; fill: #1a1a2e; }
+    .label { font-size: 11px; fill: #1a1a2e; }
+    .sublabel { font-size: 10px; fill: #666; }
+    .arrow { stroke: #4a5568; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    .box { rx: 6; ry: 6; stroke-width: 1.5; }
+    .rejected { fill: #fef2f2; stroke: #ef4444; }
+    .considered { fill: #fffbeb; stroke: #f59e0b; }
+    .chosen { fill: #f0fdf4; stroke: #22c55e; }
+    .strike { stroke: #ef4444; stroke-width: 2; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#4a5568"/>
+    </marker>
+  </defs>
+
+  <text x="360" y="28" text-anchor="middle" class="title">Framing Spectrum: Same-Company Comparison</text>
+
+  <!-- Left: Rejected -->
+  <rect x="20" y="50" width="200" height="120" class="box rejected"/>
+  <text x="120" y="72" text-anchor="middle" class="label">❌ Competitive</text>
+  <text x="120" y="92" text-anchor="middle" class="sublabel">"Terraform can't do X"</text>
+  <text x="120" y="108" text-anchor="middle" class="sublabel">"Ansible's rollback drifts"</text>
+  <text x="120" y="124" text-anchor="middle" class="sublabel">Side-by-side tool code</text>
+  <text x="120" y="148" text-anchor="middle" class="sublabel" style="fill: #ef4444; font-style: italic;">Hostile to colleagues</text>
+
+  <!-- Middle: Considered -->
+  <rect x="260" y="50" width="200" height="120" class="box considered"/>
+  <text x="360" y="72" text-anchor="middle" class="label">⚠️ Tool-neutral prose</text>
+  <text x="360" y="92" text-anchor="middle" class="sublabel">"Current IaC tools"</text>
+  <text x="360" y="108" text-anchor="middle" class="sublabel">"Industry approaches"</text>
+  <text x="360" y="124" text-anchor="middle" class="sublabel">No tool names at all</text>
+  <text x="360" y="148" text-anchor="middle" class="sublabel" style="fill: #f59e0b; font-style: italic;">False modesty when doc</text>
+  <text x="360" y="162" text-anchor="middle" class="sublabel" style="fill: #f59e0b; font-style: italic;">already names tools</text>
+
+  <!-- Right: Chosen -->
+  <rect x="500" y="50" width="200" height="120" class="box chosen"/>
+  <text x="600" y="72" text-anchor="middle" class="label">✅ Respectful + honest</text>
+  <text x="600" y="92" text-anchor="middle" class="sublabel">Name tools, acknowledge</text>
+  <text x="600" y="108" text-anchor="middle" class="sublabel">partial capabilities</text>
+  <text x="600" y="124" text-anchor="middle" class="sublabel">"Partial" not "❌"</text>
+  <text x="600" y="148" text-anchor="middle" class="sublabel" style="fill: #22c55e; font-style: italic;">Accurate + collegial</text>
+
+  <!-- Arrows -->
+  <path d="M 220 110 L 255 110" class="arrow"/>
+  <path d="M 460 110 L 495 110" class="arrow"/>
+
+  <!-- Strike through rejected -->
+  <line x1="30" y1="45" x2="210" y2="175" class="strike"/>
+
+  <!-- Bottom: Two outputs -->
+  <rect x="80" y="210" width="260" height="100" class="box chosen"/>
+  <text x="210" y="232" text-anchor="middle" class="label">Research Doc (§8)</text>
+  <text x="210" y="252" text-anchor="middle" class="sublabel">Names tools in prose</text>
+  <text x="210" y="268" text-anchor="middle" class="sublabel">Acknowledges Terraform provisioners,</text>
+  <text x="210" y="284" text-anchor="middle" class="sublabel">ArgoCD PostDelete, K8s Finalizers</text>
+  <text x="210" y="300" text-anchor="middle" class="sublabel">Academic citations</text>
+
+  <rect x="380" y="210" width="260" height="100" class="box chosen"/>
+  <text x="510" y="232" text-anchor="middle" class="label">Consumer Guide</text>
+  <text x="510" y="252" text-anchor="middle" class="sublabel">Uses "industry-standard IaC tools"</text>
+  <text x="510" y="268" text-anchor="middle" class="sublabel">CaseHub goal YAML only</text>
+  <text x="510" y="284" text-anchor="middle" class="sublabel">Industry context in prose,</text>
+  <text x="510" y="300" text-anchor="middle" class="sublabel">no specific tool names</text>
+
+  <path d="M 600 170 L 510 205" class="arrow"/>
+  <path d="M 600 170 L 300 205" class="arrow"/>
+</svg>
