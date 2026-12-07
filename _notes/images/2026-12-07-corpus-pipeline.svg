@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, 'Segoe UI', sans-serif; }
+      .title { font-size: 13px; font-weight: 600; fill: #1e293b; }
+      .label { font-size: 11px; fill: #334155; }
+      .small { font-size: 10px; fill: #64748b; }
+      .count { font-size: 10px; fill: #0369a1; font-weight: 600; }
+      .fix { font-size: 9px; fill: #dc2626; font-style: italic; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="340" fill="#f8fafc" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" class="title">Corpus Import Pipeline — engram.json to Cognitive Stores</text>
+
+  <!-- Stage 1: Engram -->
+  <rect x="20" y="50" width="130" height="80" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="85" y="72" text-anchor="middle" class="label">engram.json</text>
+  <text x="85" y="88" text-anchor="middle" class="small">nodes + edges +</text>
+  <text x="85" y="102" text-anchor="middle" class="small">memories + enrichments</text>
+  <text x="85" y="118" text-anchor="middle" class="count">6 subjects</text>
+
+  <!-- Arrow 1 -->
+  <line x1="150" y1="90" x2="185" y2="90" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Converter -->
+  <rect x="190" y="50" width="150" height="80" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="265" y="72" text-anchor="middle" class="label">convert_corpus.py</text>
+  <text x="265" y="88" text-anchor="middle" class="small">flatten activations</text>
+  <text x="265" y="102" text-anchor="middle" class="small">normalize types</text>
+  <text x="265" y="118" text-anchor="middle" class="count">7 bugs fixed</text>
+
+  <!-- Arrow 2 -->
+  <line x1="340" y1="90" x2="375" y2="90" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: YAML -->
+  <rect x="380" y="50" width="130" height="80" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="445" y="72" text-anchor="middle" class="label">Typed YAML</text>
+  <text x="445" y="88" text-anchor="middle" class="small">12 files per subject</text>
+  <text x="445" y="102" text-anchor="middle" class="small">places, goals, life-events</text>
+  <text x="445" y="118" text-anchor="middle" class="small">enrichments, personality</text>
+
+  <!-- Arrow 3 -->
+  <line x1="510" y1="90" x2="545" y2="90" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4: Java Import -->
+  <rect x="550" y="50" width="150" height="80" rx="6" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="625" y="72" text-anchor="middle" class="label">BiographyImportRunner</text>
+  <text x="625" y="88" text-anchor="middle" class="small">18 handlers, 8 layers</text>
+  <text x="625" y="102" text-anchor="middle" class="small">→ MindMap + Memory</text>
+  <text x="625" y="118" text-anchor="middle" class="small">→ CAPS weights</text>
+
+  <!-- Bug annotations -->
+  <rect x="20" y="155" width="340" height="130" rx="6" fill="#fff1f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="30" y="175" class="label" font-weight="600">Converter bugs found (7)</text>
+  <text x="30" y="195" class="fix">1. confidence: null → dict.get() returns None, not {}</text>
+  <text x="30" y="210" class="fix">2. confidence as bare float instead of {origin, value}</text>
+  <text x="30" y="225" class="fix">3. input_activations nested by category → flat map expected</text>
+  <text x="30" y="240" class="fix">4. caps_input_note text in Map&lt;String, Double&gt;</text>
+  <text x="30" y="255" class="fix">5. action_tendencies as {dominant/secondary} instead of list</text>
+  <text x="30" y="270" class="fix">6. YAML anchors/aliases incompatible with Jackson parser</text>
+  <text x="30" y="285" class="fix">7. blank attractor names → NodeInput.of() rejects</text>
+
+  <!-- Results table -->
+  <rect x="380" y="155" width="320" height="170" rx="6" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="390" y="175" class="label" font-weight="600">Conversion results</text>
+  <text x="390" y="195" class="small">Subject              Nodes  Edges  Memories</text>
+  <line x1="390" y1="200" x2="690" y2="200" stroke="#bae6fd" stroke-width="0.5"/>
+  <text x="390" y="215" class="small">Frida Kahlo            215    522       392</text>
+  <text x="390" y="232" class="small">Darwin                 234    616       438</text>
+  <text x="390" y="249" class="small">Napoleon               269    569       425</text>
+  <text x="390" y="266" class="small">Marcus Aurelius        238    624       806</text>
+  <text x="390" y="283" class="small">Atticus Finch          325    774       985</text>
+  <text x="390" y="300" class="small">Hermione Granger       188    455       337</text>
+  <line x1="390" y1="306" x2="690" y2="306" stroke="#bae6fd" stroke-width="0.5"/>
+  <text x="390" y="320" class="count">Total: 1,469 nodes · 3,560 edges · 3,383 memories</text>
+</svg>
