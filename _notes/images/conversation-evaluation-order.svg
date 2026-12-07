@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <style>
+    .label { font-size: 11px; fill: #666; }
+    .heading { font-size: 14px; font-weight: 600; }
+    .node { rx: 6; ry: 6; }
+    .arrow { fill: none; stroke: #999; stroke-width: 1.5; marker-end: url(#arrowhead); }
+    .yes { font-size: 10px; fill: #2d8a4e; font-weight: 600; }
+    .no { font-size: 10px; fill: #999; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#999"/>
+    </marker>
+  </defs>
+
+  <!-- Before column -->
+  <text x="180" y="24" text-anchor="middle" class="heading">Before</text>
+  <rect x="60" y="40" width="240" height="34" class="node" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="180" y="62" text-anchor="middle">① DEADLOCK (similarity)</text>
+  <path d="M180,74 L180,94" class="arrow"/>
+
+  <rect x="60" y="94" width="240" height="34" class="node" fill="#fef9c3" stroke="#eab308"/>
+  <text x="180" y="116" text-anchor="middle">② DIMINISHING_RETURNS</text>
+  <path d="M180,128 L180,148" class="arrow"/>
+
+  <rect x="60" y="148" width="240" height="34" class="node" fill="#fef9c3" stroke="#eab308"/>
+  <text x="180" y="170" text-anchor="middle">③ STATUS dominates</text>
+  <path d="M180,182 L180,202" class="arrow"/>
+
+  <rect x="60" y="202" width="240" height="34" class="node" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="180" y="224" text-anchor="middle">④ CONSENSUS (≥90%)</text>
+  <path d="M180,236 L180,256" class="arrow"/>
+
+  <rect x="60" y="256" width="240" height="34" class="node" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="180" y="278" text-anchor="middle">⑤ CONVERGING</text>
+  <path d="M180,290 L180,302" class="arrow"/>
+  <text x="180" y="320" text-anchor="middle" class="label">⑥ PROGRESSING</text>
+
+  <!-- After column -->
+  <text x="540" y="24" text-anchor="middle" class="heading">After</text>
+
+  <rect x="420" y="40" width="240" height="34" class="node" fill="#f3e8ff" stroke="#a855f7"/>
+  <text x="540" y="62" text-anchor="middle">① staleRounds=0 guard</text>
+  <path d="M540,74 L540,94" class="arrow"/>
+
+  <rect x="420" y="94" width="240" height="34" class="node" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="540" y="116" text-anchor="middle" font-weight="600">② CONSENSUS (≥90%)</text>
+  <path d="M540,128 L540,148" class="arrow"/>
+
+  <rect x="420" y="148" width="240" height="34" class="node" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="540" y="170" text-anchor="middle">③ DEADLOCK (similarity)</text>
+  <path d="M540,182 L540,202" class="arrow"/>
+
+  <rect x="420" y="202" width="240" height="34" class="node" fill="#fef9c3" stroke="#eab308"/>
+  <text x="540" y="224" text-anchor="middle">④ DIMINISHING_RETURNS</text>
+  <path d="M540,236 L540,256" class="arrow"/>
+
+  <rect x="420" y="256" width="240" height="34" class="node" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="540" y="278" text-anchor="middle">⑤ CONVERGING</text>
+  <path d="M540,290 L540,302" class="arrow"/>
+  <text x="540" y="320" text-anchor="middle" class="label">⑥ PROGRESSING</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340">
+  <style>
+    text { font-family: 'Segoe UI', system-ui, sans-serif; }
+    .title { font-size: 13px; font-weight: 600; fill: #1a1a2e; }
+    .label { font-size: 11px; fill: #374151; }
+    .small { font-size: 10px; fill: #6b7280; }
+    .code { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #374151; }
+    .bad { fill: #fecaca; stroke: #dc2626; }
+    .good { fill: #d1fae5; stroke: #059669; }
+    .neutral { fill: #f3f4f6; stroke: #9ca3af; }
+    .arrow { fill: none; stroke: #6b7280; stroke-width: 1.5; marker-end: url(#arrowhead); }
+    .cross { stroke: #dc2626; stroke-width: 2.5; }
+    .check { stroke: #059669; stroke-width: 2.5; fill: none; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <!-- Before -->
+  <text x="180" y="22" class="title" text-anchor="middle">Before: HashMap — last wins</text>
+  <rect x="20" y="38" width="320" height="280" rx="8" class="neutral" stroke-width="1"/>
+
+  <rect x="40" y="55" width="130" height="34" rx="4" class="neutral" stroke-width="1"/>
+  <text x="105" y="76" class="code" text-anchor="middle">temp-spike (0.9)</text>
+  <rect x="40" y="97" width="130" height="34" rx="4" class="neutral" stroke-width="1"/>
+  <text x="105" y="118" class="code" text-anchor="middle">temp-spike (0.7)</text>
+
+  <text x="225" y="70" class="small">put("temp-spike", obs1)</text>
+  <text x="225" y="112" class="small">put("temp-spike", obs2)</text>
+
+  <rect x="195" y="145" width="130" height="55" rx="4" class="bad" stroke-width="1.5"/>
+  <text x="260" y="164" class="code" text-anchor="middle">HashMap index</text>
+  <text x="260" y="180" class="code" text-anchor="middle">temp-spike → obs2</text>
+  <text x="260" y="195" class="small" text-anchor="middle">obs1 silently dropped</text>
+
+  <line x1="170" y1="72" x2="220" y2="72" class="arrow"/>
+  <line x1="170" y1="114" x2="220" y2="114" class="arrow"/>
+
+  <rect x="40" y="220" width="130" height="34" rx="4" class="bad" stroke-width="1.5"/>
+  <text x="105" y="241" class="label" text-anchor="middle">Handler called 1×</text>
+
+  <line x1="260" y1="200" x2="105" y2="220" class="arrow"/>
+
+  <!-- Cross mark -->
+  <line x1="82" y1="268" x2="92" y2="278" class="cross"/>
+  <line x1="92" y1="268" x2="82" y2="278" class="cross"/>
+  <text x="100" y="278" class="small">obs1 never dispatched</text>
+
+  <!-- After -->
+  <text x="540" y="22" class="title" text-anchor="middle">After: multi-value map</text>
+  <rect x="380" y="38" width="320" height="280" rx="8" class="neutral" stroke-width="1"/>
+
+  <rect x="400" y="55" width="130" height="34" rx="4" class="neutral" stroke-width="1"/>
+  <text x="465" y="76" class="code" text-anchor="middle">temp-spike (0.9)</text>
+  <rect x="400" y="97" width="130" height="34" rx="4" class="neutral" stroke-width="1"/>
+  <text x="465" y="118" class="code" text-anchor="middle">temp-spike (0.7)</text>
+
+  <rect x="555" y="145" width="130" height="55" rx="4" class="good" stroke-width="1.5"/>
+  <text x="620" y="164" class="code" text-anchor="middle">Multi-value index</text>
+  <text x="620" y="180" class="code" text-anchor="middle">temp-spike → [obs1, obs2]</text>
+  <text x="620" y="195" class="small" text-anchor="middle">both preserved</text>
+
+  <line x1="530" y1="72" x2="550" y2="160" class="arrow"/>
+  <line x1="530" y1="114" x2="550" y2="175" class="arrow"/>
+
+  <rect x="400" y="220" width="130" height="34" rx="4" class="good" stroke-width="1.5"/>
+  <text x="465" y="241" class="label" text-anchor="middle">Handler called 2×</text>
+
+  <line x1="620" y1="200" x2="465" y2="220" class="arrow"/>
+
+  <!-- Check marks -->
+  <polyline points="440,268 448,278 462,262" class="check"/>
+  <text x="470" y="278" class="small">both observations dispatched</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300">
+  <style>
+    text { font-family: 'Segoe UI', system-ui, sans-serif; }
+    .title { font-size: 13px; font-weight: 600; fill: #1a1a2e; }
+    .label { font-size: 11px; fill: #374151; }
+    .small { font-size: 10px; fill: #6b7280; }
+    .code { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #374151; }
+    .bad { fill: #fecaca; stroke: #dc2626; }
+    .good { fill: #d1fae5; stroke: #059669; }
+    .neutral { fill: #f3f4f6; stroke: #9ca3af; }
+    .agent-a { fill: #dbeafe; stroke: #3b82f6; }
+    .agent-b { fill: #fef3c7; stroke: #f59e0b; }
+    .arrow { fill: none; stroke: #6b7280; stroke-width: 1.5; marker-end: url(#ah); }
+    .leak { fill: none; stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 4,3; marker-end: url(#ah-red); }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#6b7280"/>
+    </marker>
+    <marker id="ah-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Before: shared mapper -->
+  <text x="170" y="22" class="title" text-anchor="middle">Before: shared mapper</text>
+  <rect x="15" y="35" width="310" height="250" rx="8" class="neutral" stroke-width="1"/>
+
+  <rect x="35" y="55" width="100" height="40" rx="4" class="agent-a" stroke-width="1.5"/>
+  <text x="85" y="79" class="label" text-anchor="middle">Agent A</text>
+  <text x="85" y="68" class="small" text-anchor="middle">BLOCKED</text>
+
+  <rect x="35" y="130" width="100" height="40" rx="4" class="agent-b" stroke-width="1.5"/>
+  <text x="85" y="154" class="label" text-anchor="middle">Agent B</text>
+  <text x="85" y="143" class="small" text-anchor="middle">PASSED</text>
+
+  <rect x="185" y="80" width="120" height="55" rx="4" class="bad" stroke-width="1.5"/>
+  <text x="245" y="100" class="code" text-anchor="middle">MoodMapper</text>
+  <text x="245" y="115" class="code" text-anchor="middle">prevBlocked=true</text>
+  <text x="245" y="128" class="small" text-anchor="middle">(shared state)</text>
+
+  <line x1="135" y1="75" x2="183" y2="95" class="arrow"/>
+  <line x1="135" y1="150" x2="183" y2="120" class="arrow"/>
+
+  <rect x="45" y="200" width="250" height="34" rx="4" class="bad" stroke-width="1.5"/>
+  <text x="170" y="221" class="small" text-anchor="middle">B gets spurious "recovered" shift from A's state</text>
+
+  <path d="M245,135 Q245,185 170,198" class="leak"/>
+
+  <!-- After: per-agent mappers -->
+  <text x="525" y="22" class="title" text-anchor="middle">After: per-agent mappers</text>
+  <rect x="370" y="35" width="310" height="250" rx="8" class="neutral" stroke-width="1"/>
+
+  <rect x="390" y="55" width="100" height="40" rx="4" class="agent-a" stroke-width="1.5"/>
+  <text x="440" y="79" class="label" text-anchor="middle">Agent A</text>
+  <text x="440" y="68" class="small" text-anchor="middle">BLOCKED</text>
+
+  <rect x="390" y="155" width="100" height="40" rx="4" class="agent-b" stroke-width="1.5"/>
+  <text x="440" y="179" class="label" text-anchor="middle">Agent B</text>
+  <text x="440" y="168" class="small" text-anchor="middle">PASSED</text>
+
+  <rect x="535" y="55" width="120" height="38" rx="4" class="good" stroke-width="1.5"/>
+  <text x="595" y="72" class="code" text-anchor="middle">MapperA</text>
+  <text x="595" y="85" class="code" text-anchor="middle">prevBlocked=true</text>
+
+  <rect x="535" y="155" width="120" height="38" rx="4" class="good" stroke-width="1.5"/>
+  <text x="595" y="172" class="code" text-anchor="middle">MapperB</text>
+  <text x="595" y="185" class="code" text-anchor="middle">prevBlocked=false</text>
+
+  <line x1="490" y1="75" x2="533" y2="75" class="arrow"/>
+  <line x1="490" y1="175" x2="533" y2="175" class="arrow"/>
+
+  <rect x="400" y="220" width="250" height="34" rx="4" class="good" stroke-width="1.5"/>
+  <text x="525" y="241" class="small" text-anchor="middle">each agent tracks its own circuit breaker state</text>
+</svg>

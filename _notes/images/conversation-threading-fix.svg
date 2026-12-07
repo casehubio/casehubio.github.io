@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <style>
+    .label { font-size: 11px; fill: #666; }
+    .heading { font-size: 14px; font-weight: 600; }
+    .msg { rx: 4; ry: 4; }
+    .code { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 11px; }
+  </style>
+
+  <!-- Before -->
+  <text x="170" y="24" text-anchor="middle" class="heading">Before: reply overwrites</text>
+
+  <rect x="30" y="40" width="280" height="28" class="msg" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="170" y="59" text-anchor="middle">Agent A: RAISE "point-1"</text>
+
+  <text x="170" y="88" text-anchor="middle" class="code">isPointInitiator("RAISE") → true</text>
+
+  <rect x="30" y="100" width="280" height="28" class="msg" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="170" y="119" text-anchor="middle">Agent B: RAISE "point-1" ← overwrites!</text>
+
+  <text x="170" y="148" text-anchor="middle" class="code">isPointInitiator("RAISE") → true</text>
+  <text x="170" y="168" text-anchor="middle" class="code">→ createPoint() replaces thread</text>
+
+  <rect x="60" y="185" width="220" height="50" rx="4" fill="#fef2f2" stroke="#ef4444" stroke-dasharray="4,4"/>
+  <text x="170" y="206" text-anchor="middle" fill="#b91c1c">Thread: 1 entry</text>
+  <text x="170" y="224" text-anchor="middle" fill="#b91c1c" class="label">Agent A's point lost</text>
+
+  <!-- After -->
+  <text x="530" y="24" text-anchor="middle" class="heading">After: state-aware routing</text>
+
+  <rect x="390" y="40" width="280" height="28" class="msg" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="530" y="59" text-anchor="middle">Agent A: RAISE "point-1"</text>
+
+  <text x="530" y="88" text-anchor="middle" class="code">state.points().containsKey("point-1") → false</text>
+
+  <rect x="390" y="100" width="280" height="28" class="msg" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="530" y="119" text-anchor="middle">Agent B: RAISE "point-1" ← appends</text>
+
+  <text x="530" y="148" text-anchor="middle" class="code">state.points().containsKey("point-1") → true</text>
+  <text x="530" y="168" text-anchor="middle" class="code">→ respondToPoint() appends to thread</text>
+
+  <rect x="420" y="185" width="220" height="50" rx="4" fill="#f0fdf4" stroke="#22c55e" stroke-dasharray="4,4"/>
+  <text x="530" y="206" text-anchor="middle" fill="#166534">Thread: 2 entries</text>
+  <text x="530" y="224" text-anchor="middle" fill="#166534" class="label">Both preserved</text>
+</svg>
