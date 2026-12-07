@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Pattern Data Flow: YAML → Engine → API → Front-end</text>
+
+  <!-- YAML layer -->
+  <rect x="20" y="50" width="160" height="120" rx="8" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="1.5"/>
+  <text x="100" y="72" text-anchor="middle" font-weight="600" fill="#0369a1">YAML DSL</text>
+  <text x="100" y="92" text-anchor="middle" font-size="11" fill="#475569">PatternDefinition</text>
+  <text x="100" y="108" text-anchor="middle" font-size="10" fill="#94a3b8">9 sealed subtypes</text>
+  <text x="100" y="124" text-anchor="middle" font-size="10" fill="#94a3b8">supervisor, debate,</text>
+  <text x="100" y="138" text-anchor="middle" font-size="10" fill="#94a3b8">loop, swarm, htn...</text>
+  <text x="100" y="158" text-anchor="middle" font-size="10" fill="#64748b">typed by pattern</text>
+
+  <!-- Arrow 1 -->
+  <line x1="180" y1="110" x2="220" y2="110" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="200" y="100" text-anchor="middle" font-size="9" fill="#64748b">deserialize</text>
+
+  <!-- Engine layer -->
+  <rect x="220" y="50" width="160" height="120" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+  <text x="300" y="72" text-anchor="middle" font-weight="600" fill="#854d0e">Engine Runtime</text>
+  <text x="300" y="92" text-anchor="middle" font-size="11" fill="#475569">PatternWorkerFunction</text>
+  <text x="300" y="108" text-anchor="middle" font-size="10" fill="#94a3b8">ExecutionModel (compiled)</text>
+  <text x="300" y="124" text-anchor="middle" font-size="10" fill="#94a3b8">PatternType (enum)</text>
+  <text x="300" y="142" text-anchor="middle" font-size="10" fill="#dc2626" font-weight="600">+ PatternDefinition</text>
+  <text x="300" y="158" text-anchor="middle" font-size="10" fill="#dc2626">(new — preserves spec)</text>
+
+  <!-- Arrow 2 -->
+  <line x1="380" y1="110" x2="420" y2="110" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="400" y="100" text-anchor="middle" font-size="9" fill="#64748b">project</text>
+
+  <!-- Projection layer -->
+  <rect x="420" y="50" width="140" height="120" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="490" y="72" text-anchor="middle" font-weight="600" fill="#166534">PatternProjection</text>
+  <text x="490" y="92" text-anchor="middle" font-size="11" fill="#475569">PatternView</text>
+  <text x="490" y="108" text-anchor="middle" font-size="10" fill="#94a3b8">8 sealed permits</text>
+  <text x="490" y="124" text-anchor="middle" font-size="10" fill="#94a3b8">category + type</text>
+  <text x="490" y="140" text-anchor="middle" font-size="10" fill="#94a3b8">discriminated</text>
+  <text x="490" y="158" text-anchor="middle" font-size="10" fill="#64748b">typed by category</text>
+
+  <!-- Arrow 3 -->
+  <line x1="560" y1="110" x2="590" y2="110" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Front-end layer -->
+  <rect x="590" y="50" width="110" height="120" rx="8" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="645" y="72" text-anchor="middle" font-weight="600" fill="#9d174d">Front-end</text>
+  <text x="645" y="92" text-anchor="middle" font-size="11" fill="#475569">PatternCategory</text>
+  <text x="645" y="108" text-anchor="middle" font-size="10" fill="#94a3b8">discriminated union</text>
+  <text x="645" y="124" text-anchor="middle" font-size="10" fill="#94a3b8">category + type</text>
+  <text x="645" y="140" text-anchor="middle" font-size="10" fill="#94a3b8">fields match</text>
+  <text x="645" y="158" text-anchor="middle" font-size="10" fill="#64748b">typed by category</text>
+
+  <!-- Category mapping table -->
+  <rect x="20" y="200" width="680" height="180" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="360" y="222" text-anchor="middle" font-weight="600" font-size="13" fill="#1e293b">Category Mapping: Pattern → Category</text>
+
+  <text x="40" y="248" font-size="11" font-weight="600" fill="#0369a1">PatternDefinition subtype</text>
+  <text x="300" y="248" font-size="11" font-weight="600" fill="#166534">→ PatternView category</text>
+  <text x="540" y="248" font-size="11" font-weight="600" fill="#9d174d">→ Front-end category</text>
+
+  <line x1="30" y1="256" x2="690" y2="256" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="40" y="274" font-size="11" fill="#475569">Supervisor, Parallel, Sequence,</text>
+  <text x="300" y="274" font-size="11" fill="#475569">OrchestrationPatternView</text>
+  <text x="540" y="274" font-size="11" fill="#475569">orchestration</text>
+
+  <text x="40" y="292" font-size="11" fill="#475569">Loop, Htn, Swarm, Conditional</text>
+
+  <line x1="30" y1="302" x2="690" y2="302" stroke="#f1f5f9" stroke-width="1"/>
+
+  <text x="40" y="320" font-size="11" fill="#475569">Debate, Voting</text>
+  <text x="300" y="320" font-size="11" fill="#475569">DeliberationPatternView</text>
+  <text x="540" y="320" font-size="11" fill="#475569">deliberation</text>
+
+  <line x1="30" y1="330" x2="690" y2="330" stroke="#f1f5f9" stroke-width="1"/>
+
+  <text x="40" y="348" font-size="11" fill="#94a3b8">(no PatternDefinition subtypes yet)</text>
+  <text x="300" y="348" font-size="11" fill="#94a3b8">Perception, Social, Optimisation,</text>
+  <text x="540" y="348" font-size="11" fill="#94a3b8">placeholders</text>
+  <text x="300" y="366" font-size="11" fill="#94a3b8">Governance, Communication, Playbook</text>
+</svg>
