@@ -107,7 +107,7 @@ There's a known limitation we chose to accept. The TS port's `isTruthy()` only h
 
 ![Pages executor conformance — per-level status](images/tck-conformance-status.svg)
 
-119 TCK tests pass. 10 gaps closed. L3 (Intermediate) and L4 (Advanced) are both at full parity — ModuleLoader was the last L3 gap, and orchestration has been complete for a while. The remaining gaps cluster at L1 (foundational — platform features that haven't propagated), L2 (badge rendering), and L5 (listener SPIs, icons). The largest remaining gap is N9 (template match dispatch with `UnifiedTemplateRegistry` and `MatchCompiler`) at effort L. Everything else is M or below.
+119 TCK tests pass at this point. 10 gaps closed. L3 (Intermediate) and L4 (Advanced) are both at full parity — ModuleLoader was the last L3 gap, and orchestration has been complete for a while. The remaining gaps cluster at L1 (foundational — platform features that haven't propagated), L2 (badge rendering), and L5 (listener SPIs, icons). The largest remaining gap is N9 (template match dispatch with `UnifiedTemplateRegistry` and `MatchCompiler`) at effort L. Everything else is M or below.
 
 The hardest part was deciding what conformance means. The implementation followed from that decision.
 
@@ -191,3 +191,33 @@ The TS `ModuleLoader` is a type alias: `(imports: YamlImport[], basePath: string
 The integration point was `expand()` in `expand.ts`. Adding `moduleLoader` and `basePath` to `ExpandOptions` keeps the change additive — when no loader is provided, behaviour is unchanged. When present, the expand function identifies imports referencing modules not in the inline `modules:` block, calls the loader for the unresolved ones, and merges the results. Inline modules take precedence on name collision.
 
 The module files themselves need parsing into `YamlModuleFile` — the same structure that `ModuleExpander.resolveExtensions()` expects. A `parseModuleFile()` utility handles this, and the loader calls `resolveExtensions()` on the loaded set, so module inheritance (`extendsModule:`) works across external files the same as it does inline.
+
+## StepExecutionListener — the observability SPI
+
+The remaining L1 gaps shifted from language semantics to infrastructure. N5 and N6 are the step execution listener — Java's `StepExecutionListener` with `beforeStep` and `afterStep` hooks, plus a `CompositeStepExecutionListener` for composing multiple listeners with failure isolation.
+
+The interface was the easy part. Three methods: `beforeStep(step)`, `afterStep(step, result, detail)`, and an optional `onBackgroundFailure(stepName, result)`. The composite wraps N listeners, iterates in registration order, and isolates each call in try/catch — a throwing listener logs a warning and doesn't prevent other listeners from running. Empty composite is a no-op. This matches Java exactly.
+
+The design question was placement. Java puts the listener as a field on the evaluator, set via `withListener()`. The TS port could have used the `ServiceRegistry` pattern — the same approach used for `WaitProvider` and `EventEmitter`. I went with the evaluator field. Listeners are evaluator infrastructure, not step-visible services. Steps shouldn't be able to discover or interact with their own observers. The evaluator's `evaluate()` method calls `beforeStep` before `dispatch()` and `afterStep` after, with optional chaining (`this.listener?.beforeStep(step)`) when no listener is configured.
+
+![StepExecutionListener — evaluator integration and implementations](images/step-listener-architecture.svg)
+
+`CompositeStepExecutionListener` exists because a playbook runtime might want both observability (OTel spans) and audit logging (trace collection) simultaneously. Rather than making the evaluator manage a list, the composite handles fan-out and isolation. The pattern is identical to Java's — constructor takes varargs, stores as immutable list, iterates with per-listener error boundaries.
+
+## OTel spans and the parallel problem
+
+N6 was the concrete listener — `OTelStepExecutionListener`, which creates OpenTelemetry spans around step execution. Java's implementation uses `io.opentelemetry:opentelemetry-api` as a dependency. The TS port now depends on `@opentelemetry/api` for the same reason.
+
+I initially considered a custom `Tracer` interface to avoid the dependency. First-principles analysis killed that idea. `@opentelemetry/api` is specifically designed as a library dependency — thin API, no implementation, zero runtime cost when no SDK is registered. Creating a custom tracer interface would have been reinventing an abstraction that already exists for exactly this use case. NIH at its finest.
+
+The interesting divergence from Java was the span context mechanism. Java uses `ThreadLocal<Deque<SpanEntry>>` — each thread gets its own stack, so parallel branches running on different threads naturally get isolated stacks. TS doesn't have threads. The `StructuralEvaluator` runs `beforeStep`, then `dispatch` (which may `await`), then `afterStep`. For parallel steps, multiple child `evaluate()` calls run concurrently via `Promise.allSettled`. Their before/after calls can interleave in any order.
+
+A LIFO stack would mis-pair spans with steps. If step A's `beforeStep` runs, then B's `beforeStep`, then A completes first — A's `afterStep` would pop B's span off the stack. A coherence review caught this before implementation. The fix was straightforward: use a `Map<ResolvedStep, Span>` instead of a stack. Each step gets its own keyed entry. `beforeStep` stores by step reference, `afterStep` looks up by step reference. Arbitrary interleaving works correctly because the lookup is keyed, not positional.
+
+The attribute namespace follows Java exactly: `casehub.step.name`, `casehub.step.type`, `casehub.step.action`, `casehub.step.outcome`, `casehub.step.audit`. All five attributes are set in `afterStep`, not `beforeStep` — matching Java's lifecycle. If a step hangs without completing, the in-flight span is bare. This is intentional: a span with no outcome attribute tells the operator something is stuck.
+
+`onBackgroundFailure` creates a standalone span (`step:background:<stepName>`) with ERROR status. Currently no production code calls it — `StructuralEvaluator` doesn't trigger it. The method exists for interface completeness. The caller will appear when background step failure reporting is ported.
+
+## Where the gaps stand
+
+131 TCK tests pass. 12 gaps closed from the original audit. The listener infrastructure makes the remaining L1 gaps smaller — N8 (PluginMeta) and N13 (PlaybookLevelRegistry) are the next two, both S/M effort. N9 (template match dispatch) is still the largest remaining item at effort L, but it's self-contained. L3 and L4 remain at full parity. The TS port now has the same observability hooks as Java — same SPI shape, same OTel integration, same attribute contract.
