@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <style>
+    .root { fill: #2d3748; }
+    .concrete { fill: #4a5568; }
+    .standalone { fill: #718096; }
+    .label { fill: white; font-weight: 600; font-size: 12px; }
+    .sublabel { fill: #e2e8f0; font-size: 10px; }
+    .line { stroke: #a0aec0; stroke-width: 1.5; fill: none; }
+    .header { fill: #1a202c; font-weight: 700; font-size: 15px; }
+  </style>
+
+  <text x="360" y="28" text-anchor="middle" class="header">InteractionTypeTerm — Searle Illocutionary Hierarchy</text>
+
+  <!-- DIRECTIVE -->
+  <rect x="20" y="60" width="150" height="36" rx="6" class="root"/>
+  <text x="95" y="82" text-anchor="middle" class="label">DIRECTIVE</text>
+  <line x1="95" y1="96" x2="60" y2="130" class="line"/>
+  <line x1="95" y1="96" x2="130" y2="130" class="line"/>
+  <rect x="10" y="130" width="100" height="30" rx="4" class="concrete"/>
+  <text x="60" y="149" text-anchor="middle" class="label">QUERY</text>
+  <text x="60" y="175" text-anchor="middle" class="sublabel">epistemic</text>
+  <rect x="120" y="130" width="100" height="30" rx="4" class="concrete"/>
+  <text x="170" y="149" text-anchor="middle" class="label">COMMAND</text>
+  <text x="170" y="175" text-anchor="middle" class="sublabel">action</text>
+
+  <!-- ASSERTIVE -->
+  <rect x="240" y="60" width="150" height="36" rx="6" class="root"/>
+  <text x="315" y="82" text-anchor="middle" class="label">ASSERTIVE</text>
+  <line x1="280" y1="96" x2="250" y2="130" class="line"/>
+  <line x1="315" y1="96" x2="315" y2="130" class="line"/>
+  <line x1="350" y1="96" x2="380" y2="130" class="line"/>
+  <rect x="230" y="130" width="100" height="30" rx="4" class="concrete"/>
+  <text x="280" y="149" text-anchor="middle" class="label">RESPONSE</text>
+  <rect x="230" y="190" width="100" height="30" rx="4" class="concrete"/>
+  <text x="280" y="209" text-anchor="middle" class="label">STATUS</text>
+  <rect x="340" y="130" width="100" height="30" rx="4" class="concrete"/>
+  <text x="390" y="149" text-anchor="middle" class="label">DECLINE</text>
+  <line x1="315" y1="96" x2="280" y2="190" class="line"/>
+
+  <!-- COMMISSIVE -->
+  <rect x="460" y="60" width="150" height="36" rx="6" class="root"/>
+  <text x="535" y="82" text-anchor="middle" class="label">COMMISSIVE</text>
+  <line x1="510" y1="96" x2="490" y2="130" class="line"/>
+  <line x1="560" y1="96" x2="580" y2="130" class="line"/>
+  <rect x="450" y="130" width="100" height="30" rx="4" class="concrete"/>
+  <text x="500" y="149" text-anchor="middle" class="label">PROPOSE</text>
+  <rect x="560" y="130" width="100" height="30" rx="4" class="concrete"/>
+  <text x="610" y="149" text-anchor="middle" class="label">JUDGMENT</text>
+
+  <!-- DECLARATIVE -->
+  <rect x="100" y="240" width="150" height="36" rx="6" class="root"/>
+  <text x="175" y="262" text-anchor="middle" class="label">DECLARATIVE</text>
+  <line x1="140" y1="276" x2="100" y2="310" class="line"/>
+  <line x1="175" y1="276" x2="195" y2="310" class="line"/>
+  <line x1="210" y1="276" x2="290" y2="310" class="line"/>
+  <rect x="50" y="310" width="100" height="30" rx="4" class="concrete"/>
+  <text x="100" y="329" text-anchor="middle" class="label">HANDOFF</text>
+  <rect x="160" y="310" width="100" height="30" rx="4" class="concrete"/>
+  <text x="210" y="329" text-anchor="middle" class="label">DONE</text>
+  <rect x="270" y="310" width="100" height="30" rx="4" class="concrete"/>
+  <text x="320" y="329" text-anchor="middle" class="label">FAILURE</text>
+
+  <!-- EVENT (standalone) -->
+  <rect x="460" y="240" width="150" height="36" rx="6" class="standalone"/>
+  <text x="535" y="262" text-anchor="middle" class="label">EVENT</text>
+  <text x="535" y="290" text-anchor="middle" class="sublabel">perlocutionary — no deontic footprint</text>
+
+  <!-- Legend -->
+  <rect x="460" y="340" width="16" height="16" rx="3" class="root"/>
+  <text x="484" y="353" font-size="11" fill="#4a5568">Searle category (root)</text>
+  <rect x="460" y="364" width="16" height="16" rx="3" class="concrete"/>
+  <text x="484" y="377" font-size="11" fill="#4a5568">Concrete interaction type</text>
+  <text x="460" y="400" font-size="11" fill="#718096">Lines = specializes() hierarchy</text>
+</svg>
