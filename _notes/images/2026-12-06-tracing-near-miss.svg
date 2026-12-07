@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320">
+  <rect width="680" height="320" fill="#f8fafc" rx="8"/>
+  <text x="340" y="28" text-anchor="middle" font-family="system-ui" font-size="15" font-weight="bold" fill="#1e293b">Tracing extract_subject_profile.py — Not Dead Code</text>
+
+  <!-- Methodology prescribed -->
+  <rect x="30" y="55" width="180" height="110" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="120" y="75" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="bold" fill="#1e3a8a">Methodology Prescribes</text>
+  <text x="120" y="95" text-anchor="middle" font-family="system-ui" font-size="11" fill="#475569">§4.25 Moral Foundations</text>
+  <text x="120" y="110" text-anchor="middle" font-family="system-ui" font-size="11" fill="#475569">§4.26 Defense Mechanisms</text>
+  <text x="120" y="125" text-anchor="middle" font-family="system-ui" font-size="11" fill="#475569">§4.28 Decision-Making</text>
+  <text x="120" y="140" text-anchor="middle" font-family="system-ui" font-size="11" fill="#475569">§4.29 Affinity Profile</text>
+  <text x="120" y="158" text-anchor="middle" font-family="system-ui" font-size="10" fill="#2563eb" font-style="italic">(subject-level, Phase 3)</text>
+
+  <!-- Per-passage coverage -->
+  <rect x="250" y="55" width="180" height="110" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="340" y="75" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="bold" fill="#166534">enrich_cognitive.py</text>
+  <text x="340" y="95" text-anchor="middle" font-family="system-ui" font-size="11" fill="#475569">Per-passage moral</text>
+  <text x="340" y="110" text-anchor="middle" font-family="system-ui" font-size="11" fill="#475569">Per-passage defense</text>
+  <text x="340" y="128" text-anchor="middle" font-family="system-ui" font-size="10" fill="#16a34a" font-style="italic">complementary, not redundant</text>
+  <text x="340" y="148" text-anchor="middle" font-family="system-ui" font-size="11" fill="#dc2626" font-weight="bold">✗ No decision-making</text>
+  <text x="340" y="160" text-anchor="middle" font-family="system-ui" font-size="11" fill="#dc2626" font-weight="bold">✗ No affinity profile</text>
+
+  <!-- extract_personality.py -->
+  <rect x="470" y="55" width="180" height="110" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="560" y="75" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="bold" fill="#92400e">extract_personality.py</text>
+  <text x="560" y="95" text-anchor="middle" font-family="system-ui" font-size="11" fill="#475569">13 frameworks</text>
+  <text x="560" y="110" text-anchor="middle" font-family="system-ui" font-size="11" fill="#475569">48 archetypes</text>
+  <text x="560" y="128" text-anchor="middle" font-family="system-ui" font-size="10" fill="#d97706" font-style="italic">§4.17 + §4.18 only</text>
+  <text x="560" y="148" text-anchor="middle" font-family="system-ui" font-size="11" fill="#dc2626" font-weight="bold">✗ No §4.25–§4.29</text>
+
+  <!-- The script that covers the gap -->
+  <rect x="200" y="210" width="280" height="80" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <text x="340" y="235" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="bold" fill="#9d174d">extract_subject_profile.py</text>
+  <text x="340" y="255" text-anchor="middle" font-family="system-ui" font-size="11" fill="#475569">ONLY implementation of §4.25, §4.26, §4.28, §4.29</text>
+  <text x="340" y="275" text-anchor="middle" font-family="system-ui" font-size="11" fill="#9d174d" font-weight="bold">Not called by run_pipeline.sh → wired as Step 5e</text>
+
+  <!-- Arrow from methodology to script -->
+  <path d="M120,165 L120,250 L195,250" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Arrow from per-passage showing gap -->
+  <line x1="340" y1="165" x2="340" y2="205" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Arrow from personality showing gap -->
+  <path d="M560,165 L560,250 L485,250" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#2563eb"/>
+    </marker>
+  </defs>
+</svg>
