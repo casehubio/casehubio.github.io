@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="11">
+  <style>
+    .node { fill: #f8f9fa; stroke: #495057; stroke-width: 1.2; rx: 4; }
+    .root { fill: #e9ecef; stroke: #343a40; }
+    .intermediate { fill: #d4edda; stroke: #28a745; }
+    .leaf { fill: #fff3cd; stroke: #ffc107; }
+    .adversarial { fill: #f8d7da; stroke: #dc3545; }
+    .label { font-size: 10px; font-weight: 500; fill: #212529; text-anchor: middle; }
+    .tag { font-size: 8px; fill: #6c757d; text-anchor: middle; font-style: italic; }
+    .edge { stroke: #adb5bd; stroke-width: 1; fill: none; }
+  </style>
+
+  <!-- Root -->
+  <rect class="node root" x="330" y="10" width="60" height="24"/>
+  <text class="label" x="360" y="26">person</text>
+
+  <!-- Level 1: intermediates -->
+  <rect class="node intermediate" x="30" y="80" width="70" height="24"/>
+  <text class="label" x="65" y="96">affiliate</text>
+  <text class="tag" x="65" y="116">in-group</text>
+
+  <rect class="node intermediate" x="175" y="80" width="95" height="24"/>
+  <text class="label" x="222" y="96">authority-figure</text>
+  <text class="tag" x="222" y="116">authoritative</text>
+
+  <rect class="node intermediate" x="335" y="80" width="75" height="24"/>
+  <text class="label" x="372" y="96">dependent</text>
+  <text class="tag" x="372" y="116">protectable</text>
+
+  <rect class="node intermediate" x="470" y="80" width="70" height="24"/>
+  <text class="label" x="505" y="96">adversary</text>
+  <text class="tag" x="505" y="116">adversarial</text>
+
+  <rect class="node" x="600" y="80" width="75" height="24"/>
+  <text class="label" x="637" y="96">instrument</text>
+
+  <rect class="node" x="615" y="80" width="0" height="0"/>
+
+  <!-- stranger (direct child of person) -->
+  <rect class="node leaf" x="140" y="10" width="60" height="24"/>
+  <text class="label" x="170" y="26">stranger</text>
+
+  <!-- Edges: root to intermediates -->
+  <path class="edge" d="M360,34 L65,80"/>
+  <path class="edge" d="M360,34 L222,80"/>
+  <path class="edge" d="M360,34 L372,80"/>
+  <path class="edge" d="M360,34 L505,80"/>
+  <path class="edge" d="M360,34 L637,80"/>
+  <path class="edge" d="M330,22 L200,22"/>
+
+  <!-- Affiliate children -->
+  <rect class="node leaf" x="2" y="170" width="40" height="24"/>
+  <text class="label" x="22" y="186">ally</text>
+
+  <rect class="node leaf" x="48" y="170" width="45" height="24"/>
+  <text class="label" x="70" y="186">family</text>
+
+  <rect class="node leaf" x="99" y="170" width="52" height="24"/>
+  <text class="label" x="125" y="186">beloved</text>
+
+  <rect class="node leaf" x="2" y="220" width="100" height="24"/>
+  <text class="label" x="52" y="236">romantic-interest</text>
+
+  <path class="edge" d="M65,104 L22,170"/>
+  <path class="edge" d="M65,104 L70,170"/>
+  <path class="edge" d="M65,104 L125,170"/>
+  <path class="edge" d="M65,104 L52,220"/>
+
+  <!-- Authority children -->
+  <rect class="node leaf" x="175" y="170" width="50" height="24"/>
+  <text class="label" x="200" y="186">mentor</text>
+
+  <rect class="node leaf" x="232" y="170" width="55" height="24"/>
+  <text class="label" x="259" y="186">guardian</text>
+
+  <path class="edge" d="M222,104 L200,170"/>
+  <path class="edge" d="M222,104 L259,170"/>
+
+  <!-- Dependent children -->
+  <rect class="node leaf" x="320" y="170" width="40" height="24"/>
+  <text class="label" x="340" y="186">ward</text>
+
+  <rect class="node leaf" x="366" y="170" width="60" height="24"/>
+  <text class="label" x="396" y="186">protectee</text>
+
+  <path class="edge" d="M372,104 L340,170"/>
+  <path class="edge" d="M372,104 L396,170"/>
+
+  <!-- Adversary children -->
+  <rect class="node adversarial" x="440" y="170" width="45" height="24"/>
+  <text class="label" x="462" y="186">threat</text>
+
+  <rect class="node adversarial" x="491" y="170" width="52" height="24"/>
+  <text class="label" x="517" y="186">obstacle</text>
+
+  <rect class="node adversarial" x="549" y="170" width="38" height="24"/>
+  <text class="label" x="568" y="186">rival</text>
+
+  <rect class="node adversarial" x="440" y="220" width="95" height="24"/>
+  <text class="label" x="487" y="236">suspected-rival</text>
+
+  <path class="edge" d="M505,104 L462,170"/>
+  <path class="edge" d="M505,104 L517,170"/>
+  <path class="edge" d="M505,104 L568,170"/>
+  <path class="edge" d="M505,104 L487,220"/>
+
+  <!-- Instrument children -->
+  <rect class="node leaf" x="612" y="170" width="35" height="24"/>
+  <text class="label" x="629" y="186">tool</text>
+
+  <rect class="node leaf" x="653" y="170" width="35" height="24"/>
+  <text class="label" x="670" y="186">prey</text>
+
+  <path class="edge" d="M637,104 L629,170"/>
+  <path class="edge" d="M637,104 L670,170"/>
+
+  <!-- Legend -->
+  <rect x="10" y="300" width="700" height="110" fill="none" stroke="#dee2e6" stroke-width="0.5" rx="4"/>
+  <text x="20" y="318" font-size="10" font-weight="600" fill="#495057">Functional Tags (cross-cutting)</text>
+
+  <text x="20" y="338" font-size="9" fill="#495057"><tspan font-weight="600">in-group</tspan> → loyalty drive: ally, family, beloved, romantic-interest, mentor, guardian</text>
+  <text x="20" y="354" font-size="9" fill="#495057"><tspan font-weight="600">protectable</tspan> → protection drive: family, beloved, ward, protectee, dependent</text>
+  <text x="20" y="370" font-size="9" fill="#495057"><tspan font-weight="600">care-target</tspan> → gallantry drive: beloved, romantic-interest, ward</text>
+  <text x="20" y="386" font-size="9" fill="#495057"><tspan font-weight="600">adversarial</tspan> → scheming drive: threat, obstacle, rival, suspected-rival, prey, adversary</text>
+  <text x="380" y="338" font-size="9" fill="#495057"><tspan font-weight="600">competitive</tspan> → recognition drive: obstacle, rival, suspected-rival</text>
+  <text x="380" y="354" font-size="9" fill="#495057"><tspan font-weight="600">power-target</tspan> → dominance drive: rival, tool, prey</text>
+  <text x="380" y="370" font-size="9" fill="#495057"><tspan font-weight="600">authoritative</tspan> → regulation: mentor, guardian, authority-figure</text>
+  <text x="380" y="386" font-size="9" fill="#495057"><tspan font-weight="600">intimate</tspan> → regulation: family, beloved, romantic-interest</text>
+</svg>
