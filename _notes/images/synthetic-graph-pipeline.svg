@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Phase boxes -->
+  <rect x="20" y="10" width="200" height="50" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="120" y="30" text-anchor="middle" font-weight="bold" font-size="11" fill="#334155">Phase 1: Derive Config</text>
+  <text x="120" y="46" text-anchor="middle" font-size="10" fill="#64748b">CognitiveDefaults → weights, baseline</text>
+
+  <rect x="20" y="90" width="200" height="60" rx="6" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="120" y="110" text-anchor="middle" font-weight="bold" font-size="11" fill="#1e40af">Phase 2: CAPS Settle</text>
+  <text x="120" y="126" text-anchor="middle" font-size="10" fill="#3b82f6">16 archetypal situations</text>
+  <text x="120" y="140" text-anchor="middle" font-size="10" fill="#3b82f6">→ attractor patterns</text>
+
+  <rect x="20" y="180" width="200" height="50" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="120" y="200" text-anchor="middle" font-weight="bold" font-size="11" fill="#92400e">Phase 3: Plan Content</text>
+  <text x="120" y="216" text-anchor="middle" font-size="10" fill="#b45309">attractor → PAD + action tendency</text>
+
+  <rect x="20" y="260" width="200" height="50" rx="6" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="120" y="280" text-anchor="middle" font-weight="bold" font-size="11" fill="#166534">Phase 4: Generate Text</text>
+  <text x="120" y="296" text-anchor="middle" font-size="10" fill="#16a34a">templates (LLM optional)</text>
+
+  <rect x="20" y="340" width="200" height="60" rx="6" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="120" y="358" text-anchor="middle" font-weight="bold" font-size="11" fill="#9d174d">Phase 5: Store Writes</text>
+  <text x="120" y="374" text-anchor="middle" font-size="10" fill="#db2777">memories + nodes + attractors</text>
+  <text x="120" y="388" text-anchor="middle" font-size="10" fill="#db2777">+ affect trajectory</text>
+
+  <!-- Arrows between phases -->
+  <line x1="120" y1="60" x2="120" y2="90" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="120" y1="150" x2="120" y2="180" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="120" y1="230" x2="120" y2="260" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="120" y1="310" x2="120" y2="340" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Store outputs on right -->
+  <rect x="290" y="90" width="210" height="40" rx="4" fill="#fff" stroke="#60a5fa" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="395" y="106" text-anchor="middle" font-size="10" fill="#1e40af">CAPS topology (112 nodes)</text>
+  <text x="395" y="120" text-anchor="middle" font-size="10" fill="#1e40af">9 competition groups → winners</text>
+
+  <rect x="290" y="340" width="210" height="68" rx="4" fill="#fff" stroke="#ec4899" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="395" y="356" text-anchor="middle" font-weight="bold" font-size="10" fill="#9d174d">Store Outputs</text>
+  <text x="395" y="372" text-anchor="middle" font-size="10" fill="#db2777">🧠 FormativeExperience memories</text>
+  <text x="395" y="386" text-anchor="middle" font-size="10" fill="#db2777">📊 COGNITIVE + BEHAVIORAL nodes</text>
+  <text x="395" y="398" text-anchor="middle" font-size="10" fill="#db2777">💜 Affect trajectory (PAD history)</text>
+
+  <!-- Connecting lines to right -->
+  <line x1="220" y1="115" x2="290" y2="115" stroke="#60a5fa" stroke-width="1" stroke-dasharray="4,2"/>
+  <line x1="220" y1="370" x2="290" y2="370" stroke="#ec4899" stroke-width="1" stroke-dasharray="4,2"/>
+
+  <!-- Input label -->
+  <text x="120" y="6" text-anchor="middle" font-size="10" font-style="italic" fill="#64748b">CognitiveDefaults + DispositionAxes</text>
+</svg>
