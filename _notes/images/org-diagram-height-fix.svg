@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" font-family="system-ui, sans-serif">
+  <!-- Before -->
+  <text x="160" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#374151">Flow layout (no height)</text>
+  <rect x="20" y="36" width="280" height="180" rx="6" fill="#fff" stroke="#d1d5db" stroke-width="1"/>
+
+  <!-- Toolbar -->
+  <rect x="30" y="46" width="260" height="24" rx="3" fill="#f3f4f6" stroke="#e5e7eb"/>
+  <text x="40" y="62" font-size="10" fill="#6b7280">toolbar: 3 units, 7 agents</text>
+
+  <!-- Canvas collapsed -->
+  <rect x="30" y="78" width="260" height="4" rx="2" fill="#fca5a5" stroke="#ef4444" stroke-dasharray="4,3"/>
+  <text x="160" y="100" text-anchor="middle" font-size="10" fill="#dc2626">canvas: 0px height</text>
+
+  <!-- Text panels visible -->
+  <rect x="30" y="114" width="125" height="52" rx="3" fill="#fff5f5" stroke="#fca5a5"/>
+  <text x="40" y="132" font-size="9" fill="#c53030" font-weight="500">ESC CHAIN</text>
+  <text x="40" y="148" font-size="8" fill="#9ca3af">polecat → witness</text>
+  <text x="40" y="158" font-size="8" fill="#9ca3af">→ deacon → boot</text>
+
+  <rect x="165" y="114" width="125" height="52" rx="3" fill="#ebf8ff" stroke="#93c5fd"/>
+  <text x="175" y="132" font-size="9" fill="#2b6cb0" font-weight="500">SUP CHAIN</text>
+  <text x="175" y="148" font-size="8" fill="#9ca3af">boot → deacon</text>
+  <text x="175" y="158" font-size="8" fill="#9ca3af">→ witness-alpha...</text>
+
+  <text x="160" y="196" text-anchor="middle" font-size="10" fill="#dc2626" font-weight="500">Text panels render, graph doesn't</text>
+
+  <!-- Arrow -->
+  <line x1="320" y1="126" x2="370" y2="126" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <!-- After -->
+  <text x="510" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#374151">min-height: 400px</text>
+  <rect x="380" y="36" width="280" height="180" rx="6" fill="#fff" stroke="#d1d5db" stroke-width="1"/>
+
+  <!-- Toolbar -->
+  <rect x="390" y="46" width="260" height="24" rx="3" fill="#f3f4f6" stroke="#e5e7eb"/>
+  <text x="400" y="62" font-size="10" fill="#6b7280">toolbar: 3 units, 7 agents</text>
+
+  <!-- Canvas with content -->
+  <rect x="390" y="78" width="260" height="88" rx="3" fill="#f0fdf4" stroke="#86efac"/>
+  <circle cx="440" cy="110" r="12" fill="#e0e7ff" stroke="#6366f1"/>
+  <text x="440" y="114" text-anchor="middle" font-size="8" fill="#4338ca">boot</text>
+  <circle cx="510" cy="100" r="12" fill="#e0e7ff" stroke="#6366f1"/>
+  <text x="510" y="104" text-anchor="middle" font-size="8" fill="#4338ca">dcn</text>
+  <circle cx="560" cy="130" r="10" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="560" y="134" text-anchor="middle" font-size="7" fill="#6b7280">w-α</text>
+  <circle cx="610" cy="120" r="10" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="610" y="124" text-anchor="middle" font-size="7" fill="#6b7280">w-β</text>
+  <line x1="452" y1="110" x2="498" y2="102" stroke="#9ca3af" stroke-width="1"/>
+  <line x1="522" y1="104" x2="550" y2="126" stroke="#9ca3af" stroke-width="1"/>
+  <line x1="522" y1="104" x2="600" y2="118" stroke="#9ca3af" stroke-width="1"/>
+
+  <!-- Text panels below -->
+  <rect x="390" y="174" width="125" height="32" rx="3" fill="#fff5f5" stroke="#fca5a5"/>
+  <text x="400" y="192" font-size="8" fill="#c53030">ESC</text>
+  <rect x="525" y="174" width="125" height="32" rx="3" fill="#ebf8ff" stroke="#93c5fd"/>
+  <text x="535" y="192" font-size="8" fill="#2b6cb0">SUP</text>
+</svg>

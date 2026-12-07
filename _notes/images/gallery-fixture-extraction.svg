@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Inter, -apple-system, system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#7f849c"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="400" fill="#1e1e2e" rx="8"/>
+
+  <!-- Title -->
+  <text x="400" y="32" text-anchor="middle" fill="#cdd6f4" font-size="14" font-weight="600">Before → After: Gallery Data Sources</text>
+
+  <!-- BEFORE side -->
+  <text x="200" y="65" text-anchor="middle" fill="#7f849c" font-size="11" font-weight="600" letter-spacing="1">BEFORE</text>
+
+  <!-- gallery.html box -->
+  <rect x="60" y="80" width="280" height="280" fill="#282a3a" stroke="#3b3d52" rx="6"/>
+  <text x="200" y="105" text-anchor="middle" fill="#89b4fa" font-size="12" font-weight="600">gallery.html</text>
+  <text x="200" y="123" text-anchor="middle" fill="#f9e2af" font-size="11">1,735 lines</text>
+
+  <!-- Inline blocks -->
+  <rect x="80" y="140" width="240" height="24" fill="#313348" rx="3"/>
+  <text x="90" y="156" fill="#a6e3a1" font-size="10">const eidosYaml = `...` (75 lines)</text>
+
+  <rect x="80" y="170" width="240" height="24" fill="#313348" rx="3"/>
+  <text x="90" y="186" fill="#a6e3a1" font-size="10">const votingYaml = `...` (43 lines)</text>
+
+  <rect x="80" y="200" width="240" height="24" fill="#313348" rx="3"/>
+  <text x="90" y="216" fill="#a6e3a1" font-size="10">const supervisorYaml = `...` (31 lines)</text>
+
+  <rect x="80" y="230" width="240" height="24" fill="#313348" rx="3"/>
+  <text x="90" y="246" fill="#a6e3a1" font-size="10">const coordinationYaml = `...` (92 lines)</text>
+
+  <text x="200" y="275" text-anchor="middle" fill="#7f849c" font-size="10">... 21 more inline YAML blocks</text>
+
+  <rect x="80" y="290" width="240" height="24" fill="#313348" rx="3"/>
+  <text x="90" y="306" fill="#a6e3a1" font-size="10">const diffOld = { ... } (JS objects)</text>
+
+  <text x="200" y="345" text-anchor="middle" fill="#f38ba8" font-size="10" font-weight="500">all fictional content, inline</text>
+
+  <!-- Arrow -->
+  <line x1="370" y1="220" x2="430" y2="220" stroke="#7f849c" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- AFTER side -->
+  <text x="600" y="65" text-anchor="middle" fill="#7f849c" font-size="11" font-weight="600" letter-spacing="1">AFTER</text>
+
+  <!-- gallery.html small box -->
+  <rect x="460" y="80" width="280" height="80" fill="#282a3a" stroke="#89b4fa" rx="6"/>
+  <text x="600" y="105" text-anchor="middle" fill="#89b4fa" font-size="12" font-weight="600">gallery.html</text>
+  <text x="600" y="123" text-anchor="middle" fill="#a6e3a1" font-size="11">902 lines (imports + wiring)</text>
+  <text x="600" y="140" text-anchor="middle" fill="#7f849c" font-size="9">import votingYaml from './fixtures/...?raw'</text>
+
+  <!-- fixtures/ directory -->
+  <rect x="460" y="175" width="280" height="185" fill="#282a3a" stroke="#a6e3a1" rx="6"/>
+  <text x="600" y="198" text-anchor="middle" fill="#a6e3a1" font-size="12" font-weight="600">fixtures/</text>
+  <text x="600" y="215" text-anchor="middle" fill="#f9e2af" font-size="11">29 YAML files</text>
+
+  <text x="480" y="238" fill="#94e2d5" font-size="10">eidos/</text>
+  <text x="560" y="238" fill="#7f849c" font-size="10">3 descriptors</text>
+
+  <text x="480" y="258" fill="#94e2d5" font-size="10">patterns/</text>
+  <text x="560" y="258" fill="#7f849c" font-size="10">18 by category</text>
+
+  <text x="480" y="278" fill="#94e2d5" font-size="10">pipelines/</text>
+  <text x="560" y="278" fill="#7f849c" font-size="10">3 (KYC + diff pair)</text>
+
+  <text x="480" y="298" fill="#94e2d5" font-size="10">viewer/</text>
+  <text x="560" y="298" fill="#7f849c" font-size="10">5 compact variants</text>
+
+  <text x="600" y="340" text-anchor="middle" fill="#a6e3a1" font-size="10" font-weight="500">provenance headers, real + curated</text>
+
+  <!-- Connection line -->
+  <line x1="600" y1="160" x2="600" y2="175" stroke="#7f849c" stroke-width="1" stroke-dasharray="4"/>
+</svg>
