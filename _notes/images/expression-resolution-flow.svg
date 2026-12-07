@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">Expression Resolution in StructuralEvaluator</text>
+
+  <!-- BEFORE section -->
+  <rect x="20" y="50" width="330" height="310" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="185" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="#dc2626">Before — raw YAML strings</text>
+
+  <!-- if-else before -->
+  <rect x="40" y="90" width="130" height="36" rx="4" fill="#fff" stroke="#e5e7eb"/>
+  <text x="105" y="113" text-anchor="middle" font-size="12" fill="#374151">evaluateIfElse</text>
+
+  <line x1="170" y1="108" x2="210" y2="108" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+  <rect x="215" y="90" width="120" height="36" rx="4" fill="#fff" stroke="#e5e7eb"/>
+  <text x="275" y="108" text-anchor="middle" font-size="11" fill="#374151">isTruthy(</text>
+  <text x="275" y="122" text-anchor="middle" font-size="10" font-family="monospace" fill="#dc2626">"${var.flag}"</text>
+
+  <text x="275" y="150" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="bold">💥 throws</text>
+
+  <!-- match before -->
+  <rect x="40" y="170" width="130" height="36" rx="4" fill="#fff" stroke="#e5e7eb"/>
+  <text x="105" y="193" text-anchor="middle" font-size="12" fill="#374151">evaluateMatch</text>
+
+  <line x1="170" y1="188" x2="210" y2="188" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+  <rect x="215" y="170" width="120" height="36" rx="4" fill="#fff" stroke="#e5e7eb"/>
+  <text x="275" y="188" text-anchor="middle" font-size="11" fill="#374151">matches(pattern,</text>
+  <text x="275" y="202" text-anchor="middle" font-size="10" font-family="monospace" fill="#dc2626">"${var.state}"</text>
+
+  <text x="275" y="230" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="bold">❌ never matches</text>
+
+  <!-- WhenDecorator (worked) -->
+  <rect x="40" y="260" width="130" height="36" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="105" y="283" text-anchor="middle" font-size="12" fill="#374151">WhenDecorator</text>
+
+  <line x1="170" y1="278" x2="210" y2="278" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <rect x="215" y="250" width="120" height="22" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="275" y="265" text-anchor="middle" font-size="10" fill="#16a34a">resolveString()</text>
+
+  <line x1="275" y1="272" x2="275" y2="286" stroke="#16a34a" stroke-width="1" marker-end="url(#arrow-green)"/>
+
+  <rect x="215" y="288" width="120" height="22" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="275" y="303" text-anchor="middle" font-size="10" fill="#16a34a">isTruthy("true")</text>
+
+  <text x="185" y="345" text-anchor="middle" font-size="11" fill="#94a3b8" font-style="italic">Inconsistent — decorators resolved, structural steps didn't</text>
+
+  <!-- AFTER section -->
+  <rect x="370" y="50" width="330" height="310" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="535" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="#16a34a">After — resolve, then evaluate</text>
+
+  <!-- if-else after -->
+  <rect x="390" y="90" width="130" height="36" rx="4" fill="#fff" stroke="#e5e7eb"/>
+  <text x="455" y="113" text-anchor="middle" font-size="12" fill="#374151">evaluateIfElse</text>
+
+  <line x1="520" y1="100" x2="560" y2="100" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <rect x="565" y="85" width="120" height="22" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="625" y="100" text-anchor="middle" font-size="10" fill="#16a34a">resolveString()</text>
+
+  <line x1="625" y1="107" x2="625" y2="119" stroke="#16a34a" stroke-width="1" marker-end="url(#arrow-green)"/>
+
+  <rect x="565" y="121" width="120" height="22" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="625" y="136" text-anchor="middle" font-size="10" fill="#16a34a">isTruthy("true") ✓</text>
+
+  <!-- match scrutinee after -->
+  <rect x="390" y="170" width="130" height="36" rx="4" fill="#fff" stroke="#e5e7eb"/>
+  <text x="455" y="186" text-anchor="middle" font-size="11" fill="#374151">evaluateMatch</text>
+  <text x="455" y="200" text-anchor="middle" font-size="10" fill="#6b7280">(scrutinee)</text>
+
+  <line x1="520" y1="180" x2="560" y2="180" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <rect x="565" y="165" width="120" height="22" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="625" y="180" text-anchor="middle" font-size="10" fill="#2563eb">resolve()</text>
+
+  <line x1="625" y1="187" x2="625" y2="199" stroke="#16a34a" stroke-width="1" marker-end="url(#arrow-green)"/>
+
+  <rect x="565" y="201" width="120" height="22" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="625" y="216" text-anchor="middle" font-size="10" fill="#16a34a">matches("active") ✓</text>
+
+  <!-- match guard after -->
+  <rect x="390" y="250" width="130" height="36" rx="4" fill="#fff" stroke="#e5e7eb"/>
+  <text x="455" y="266" text-anchor="middle" font-size="11" fill="#374151">evaluateMatch</text>
+  <text x="455" y="280" text-anchor="middle" font-size="10" fill="#6b7280">(guard)</text>
+
+  <line x1="520" y1="260" x2="560" y2="260" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <rect x="565" y="245" width="120" height="22" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="625" y="260" text-anchor="middle" font-size="10" fill="#16a34a">resolveString()</text>
+
+  <line x1="625" y1="267" x2="625" y2="279" stroke="#16a34a" stroke-width="1" marker-end="url(#arrow-green)"/>
+
+  <rect x="565" y="281" width="120" height="22" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="625" y="296" text-anchor="middle" font-size="10" fill="#16a34a">isTruthy("false") ✓</text>
+
+  <!-- Note about resolve vs resolveString -->
+  <text x="535" y="335" text-anchor="middle" font-size="11" fill="#2563eb" font-style="italic">resolve() preserves type — resolveString() returns string</text>
+  <text x="535" y="350" text-anchor="middle" font-size="11" fill="#94a3b8" font-style="italic">Consistent with WhenDecorator and LoopDecorator patterns</text>
+</svg>
