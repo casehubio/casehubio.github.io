@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340">
+  <style>
+    text { font-family: system-ui, -apple-system, sans-serif; }
+    .title { font-size: 13px; font-weight: 600; fill: #1f2937; }
+    .label { font-size: 11px; fill: #374151; }
+    .sublabel { font-size: 10px; fill: #6b7280; }
+    .edge-label { font-size: 9px; font-weight: 500; }
+    .box { rx: 6; ry: 6; stroke-width: 1.5; }
+    .arrow { stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" class="title" font-size="14">Hybrid Cascade: Server Edges → Browser BFS → Transient Display → Reconcile</text>
+
+  <!-- Phase 1: Server -->
+  <rect x="20" y="50" width="200" height="260" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="120" y="72" text-anchor="middle" class="title" fill="#16a34a">Server</text>
+
+  <!-- Goal chain box -->
+  <rect x="40" y="88" width="160" height="80" class="box" fill="white" stroke="#d1d5db"/>
+  <text x="120" y="106" text-anchor="middle" class="label">Goal Chain</text>
+  <text x="120" y="122" text-anchor="middle" class="sublabel">capability → credentials</text>
+  <text x="120" y="136" text-anchor="middle" class="sublabel">→ connectivity → setup</text>
+  <text x="120" y="150" text-anchor="middle" class="sublabel">→ ready</text>
+
+  <!-- Edge builder -->
+  <rect x="40" y="180" width="160" height="50" class="box" fill="white" stroke="#d1d5db"/>
+  <text x="120" y="200" text-anchor="middle" class="label">buildEdges(goals)</text>
+  <text x="120" y="216" text-anchor="middle" class="sublabel">adjacent pairs + ImpactKind</text>
+
+  <!-- Response -->
+  <rect x="40" y="244" width="160" height="50" class="box" fill="#dcfce7" stroke="#86efac"/>
+  <text x="120" y="264" text-anchor="middle" class="label">SetupStatusResult</text>
+  <text x="120" y="280" text-anchor="middle" class="sublabel">goals + edges + activeGoal</text>
+
+  <!-- Arrow: chain → edges -->
+  <line x1="120" y1="168" x2="120" y2="180" class="arrow" stroke="#6b7280"/>
+  <!-- Arrow: edges → response -->
+  <line x1="120" y1="230" x2="120" y2="244" class="arrow" stroke="#6b7280"/>
+
+  <!-- Phase 2: Browser -->
+  <rect x="260" y="50" width="440" height="260" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="480" y="72" text-anchor="middle" class="title" fill="#2563eb">Browser</text>
+
+  <!-- Adjacency map -->
+  <rect x="280" y="88" width="140" height="50" class="box" fill="white" stroke="#d1d5db"/>
+  <text x="350" y="110" text-anchor="middle" class="label">Adjacency Map</text>
+  <text x="350" y="124" text-anchor="middle" class="sublabel">from edges[]</text>
+
+  <!-- BFS classify -->
+  <rect x="280" y="156" width="140" height="50" class="box" fill="white" stroke="#d1d5db"/>
+  <text x="350" y="178" text-anchor="middle" class="label">classifyCascade()</text>
+  <text x="350" y="192" text-anchor="middle" class="sublabel">BFS walk from changed goal</text>
+
+  <!-- Transient display -->
+  <rect x="280" y="224" width="140" height="68" class="box" fill="white" stroke="#d1d5db"/>
+  <text x="350" y="244" text-anchor="middle" class="label">Transient States</text>
+  <!-- Dots -->
+  <circle cx="310" cy="262" r="5" fill="#9ca3af" opacity="0.7"/>
+  <text x="322" y="266" class="sublabel">re-validating</text>
+  <circle cx="310" cy="280" r="5" fill="#f59e0b" opacity="0.7"/>
+  <text x="322" y="284" class="sublabel">re-checking</text>
+
+  <!-- POST -->
+  <rect x="460" y="88" width="120" height="50" class="box" fill="#fef3c7" stroke="#fcd34d"/>
+  <text x="520" y="110" text-anchor="middle" class="label">POST credentials</text>
+  <text x="520" y="124" text-anchor="middle" class="sublabel">single round trip</text>
+
+  <!-- Reconcile -->
+  <rect x="460" y="224" width="120" height="68" class="box" fill="#dcfce7" stroke="#86efac"/>
+  <text x="520" y="250" text-anchor="middle" class="label">reconcile()</text>
+  <text x="520" y="266" text-anchor="middle" class="sublabel">server wins</text>
+  <text x="520" y="280" text-anchor="middle" class="sublabel">clears transients</text>
+
+  <!-- Arrows within browser -->
+  <line x1="350" y1="138" x2="350" y2="156" class="arrow" stroke="#6b7280"/>
+  <line x1="350" y1="206" x2="350" y2="224" class="arrow" stroke="#6b7280"/>
+  <line x1="420" y1="181" x2="460" y2="113" class="arrow" stroke="#6b7280"/>
+  <line x1="520" y1="138" x2="520" y2="224" class="arrow" stroke="#6b7280"/>
+
+  <!-- Arrow: server → browser -->
+  <line x1="200" y1="269" x2="280" y2="113" class="arrow" stroke="#16a34a" stroke-dasharray="4,3"/>
+  <text x="232" y="178" class="edge-label" fill="#16a34a" transform="rotate(-35, 232, 178)">edges in response</text>
+
+  <!-- Impact labels on transient dots -->
+  <circle cx="310" cy="244" r="5" fill="#dc2626" opacity="0.7"/>
+  <text x="322" y="248" class="sublabel">invalidated</text>
+</svg>

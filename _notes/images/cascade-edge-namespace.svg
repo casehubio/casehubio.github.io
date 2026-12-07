@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240">
+  <style>
+    text { font-family: system-ui, -apple-system, sans-serif; }
+    .title { font-size: 13px; font-weight: 600; fill: #1f2937; }
+    .label { font-size: 11px; fill: #374151; }
+    .sublabel { font-size: 10px; fill: #6b7280; }
+    .mono { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 10px; fill: #374151; }
+    .box { rx: 6; ry: 6; stroke-width: 1.5; }
+    .arrow { stroke-width: 1.5; fill: none; marker-end: url(#arr); }
+    .cross { stroke: #dc2626; stroke-width: 2; }
+  </style>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="340" y="22" text-anchor="middle" class="title" font-size="14">Why UI-Chain Edges, Not ResolvedGoalGraph Edges</text>
+
+  <!-- Left: Resolved graph namespace -->
+  <rect x="20" y="44" width="300" height="175" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="170" y="64" text-anchor="middle" class="title" fill="#dc2626">ResolvedGoalGraph edges</text>
+
+  <rect x="40" y="80" width="110" height="30" class="box" fill="white" stroke="#d1d5db"/>
+  <text x="95" y="100" text-anchor="middle" class="mono">signal-cli-installed</text>
+
+  <rect x="40" y="128" width="110" height="30" class="box" fill="white" stroke="#d1d5db"/>
+  <text x="95" y="148" text-anchor="middle" class="mono">signal-cli-running</text>
+
+  <rect x="40" y="176" width="110" height="30" class="box" fill="white" stroke="#d1d5db"/>
+  <text x="95" y="196" text-anchor="middle" class="mono">signal-registered</text>
+
+  <line x1="95" y1="110" x2="95" y2="128" class="arrow" stroke="#6b7280"/>
+  <line x1="95" y1="158" x2="95" y2="176" class="arrow" stroke="#6b7280"/>
+
+  <!-- X mark -->
+  <line x1="195" y1="110" x2="215" y2="130" class="cross"/>
+  <line x1="215" y1="110" x2="195" y2="130" class="cross"/>
+  <text x="205" y="152" text-anchor="middle" class="sublabel" fill="#dc2626">different namespace</text>
+  <text x="205" y="165" text-anchor="middle" class="sublabel" fill="#dc2626">from UI goals</text>
+
+  <!-- Right: UI chain namespace -->
+  <rect x="360" y="44" width="300" height="175" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="510" y="64" text-anchor="middle" class="title" fill="#16a34a">UI Goal Chain edges ✓</text>
+
+  <rect x="380" y="80" width="130" height="26" class="box" fill="white" stroke="#d1d5db"/>
+  <text x="445" y="98" text-anchor="middle" class="mono">capability:signal-number</text>
+
+  <rect x="380" y="118" width="130" height="26" class="box" fill="white" stroke="#d1d5db"/>
+  <text x="445" y="136" text-anchor="middle" class="mono">credentials:signal</text>
+
+  <rect x="380" y="156" width="130" height="26" class="box" fill="white" stroke="#d1d5db"/>
+  <text x="445" y="174" text-anchor="middle" class="mono">connectivity:signal</text>
+
+  <rect x="380" y="194" width="130" height="26" class="box" fill="white" stroke="#d1d5db"/>
+  <text x="445" y="212" text-anchor="middle" class="mono">ready:signal</text>
+
+  <line x1="445" y1="106" x2="445" y2="118" class="arrow" stroke="#16a34a"/>
+  <line x1="445" y1="144" x2="445" y2="156" class="arrow" stroke="#16a34a"/>
+  <line x1="445" y1="182" x2="445" y2="194" class="arrow" stroke="#16a34a"/>
+
+  <!-- Impact labels -->
+  <text x="540" y="115" class="sublabel" fill="#f59e0b">CHECK</text>
+  <text x="540" y="153" class="sublabel" fill="#dc2626">DESTRUCTIVE</text>
+  <text x="540" y="191" class="sublabel" fill="#f59e0b">CHECK</text>
+</svg>
