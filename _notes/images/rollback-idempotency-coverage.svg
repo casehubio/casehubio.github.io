@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <style>
+      .domain-header { font-size: 13px; font-weight: 600; fill: #1e293b; }
+      .goal-text { font-size: 11px; fill: #334155; }
+      .step-text { font-size: 10px; fill: #64748b; }
+      .count-text { font-size: 11px; font-weight: 600; fill: #0f766e; }
+      .dim-label { font-size: 10px; fill: #7c3aed; font-weight: 500; }
+      .total-text { font-size: 14px; font-weight: 700; fill: #0f172a; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="420" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Rollback Idempotency Coverage Map</text>
+  <text x="360" y="48" text-anchor="middle" font-size="11" fill="#64748b">Every goal × 2 dimensions = 42 exhaustive tests</text>
+
+  <!-- Container domain -->
+  <rect x="20" y="65" width="165" height="175" rx="6" fill="#ecfdf5" stroke="#86efac" stroke-width="1"/>
+  <text x="102" y="82" text-anchor="middle" class="domain-header">Container (4)</text>
+  <text x="30" y="100" class="goal-text">app-container</text>
+  <text x="135" y="100" class="step-text">stop → remove</text>
+  <text x="30" y="118" class="goal-text">database-container</text>
+  <text x="135" y="118" class="step-text">drain → stop → rm</text>
+  <text x="30" y="136" class="goal-text">container-network</text>
+  <text x="135" y="136" class="step-text">disconnect → rm</text>
+  <text x="30" y="154" class="goal-text">volume</text>
+  <text x="135" y="154" class="step-text">unmount → rm</text>
+
+  <text x="30" y="178" class="dim-label">✓ already-rolled-back</text>
+  <text x="30" y="193" class="dim-label">✓ already-absent</text>
+  <rect x="30" y="205" width="145" height="22" rx="4" fill="#0f766e" opacity="0.1"/>
+  <text x="102" y="220" text-anchor="middle" class="count-text">8 tests ✓</text>
+
+  <!-- Deployment domain -->
+  <rect x="195" y="65" width="165" height="175" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="277" y="82" text-anchor="middle" class="domain-header">Deployment (8)</text>
+  <text x="205" y="100" class="goal-text">application</text>
+  <text x="205" y="115" class="goal-text">agent</text>
+  <text x="205" y="130" class="goal-text">channel</text>
+  <text x="205" y="145" class="goal-text">case-type</text>
+  <text x="300" y="100" class="goal-text">trust-policy</text>
+  <text x="300" y="115" class="goal-text">endpoint</text>
+  <text x="300" y="130" class="goal-text">pool</text>
+  <text x="300" y="145" class="goal-text">detection</text>
+
+  <text x="205" y="178" class="dim-label">✓ already-rolled-back</text>
+  <text x="205" y="193" class="dim-label">✓ already-absent</text>
+  <rect x="205" y="205" width="145" height="22" rx="4" fill="#0f766e" opacity="0.1"/>
+  <text x="277" y="220" text-anchor="middle" class="count-text">16 tests ✓</text>
+
+  <!-- Infra domain -->
+  <rect x="370" y="65" width="165" height="175" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+  <text x="452" y="82" text-anchor="middle" class="domain-header">Infra (3)</text>
+  <text x="380" y="100" class="goal-text">database</text>
+  <text x="460" y="100" class="step-text">snapshot → destroy</text>
+  <text x="380" y="118" class="goal-text">vpc</text>
+  <text x="460" y="118" class="step-text">verify → destroy</text>
+  <text x="380" y="136" class="goal-text">web-server</text>
+  <text x="460" y="136" class="step-text">drain → destroy</text>
+
+  <text x="380" y="178" class="dim-label">✓ already-rolled-back</text>
+  <text x="380" y="193" class="dim-label">✓ already-absent</text>
+  <rect x="380" y="205" width="145" height="22" rx="4" fill="#0f766e" opacity="0.1"/>
+  <text x="452" y="220" text-anchor="middle" class="count-text">6 tests ✓</text>
+
+  <!-- Compliance domain -->
+  <rect x="545" y="65" width="165" height="175" rx="6" fill="#fce7f3" stroke="#f9a8d4" stroke-width="1"/>
+  <text x="627" y="82" text-anchor="middle" class="domain-header">Compliance (6)</text>
+  <text x="555" y="100" class="goal-text">access-policy</text>
+  <text x="555" y="115" class="goal-text">audit-logging ⚠</text>
+  <text x="555" y="130" class="goal-text">consent-tracking</text>
+  <text x="555" y="145" class="goal-text">data-classification</text>
+  <text x="555" y="160" class="goal-text">ict-risk-assessment</text>
+  <text x="555" y="175" class="goal-text">monitoring-agent</text>
+
+  <text x="555" y="195" class="dim-label">✓ already-rolled-back</text>
+  <text x="555" y="210" class="dim-label">✓ already-absent</text>
+  <rect x="555" y="215" width="145" height="22" rx="4" fill="#0f766e" opacity="0.1"/>
+  <text x="627" y="230" text-anchor="middle" class="count-text">12 tests ✓</text>
+
+  <!-- Asymmetry callout -->
+  <rect x="20" y="260" width="340" height="70" rx="6" fill="#fefce8" stroke="#facc15" stroke-width="1"/>
+  <text x="30" y="280" font-size="12" font-weight="600" fill="#854d0e">⚠ Asymmetric Rollback: audit-logging</text>
+  <text x="30" y="298" font-size="11" fill="#713f12">Rollback deactivates the pipeline but preserves data.</text>
+  <text x="30" y="314" font-size="11" fill="#713f12">365-day retention stays — regulatory requirement (SOC2/GDPR).</text>
+
+  <!-- UC09/UC10 callout -->
+  <rect x="370" y="260" width="340" height="70" rx="6" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1"/>
+  <text x="380" y="280" font-size="12" font-weight="600" fill="#0c4a6e">UC09/UC10 Dimension Extensions</text>
+  <text x="380" y="298" font-size="11" fill="#0c4a6e">UC09: traffic-mirror + debug-proxy → 2 rollback steps each</text>
+  <text x="380" y="314" font-size="11" fill="#0c4a6e">UC10: pii-scanner rollback + audit asymmetry verified</text>
+
+  <!-- Total -->
+  <rect x="220" y="350" width="280" height="50" rx="8" fill="#0f766e" opacity="0.9"/>
+  <text x="360" y="373" text-anchor="middle" font-size="16" font-weight="700" fill="white">21 goals × 2 dimensions = 42 tests</text>
+  <text x="360" y="392" text-anchor="middle" font-size="12" fill="#ccfbf1">Exhaustive — not sampling</text>
+</svg>
