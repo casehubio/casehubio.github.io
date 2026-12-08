@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="system-ui, -apple-system, sans-serif">
+  <style>
+    .repo { fill: #f8f9fa; stroke: #343a40; stroke-width: 1.5; rx: 8; }
+    .spi { fill: #e8f5e9; stroke: #2e7d32; stroke-width: 1.5; rx: 6; }
+    .deleted { fill: #ffebee; stroke: #c62828; stroke-width: 1.5; rx: 6; stroke-dasharray: 6,3; }
+    .consumer { fill: #e3f2fd; stroke: #1565c0; stroke-width: 1.5; rx: 6; }
+    .arrow { stroke: #616161; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    .label { font-size: 12px; fill: #333; }
+    .title { font-size: 14px; font-weight: 600; fill: #333; }
+    .small { font-size: 10px; fill: #666; }
+    .strike { text-decoration: line-through; fill: #999; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#616161"/>
+    </marker>
+  </defs>
+
+  <!-- Platform SPI (center) -->
+  <rect class="spi" x="260" y="20" width="200" height="80"/>
+  <text class="title" x="360" y="48" text-anchor="middle">platform-api</text>
+  <text class="small" x="360" y="66" text-anchor="middle">SimilarityFunction</text>
+  <text class="small" x="360" y="80" text-anchor="middle">JaccardSimilarityFunction</text>
+
+  <!-- neocortex SPI -->
+  <rect class="spi" x="520" y="20" width="180" height="80"/>
+  <text class="title" x="610" y="48" text-anchor="middle">neocortex</text>
+  <text class="small" x="610" y="66" text-anchor="middle">inference-api</text>
+  <text class="small" x="610" y="80" text-anchor="middle">DenseEmbedder</text>
+
+  <!-- Platform repo -->
+  <rect class="repo" x="460" y="140" width="240" height="110"/>
+  <text class="title" x="580" y="165" text-anchor="middle">platform / template-registry-llm</text>
+  <rect class="deleted" x="475" y="175" width="95" height="28"/>
+  <text class="small strike" x="522" y="193" text-anchor="middle">EmbeddingModel</text>
+  <rect class="consumer" x="590" y="175" width="95" height="28"/>
+  <text class="small" x="637" y="193" text-anchor="middle">DenseEmbedder</text>
+  <text class="small" x="580" y="232" text-anchor="middle">+ cosineSimilarity()</text>
+
+  <!-- Agency repo -->
+  <rect class="repo" x="20" y="140" width="240" height="110"/>
+  <text class="title" x="140" y="165" text-anchor="middle">agency / agency-core</text>
+  <rect class="deleted" x="35" y="175" width="100" height="28"/>
+  <text class="small strike" x="85" y="193" text-anchor="middle">jaccard()</text>
+  <rect class="deleted" x="35" y="210" width="100" height="28"/>
+  <text class="small strike" x="85" y="228" text-anchor="middle">tokenize()</text>
+  <rect class="consumer" x="150" y="185" width="100" height="28"/>
+  <text class="small" x="200" y="203" text-anchor="middle">SimilarityFn</text>
+
+  <!-- Qhorus repo -->
+  <rect class="repo" x="20" y="290" width="240" height="90"/>
+  <text class="title" x="140" y="315" text-anchor="middle">qhorus / runtime-core</text>
+  <rect class="deleted" x="35" y="325" width="120" height="28"/>
+  <text class="small strike" x="95" y="343" text-anchor="middle">JaccardSimilarity</text>
+  <rect class="consumer" x="170" y="325" width="80" height="28"/>
+  <text class="small" x="210" y="343" text-anchor="middle">SimilarityFn</text>
+
+  <!-- Arrows -->
+  <path class="arrow" d="M 360 100 L 200 175"/>
+  <path class="arrow" d="M 360 100 L 200 325"/>
+  <path class="arrow" d="M 610 100 L 610 140"/>
+</svg>
