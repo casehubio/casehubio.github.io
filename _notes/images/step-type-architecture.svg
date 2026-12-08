@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340">
+  <style>
+    text { font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 12px; fill: #1a1a2e; }
+    .title { font-size: 14px; font-weight: 600; }
+    .heading { font-size: 12px; font-weight: 600; }
+    .label { font-size: 11px; fill: #555; }
+    .box { rx: 6; ry: 6; stroke-width: 1.5; }
+    .arrow { stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+    .dashed { stroke-dasharray: 4,3; }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#666"/>
+    </marker>
+  </defs>
+
+  <text x="350" y="22" text-anchor="middle" class="title">Goal Pre-Flight Step Type Architecture</text>
+
+  <!-- Goal YAML -->
+  <rect x="20" y="50" width="160" height="70" class="box" fill="#e3f2fd" stroke="#1976d2"/>
+  <text x="100" y="70" text-anchor="middle" class="heading">Goal YAML</text>
+  <text x="100" y="87" text-anchor="middle" class="label">satisfied-when:</text>
+  <text x="100" y="102" text-anchor="middle" class="label">achieve:</text>
+
+  <!-- ConditionProbeEvaluator -->
+  <rect x="230" y="45" width="200" height="35" class="box" fill="#f3e5f5" stroke="#7b1fa2"/>
+  <text x="330" y="67" text-anchor="middle" class="heading">ConditionProbeEvaluator</text>
+
+  <!-- PluginRegistry -->
+  <rect x="230" y="90" width="200" height="35" class="box" fill="#fce4ec" stroke="#c62828"/>
+  <text x="330" y="112" text-anchor="middle" class="heading">PluginRegistry</text>
+
+  <!-- Condition Probes -->
+  <rect x="480" y="40" width="200" height="100" class="box" fill="#e8f5e9" stroke="#388e3c"/>
+  <text x="580" y="60" text-anchor="middle" class="heading">Condition Probes</text>
+  <text x="580" y="78" text-anchor="middle" class="label">field-present</text>
+  <text x="580" y="93" text-anchor="middle" class="label">capability-check</text>
+  <text x="580" y="108" text-anchor="middle" class="label">json-rpc</text>
+  <text x="580" y="128" text-anchor="middle" class="label" font-style="italic">capability = "condition-probes"</text>
+
+  <!-- Achieve Steps -->
+  <rect x="480" y="160" width="200" height="90" class="box" fill="#fff8e1" stroke="#f9a825"/>
+  <text x="580" y="180" text-anchor="middle" class="heading">Achieve Steps</text>
+  <text x="580" y="198" text-anchor="middle" class="label">prompt-field → FieldPrompter</text>
+  <text x="580" y="213" text-anchor="middle" class="label">request-intervention</text>
+  <text x="580" y="228" text-anchor="middle" class="label">    → InterventionHandler</text>
+  <text x="580" y="243" text-anchor="middle" class="label" font-style="italic">capability = "steps"</text>
+
+  <!-- ServiceRegistry -->
+  <rect x="230" y="175" width="200" height="60" class="box dashed" fill="#f5f5f5" stroke="#757575"/>
+  <text x="330" y="198" text-anchor="middle" class="heading">ServiceRegistry</text>
+  <text x="330" y="216" text-anchor="middle" class="label">CapabilityResolver</text>
+  <text x="330" y="230" text-anchor="middle" class="label">FieldPrompter / InterventionHandler</text>
+
+  <!-- Arrows -->
+  <path d="M180,75 L225,63" class="arrow" stroke="#666"/>
+  <path d="M180,95 L225,107" class="arrow" stroke="#666"/>
+  <path d="M430,107 L475,90" class="arrow" stroke="#666"/>
+  <path d="M430,107 L475,195" class="arrow" stroke="#666"/>
+  <path d="M430,205 L475,205" class="arrow dashed" stroke="#757575"/>
+
+  <!-- Legend -->
+  <text x="20" y="310" class="label">Solid: plugin resolution via PluginRegistry.resolve(stepType)</text>
+  <text x="20" y="325" class="label">Dashed: runtime-provided SPIs via ServiceRegistry.lookup()</text>
+</svg>
