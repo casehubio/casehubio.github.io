@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#475569" stroke-width="1.2"/>
+    </marker>
+    <marker id="arr-g" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#16a34a" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="340" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Event Dispatch: Before and After</text>
+
+  <!-- BEFORE column -->
+  <text x="170" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Before (Vert.x two-hop)</text>
+
+  <rect x="60" y="72" width="220" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="170" y="94" text-anchor="middle" font-weight="500" fill="#92400e">PlanItemCompletionApplier</text>
+
+  <line x1="170" y1="108" x2="170" y2="138" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+  <text x="178" y="128" font-size="10" fill="#94a3b8">dispatch()</text>
+
+  <rect x="60" y="140" width="220" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="170" y="162" text-anchor="middle" font-weight="500" fill="#991b1b">Vert.x Event Bus</text>
+
+  <line x1="170" y1="176" x2="170" y2="206" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+  <text x="178" y="196" font-size="10" fill="#94a3b8">publish</text>
+
+  <rect x="60" y="208" width="220" height="36" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="170" y="230" text-anchor="middle" font-weight="500" fill="#1e40af">@ConsumeEvent handler</text>
+
+  <line x1="170" y1="244" x2="170" y2="274" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <rect x="60" y="276" width="220" height="36" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2"/>
+  <text x="170" y="298" text-anchor="middle" font-weight="500" fill="#3730a3">CaseEvaluationSerializer</text>
+
+  <line x1="170" y1="312" x2="170" y2="342" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <rect x="60" y="344" width="220" height="36" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="170" y="366" text-anchor="middle" font-weight="500" fill="#166534">Goal eval + rule dispatch</text>
+
+  <!-- Latency annotation -->
+  <line x1="30" y1="108" x2="30" y2="276" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="20" y="195" text-anchor="middle" font-size="10" fill="#dc2626" transform="rotate(-90, 20, 195)">unnecessary latency</text>
+
+  <!-- AFTER column -->
+  <text x="510" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">After (direct dispatch)</text>
+
+  <rect x="400" y="72" width="220" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="510" y="94" text-anchor="middle" font-weight="500" fill="#92400e">PlanItemCompletionApplier</text>
+
+  <line x1="510" y1="108" x2="510" y2="206" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr-g)"/>
+  <text x="518" y="160" font-size="10" fill="#16a34a" font-weight="500">direct call</text>
+
+  <rect x="400" y="208" width="220" height="36" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2"/>
+  <text x="510" y="230" text-anchor="middle" font-weight="500" fill="#3730a3">CaseEvaluationSerializer</text>
+
+  <line x1="510" y1="244" x2="510" y2="274" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <rect x="400" y="276" width="220" height="36" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="510" y="298" text-anchor="middle" font-weight="500" fill="#166534">Goal eval + rule dispatch</text>
+
+  <!-- Legend -->
+  <rect x="400" y="340" width="220" height="60" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="412" y="352" width="12" height="12" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="0.8"/>
+  <text x="430" y="363" font-size="11" fill="#64748b">Eliminated hop</text>
+  <rect x="412" y="372" width="12" height="12" rx="2" fill="#f0fdf4" stroke="#16a34a" stroke-width="0.8"/>
+  <text x="430" y="383" font-size="11" fill="#64748b">DirectDispatchRegistrar</text>
+</svg>
