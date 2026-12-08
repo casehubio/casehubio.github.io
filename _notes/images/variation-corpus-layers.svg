@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#666"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="340" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#333">VariationCorpus — Two Layers, One Data</text>
+
+  <!-- Hot path layer -->
+  <rect x="40" y="50" width="280" height="160" rx="8" fill="#f0f7ff" stroke="#4a90d9" stroke-width="1.5"/>
+  <text x="180" y="74" text-anchor="middle" font-weight="bold" fill="#2c5aa0" font-size="14">Hot Path (SPI)</text>
+
+  <rect x="60" y="90" width="240" height="40" rx="4" fill="white" stroke="#4a90d9" stroke-width="1"/>
+  <text x="180" y="115" text-anchor="middle" fill="#333" font-size="12">VariationCorpus</text>
+
+  <text x="80" y="150" fill="#666" font-size="11">lookup(surfaceForm) → Optional&lt;String&gt;</text>
+  <text x="80" y="168" fill="#666" font-size="11">register(canonical, variations)</text>
+  <text x="80" y="186" fill="#666" font-size="11">variationsOf(canonical) · size()</text>
+  <text x="70" y="203" fill="#999" font-size="10" font-style="italic">Zero deps · Thread-safe · O(1) lookup</text>
+
+  <!-- Management layer -->
+  <rect x="360" y="50" width="280" height="160" rx="8" fill="#fff7f0" stroke="#d9834a" stroke-width="1.5"/>
+  <text x="500" y="74" text-anchor="middle" font-weight="bold" fill="#a0522d" font-size="14">Management (API)</text>
+
+  <rect x="380" y="90" width="240" height="40" rx="4" fill="white" stroke="#d9834a" stroke-width="1"/>
+  <text x="500" y="115" text-anchor="middle" fill="#333" font-size="12">VariationCorpusApi @McpDomain</text>
+
+  <text x="400" y="150" fill="#666" font-size="11">listCorpora · searchVariations</text>
+  <text x="400" y="168" fill="#666" font-size="11">registerVariation · removeVariation</text>
+  <text x="400" y="186" fill="#666" font-size="11">corpusStats · listNormalisers</text>
+  <text x="400" y="203" fill="#999" font-size="10" font-style="italic">REST + MCP · Browse · Search · Stats</text>
+
+  <!-- Extended SPI bridge -->
+  <rect x="160" y="240" width="360" height="50" rx="6" fill="#f5fff5" stroke="#5a9a5a" stroke-width="1.5"/>
+  <text x="340" y="270" text-anchor="middle" font-weight="bold" fill="#3a7a3a" font-size="12">ManagedVariationCorpus extends VariationCorpus</text>
+
+  <!-- Arrows from bridge to both layers -->
+  <line x1="260" y1="240" x2="180" y2="210" stroke="#666" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="420" y1="240" x2="500" y2="210" stroke="#666" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Registry -->
+  <rect x="200" y="320" width="280" height="45" rx="6" fill="#faf5ff" stroke="#8a6aaa" stroke-width="1.5"/>
+  <text x="340" y="348" text-anchor="middle" font-weight="bold" fill="#6a4a8a" font-size="12">VariationCorpusRegistry — named discovery</text>
+
+  <!-- Arrow from registry to bridge -->
+  <line x1="340" y1="320" x2="340" y2="290" stroke="#666" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Consumer labels -->
+  <text x="180" y="400" text-anchor="middle" fill="#888" font-size="10">Consumers inject VariationCorpus directly</text>
+  <text x="500" y="400" text-anchor="middle" fill="#888" font-size="10">Operators use the management API</text>
+</svg>
