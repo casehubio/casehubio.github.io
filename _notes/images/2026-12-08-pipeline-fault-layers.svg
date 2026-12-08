@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340">
+  <defs>
+    <style>
+      text { font-family: -apple-system, 'Helvetica Neue', sans-serif; }
+      .title { font-size: 11px; font-weight: 600; fill: #1a1a2e; }
+      .label { font-size: 10px; fill: #333; }
+      .small { font-size: 9px; fill: #666; }
+      .layer { rx: 4; stroke-width: 1.2; }
+      .l1 { fill: #e8f5e9; stroke: #4caf50; }
+      .l2 { fill: #e3f2fd; stroke: #2196f3; }
+      .l3 { fill: #fff3e0; stroke: #ff9800; }
+      .l4 { fill: #fce4ec; stroke: #e91e63; }
+      .l5 { fill: #f3e5f5; stroke: #9c27b0; }
+      .new { fill: #e8f5e9; stroke: #4caf50; stroke-width: 1; rx: 3; }
+      .arrow { stroke: #888; stroke-width: 1; fill: none; marker-end: url(#ah); }
+    </style>
+    <marker id="ah" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 6 2.5, 0 5" fill="#888"/>
+    </marker>
+  </defs>
+
+  <text x="260" y="20" text-anchor="middle" class="title">5-Layer Fault Recovery</text>
+
+  <!-- Layer 1 -->
+  <rect x="20" y="35" width="480" height="48" class="layer l1"/>
+  <text x="30" y="55" class="title">L1: Item Retry</text>
+  <text x="30" y="70" class="small">LLM call fails → 3 attempts, exponential backoff (via llm_utils)</text>
+  <text x="400" y="55" class="label">transient</text>
+
+  <!-- Layer 2 -->
+  <rect x="20" y="93" width="480" height="48" class="layer l2"/>
+  <text x="30" y="113" class="title">L2: Skip-on-Failure</text>
+  <text x="30" y="128" class="small">Retry exhausted → skip item, record in manifest, continue pipeline</text>
+  <text x="400" y="113" class="label">per-item</text>
+
+  <!-- Layer 3 -->
+  <rect x="20" y="151" width="480" height="48" class="layer l3"/>
+  <text x="30" y="171" class="title">L3: Checkpoint Resume</text>
+  <text x="30" y="186" class="small">Manifest tracks items_done per step → resume at item N+1</text>
+  <text x="400" y="171" class="label">per-step</text>
+
+  <!-- Layer 4 -->
+  <rect x="20" y="209" width="480" height="48" class="layer l4"/>
+  <text x="30" y="229" class="title">L4: Pipeline Recovery</text>
+  <text x="30" y="244" class="small">--restart-from step | --retry-failed (clears affected steps)</text>
+  <text x="400" y="229" class="label">per-pipeline</text>
+
+  <!-- Layer 5 -->
+  <rect x="20" y="267" width="480" height="48" class="layer l5"/>
+  <text x="30" y="287" class="title">L5: Exit Code Integrity</text>
+  <text x="30" y="302" class="small">PIPESTATUS[0] check after tee → no masked failures</text>
+  <text x="400" y="287" class="label">shell</text>
+
+  <!-- Arrows showing escalation -->
+  <line x1="510" y1="80" x2="510" y2="93" class="arrow"/>
+  <line x1="510" y1="138" x2="510" y2="151" class="arrow"/>
+  <line x1="510" y1="196" x2="510" y2="209" class="arrow"/>
+  <line x1="510" y1="254" x2="510" y2="267" class="arrow"/>
+
+  <text x="260" y="333" text-anchor="middle" class="small">Each layer catches what the layer above couldn't handle</text>
+</svg>

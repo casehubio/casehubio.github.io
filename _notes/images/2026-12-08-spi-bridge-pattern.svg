@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420">
+  <defs>
+    <style>
+      text { font-family: -apple-system, 'Helvetica Neue', sans-serif; }
+      .title { font-size: 13px; font-weight: 600; fill: #1a1a2e; }
+      .label { font-size: 11px; fill: #333; }
+      .small { font-size: 10px; fill: #666; }
+      .code { font-family: 'SF Mono', 'Menlo', monospace; font-size: 10px; fill: #2d3748; }
+      .platform { fill: #e8f4f8; stroke: #4a90a4; stroke-width: 1.5; rx: 6; }
+      .neocortex { fill: #f0e8f8; stroke: #7a5a9e; stroke-width: 1.5; rx: 6; }
+      .bridge { fill: #fff3e0; stroke: #e67e22; stroke-width: 2; rx: 6; stroke-dasharray: 6,3; }
+      .impl { fill: #e8f8e8; stroke: #4a9e5a; stroke-width: 1; rx: 4; }
+      .arrow { stroke: #555; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+      .extends { stroke: #e67e22; stroke-width: 2; fill: none; marker-end: url(#arrowhead); stroke-dasharray: 6,3; }
+      .implements { stroke: #4a9e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+      .region { fill: none; stroke: #ddd; stroke-width: 1; rx: 8; stroke-dasharray: 4,4; }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- Platform region -->
+  <rect x="20" y="20" width="320" height="380" class="region"/>
+  <text x="30" y="40" class="title">platform-api</text>
+
+  <!-- TextNormaliser -->
+  <rect x="40" y="60" width="260" height="60" class="platform"/>
+  <text x="170" y="82" text-anchor="middle" class="label">TextNormaliser</text>
+  <text x="170" y="100" text-anchor="middle" class="code">normalise(String) → NormalisedText</text>
+
+  <!-- SimilarityFunction -->
+  <rect x="40" y="140" width="260" height="60" class="platform"/>
+  <text x="170" y="162" text-anchor="middle" class="label">SimilarityFunction</text>
+  <text x="170" y="180" text-anchor="middle" class="code">score(String, String) → double</text>
+
+  <!-- NormalisedText -->
+  <rect x="40" y="300" width="260" height="80" class="platform"/>
+  <text x="170" y="322" text-anchor="middle" class="label">NormalisedText</text>
+  <text x="170" y="340" text-anchor="middle" class="code">canonical: String</text>
+  <text x="170" y="356" text-anchor="middle" class="code">variants: Set&lt;String&gt;</text>
+
+  <!-- Neocortex region -->
+  <rect x="380" y="20" width="320" height="380" class="region"/>
+  <text x="390" y="40" class="title">neocortex</text>
+
+  <!-- TermNormalizer (bridge) -->
+  <rect x="400" y="60" width="280" height="80" class="bridge"/>
+  <text x="540" y="82" text-anchor="middle" class="label">TermNormalizer</text>
+  <text x="540" y="100" text-anchor="middle" class="code">normalize(String, String) → ExpandedTerm</text>
+  <text x="540" y="118" text-anchor="middle" class="small">default normalise(text) → normalize(text, "general")</text>
+
+  <!-- TextSimilarity -->
+  <rect x="400" y="160" width="280" height="60" class="neocortex"/>
+  <text x="540" y="182" text-anchor="middle" class="label">TextSimilarity</text>
+  <text x="540" y="200" text-anchor="middle" class="code">score(a, b) → similarity(normalize(a), normalize(b))</text>
+
+  <!-- Implementations -->
+  <rect x="400" y="250" width="130" height="36" class="impl"/>
+  <text x="465" y="273" text-anchor="middle" class="small">WordNetTerm…</text>
+
+  <rect x="545" y="250" width="130" height="36" class="impl"/>
+  <text x="610" y="273" text-anchor="middle" class="small">StemmingTerm…</text>
+
+  <rect x="400" y="296" width="130" height="36" class="impl"/>
+  <text x="465" y="319" text-anchor="middle" class="small">PhoneticTerm…</text>
+
+  <!-- ExpandedTerm -->
+  <rect x="400" y="350" width="280" height="40" class="neocortex"/>
+  <text x="540" y="368" text-anchor="middle" class="code">ExpandedTerm(canonical, variants) ≅ NormalisedText</text>
+
+  <!-- Arrows -->
+  <!-- TermNormalizer extends TextNormaliser -->
+  <line x1="400" y1="90" x2="300" y2="90" class="extends"/>
+
+  <!-- TextSimilarity implements SimilarityFunction -->
+  <line x1="400" y1="190" x2="300" y2="170" class="implements"/>
+
+  <!-- Implementations implement TermNormalizer -->
+  <line x1="465" y1="250" x2="500" y2="140" class="implements"/>
+  <line x1="610" y1="250" x2="570" y2="140" class="implements"/>
+  <line x1="465" y1="296" x2="490" y2="140" class="implements"/>
+
+  <!-- Legend -->
+  <line x1="40" y1="240" x2="80" y2="240" class="extends"/>
+  <text x="85" y="244" class="small">extends (bridge)</text>
+  <line x1="170" y1="240" x2="210" y2="240" class="implements"/>
+  <text x="215" y="244" class="small">implements</text>
+</svg>
