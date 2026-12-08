@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 520" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#666"/>
+    </marker>
+    <marker id="arrowhead-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#3b82f6"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="340" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">Walker.callHandlers — depth-first traversal</text>
+
+  <!-- Legend -->
+  <rect x="460" y="40" width="12" height="12" rx="2" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="478" y="51" font-size="11" fill="#475569">Annotated — handlers fire</text>
+  <rect x="460" y="58" width="12" height="12" rx="2" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="478" y="69" font-size="11" fill="#475569">No annotations — skip</text>
+  <rect x="460" y="76" width="12" height="12" rx="2" fill="#f0fdf4" stroke="#22c55e"/>
+  <text x="478" y="87" font-size="11" fill="#475569">Container — recurse into</text>
+
+  <!-- Root steps array -->
+  <text x="30" y="115" font-size="12" fill="#64748b" font-style="italic">steps[]</text>
+
+  <!-- Step 0: block (container, no annotations) -->
+  <rect x="30" y="125" width="180" height="36" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="120" y="148" text-anchor="middle" font-weight="600" fill="#166534">block "setup"</text>
+  <text x="120" y="160" text-anchor="middle" font-size="10" fill="#64748b">annotations: []</text>
+
+  <!-- Step 1: plugin @audit (annotated) -->
+  <rect x="30" y="175" width="180" height="36" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="120" y="198" text-anchor="middle" font-weight="600" fill="#1e40af">plugin "log"</text>
+  <text x="120" y="210" text-anchor="middle" font-size="10" fill="#3b82f6">@audit(PII)</text>
+
+  <!-- Step 2: try-catch (container, no annotations) -->
+  <rect x="30" y="225" width="180" height="36" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="120" y="248" text-anchor="middle" font-weight="600" fill="#166534">try-catch-finally</text>
+  <text x="120" y="260" text-anchor="middle" font-size="10" fill="#64748b">annotations: []</text>
+
+  <!-- Block children -->
+  <line x1="210" y1="143" x2="260" y2="143" stroke="#22c55e" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+  <text x="235" y="136" font-size="10" fill="#22c55e" text-anchor="middle">recurse</text>
+
+  <!-- Block child: plugin (no annotation) -->
+  <rect x="268" y="125" width="160" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="348" y="148" text-anchor="middle" fill="#475569">plugin "init"</text>
+  <text x="348" y="160" text-anchor="middle" font-size="10" fill="#94a3b8">annotations: []</text>
+
+  <!-- Handler dispatch callout for step 1 -->
+  <line x1="210" y1="193" x2="260" y2="193" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowhead-blue)"/>
+
+  <!-- Handler box -->
+  <rect x="268" y="175" width="160" height="36" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="348" y="193" text-anchor="middle" font-size="12" fill="#1e40af">∀ handler(step, ctx)</text>
+  <text x="348" y="206" text-anchor="middle" font-size="10" fill="#3b82f6">AnnotationContext</text>
+
+  <!-- Try-catch children arrows -->
+  <line x1="210" y1="237" x2="260" y2="310" stroke="#22c55e" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+  <text x="220" y="275" font-size="10" fill="#22c55e">trySteps</text>
+
+  <line x1="210" y1="250" x2="260" y2="380" stroke="#22c55e" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+  <text x="218" y="330" font-size="10" fill="#22c55e">catchSteps</text>
+
+  <!-- Try child: plugin @retry (annotated) -->
+  <rect x="268" y="292" width="160" height="36" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="348" y="315" text-anchor="middle" font-weight="600" fill="#1e40af">plugin "api-call"</text>
+  <text x="348" y="327" text-anchor="middle" font-size="10" fill="#3b82f6">@retry(3)</text>
+
+  <!-- Handler dispatch for try child -->
+  <line x1="428" y1="310" x2="478" y2="310" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowhead-blue)"/>
+  <rect x="486" y="292" width="160" height="36" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="566" y="310" text-anchor="middle" font-size="12" fill="#1e40af">∀ handler(step, ctx)</text>
+  <text x="566" y="323" text-anchor="middle" font-size="10" fill="#3b82f6">AnnotationContext</text>
+
+  <!-- Catch child: plugin (no annotations) -->
+  <rect x="268" y="362" width="160" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="348" y="385" text-anchor="middle" fill="#475569">plugin "fallback"</text>
+  <text x="348" y="397" text-anchor="middle" font-size="10" fill="#94a3b8">annotations: []</text>
+
+  <!-- Context box -->
+  <rect x="30" y="420" width="620" height="80" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1"/>
+  <text x="50" y="442" font-weight="bold" font-size="12" fill="#854d0e">AnnotationContext — threaded unchanged to every handler call</text>
+  <text x="50" y="462" font-size="12" fill="#713f12">documentType: "playbook"</text>
+  <text x="50" y="480" font-size="12" fill="#713f12">metadata: { name: "onboarding-flow" }</text>
+  <text x="380" y="462" font-size="11" fill="#a16207">Callers set this once before traversal.</text>
+  <text x="380" y="480" font-size="11" fill="#a16207">Handlers read it — same context at every depth.</text>
+</svg>

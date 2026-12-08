@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="440" rx="8" fill="#fafbfc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Template Match Dispatch — Layer Architecture</text>
+
+  <!-- Layer 1: YAML -->
+  <rect x="40" y="50" width="640" height="55" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="60" y="72" font-weight="600" fill="#1e40af">YAML Input</text>
+  <text x="60" y="90" fill="#334155" font-size="11">match: { namespace: "greetings", input: "${var.text}", on: { greet: [...] } }</text>
+
+  <!-- Arrow -->
+  <line x1="360" y1="105" x2="360" y2="125" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: Walker -->
+  <rect x="40" y="125" width="640" height="55" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="60" y="147" font-weight="600" fill="#92400e">Walker</text>
+  <text x="60" y="165" fill="#334155" font-size="11">Detects "namespace" key → structuralType = "match-template" → produces TemplateMatchSpec</text>
+
+  <!-- Arrow -->
+  <line x1="360" y1="180" x2="360" y2="200" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: Evaluator -->
+  <rect x="40" y="200" width="640" height="70" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="60" y="222" font-weight="600" fill="#166534">StructuralEvaluator</text>
+  <text x="60" y="240" fill="#334155" font-size="11">evaluateTemplateMatch(spec, ctx) → resolves input → calls registry.match()</text>
+  <text x="60" y="256" fill="#334155" font-size="11">Pushes scoped variables: ${templateName.field}, ${_tmatch.namespace}, ${_tmatch.score}</text>
+
+  <!-- Arrow to Registry -->
+  <line x1="500" y1="270" x2="500" y2="295" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="510" y="288" fill="#64748b" font-size="10">match(ns, input)</text>
+
+  <!-- Arrow to Handlers -->
+  <line x1="200" y1="270" x2="200" y2="295" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="210" y="288" fill="#64748b" font-size="10">dispatch handler</text>
+
+  <!-- Layer 4: Split -->
+  <!-- Registry -->
+  <rect x="380" y="295" width="300" height="60" rx="6" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="400" y="317" font-weight="600" fill="#6b21a8">InMemoryTemplateRegistry</text>
+  <text x="400" y="335" fill="#334155" font-size="11">Compiled patterns → regex match → Matched | Unmatched</text>
+
+  <!-- Handlers -->
+  <rect x="40" y="295" width="300" height="60" rx="6" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="60" y="317" font-weight="600" fill="#9d174d">Handler Steps</text>
+  <text x="60" y="335" fill="#334155" font-size="11">greet: [assertThat...] | unmatched: [log...]</text>
+
+  <!-- Layer 5: Compiler -->
+  <rect x="380" y="370" width="300" height="55" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+  <text x="400" y="392" font-weight="600" fill="#9a3412">RegexTemplateCompiler</text>
+  <text x="400" y="410" fill="#334155" font-size="11">"hello ${name}" → /^hello (?&lt;name&gt;.+)$/ + constraints</text>
+
+  <!-- Arrow from Registry to Compiler -->
+  <line x1="530" y1="355" x2="530" y2="370" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="540" y="367" fill="#64748b" font-size="10">compile on register</text>
+</svg>
