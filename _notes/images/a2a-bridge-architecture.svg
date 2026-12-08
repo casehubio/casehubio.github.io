@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="420" fill="#f8fafc" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">A2A v1.0 Agent Card Bridge — Architecture</text>
+
+  <!-- Left: AgentDescriptor -->
+  <rect x="30" y="60" width="200" height="300" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="130" y="82" text-anchor="middle" font-weight="600" fill="#1e40af" font-size="12">AgentDescriptor</text>
+  <text x="130" y="82" text-anchor="middle" font-weight="600" fill="#1e40af" font-size="12">AgentDescriptor</text>
+  <line x1="50" y1="90" x2="210" y2="90" stroke="#93c5fd" stroke-width="0.5"/>
+  <text x="45" y="110" fill="#334155" font-size="11">name, slot, archetype</text>
+  <text x="45" y="128" fill="#334155" font-size="11">disposition (5 axes)</text>
+  <text x="45" y="146" fill="#334155" font-size="11">dispositionProfile (JPAF)</text>
+  <text x="45" y="164" fill="#334155" font-size="11">capabilities (routing signals)</text>
+  <text x="45" y="182" fill="#334155" font-size="11">goals, constraints</text>
+  <text x="45" y="200" fill="#334155" font-size="11">archetype + adjectives</text>
+  <text x="45" y="218" fill="#334155" font-size="11">frameworks index</text>
+  <text x="45" y="236" fill="#334155" font-size="11">briefing</text>
+  <text x="45" y="254" fill="#334155" font-size="11">providerConfigs</text>
+
+  <!-- Bottom left: A2AServerConfig -->
+  <rect x="30" y="380" width="200" height="30" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="130" y="400" text-anchor="middle" font-weight="500" fill="#92400e" font-size="11">A2AServerConfig (runtime)</text>
+
+  <!-- Center: A2ACardEmitter -->
+  <rect x="280" y="130" width="160" height="160" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="360" y="155" text-anchor="middle" font-weight="600" fill="#166534" font-size="12">A2ACardEmitter</text>
+  <line x1="295" y1="163" x2="425" y2="163" stroke="#86efac" stroke-width="0.5"/>
+  <text x="295" y="182" fill="#334155" font-size="10">1. synthesize description</text>
+  <text x="295" y="197" fill="#334155" font-size="10">2. map caps → skills</text>
+  <text x="295" y="212" fill="#334155" font-size="10">3. derive tags</text>
+  <text x="295" y="227" fill="#334155" font-size="10">4. build extension</text>
+  <text x="295" y="242" fill="#334155" font-size="10">5. aggregate MIME</text>
+  <text x="295" y="257" fill="#334155" font-size="10">6. sign</text>
+
+  <!-- Pipeline delegate -->
+  <rect x="285" y="310" width="150" height="26" rx="4" fill="#faf5ff" stroke="#c084fc" stroke-width="1"/>
+  <text x="360" y="328" text-anchor="middle" font-size="10" fill="#6b21a8">EidosRenderPipeline</text>
+  <line x1="360" y1="290" x2="360" y2="310" stroke="#c084fc" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="365" y="302" fill="#6b21a8" font-size="9">delegates</text>
+
+  <!-- Signing -->
+  <rect x="285" y="350" width="150" height="26" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="360" y="368" text-anchor="middle" font-size="10" fill="#991b1b">DocumentSigningService</text>
+
+  <!-- Right: A2A Agent Card -->
+  <rect x="490" y="60" width="200" height="300" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="590" y="82" text-anchor="middle" font-weight="600" fill="#c2410c" font-size="12">A2A v1.0 Agent Card</text>
+  <line x1="510" y1="90" x2="670" y2="90" stroke="#fdba74" stroke-width="0.5"/>
+
+  <!-- Standard fields -->
+  <text x="505" y="110" fill="#0f172a" font-size="11" font-weight="500">Standard fields</text>
+  <text x="510" y="128" fill="#334155" font-size="10">name, description, version</text>
+  <text x="510" y="143" fill="#334155" font-size="10">supportedInterfaces</text>
+  <text x="510" y="158" fill="#334155" font-size="10">capabilities (protocol flags)</text>
+  <text x="510" y="173" fill="#334155" font-size="10">skills (from capabilities)</text>
+  <text x="510" y="188" fill="#334155" font-size="10">defaultInput/OutputModes</text>
+  <text x="510" y="203" fill="#334155" font-size="10">signatures (JWS)</text>
+
+  <!-- Extension block -->
+  <rect x="505" y="215" width="175" height="135" rx="4" fill="#fefce8" stroke="#fde047" stroke-width="1"/>
+  <text x="510" y="232" fill="#854d0e" font-size="10" font-weight="600">casehub-eidos extension</text>
+  <text x="515" y="248" fill="#334155" font-size="9">schemaVersion: "1.0"</text>
+  <text x="515" y="262" fill="#334155" font-size="9">disposition (full axes)</text>
+  <text x="515" y="276" fill="#334155" font-size="9">dispositionProfile (JPAF/MBTI)</text>
+  <text x="515" y="290" fill="#334155" font-size="9">archetype + frameworks</text>
+  <text x="515" y="304" fill="#334155" font-size="9">goals, constraints</text>
+  <text x="515" y="318" fill="#334155" font-size="9">routingSignals (per-skill)</text>
+  <text x="515" y="332" fill="#334155" font-size="9">slot, avatar, providerConfigs</text>
+
+  <!-- Arrows -->
+  <line x1="230" y1="210" x2="278" y2="210" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="130" y1="362" x2="130" y2="395" stroke="#f59e0b" stroke-width="1"/>
+  <line x1="130" y1="395" x2="278" y2="250" stroke="#475569" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <line x1="440" y1="210" x2="488" y2="210" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Labels on arrows -->
+  <text x="250" y="202" fill="#475569" font-size="9">identity</text>
+  <text x="456" y="202" fill="#475569" font-size="9">card</text>
+
+  <!-- Footer -->
+  <text x="360" y="412" text-anchor="middle" fill="#94a3b8" font-size="10">Rich internal identity → Spec-compliant external card + eidos extensions</text>
+</svg>
