@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#1e293b">Belief Entrenchment — Decay Resistance Over Revision Cycles</text>
+
+  <!-- Axes -->
+  <line x1="80" y1="350" x2="680" y2="350" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="80" y1="350" x2="80" y2="60" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+  <!-- Y axis label -->
+  <text x="30" y="200" text-anchor="middle" font-size="12" fill="#64748b" transform="rotate(-90, 30, 200)">Effective Decay (fraction of base)</text>
+
+  <!-- X axis label -->
+  <text x="380" y="385" text-anchor="middle" font-size="12" fill="#64748b">Revision Count</text>
+
+  <!-- Y axis ticks -->
+  <text x="70" y="354" text-anchor="end" font-size="11" fill="#64748b">0%</text>
+  <text x="70" y="64" text-anchor="end" font-size="11" fill="#64748b">100%</text>
+  <text x="70" y="209" text-anchor="end" font-size="11" fill="#64748b">50%</text>
+  <line x1="78" y1="205" x2="82" y2="205" stroke="#475569" stroke-width="1"/>
+
+  <!-- X axis ticks -->
+  <text x="80" y="368" text-anchor="middle" font-size="11" fill="#64748b">0</text>
+  <text x="200" y="368" text-anchor="middle" font-size="11" fill="#64748b">2</text>
+  <text x="320" y="368" text-anchor="middle" font-size="11" fill="#64748b">4</text>
+  <text x="440" y="368" text-anchor="middle" font-size="11" fill="#64748b">6</text>
+  <text x="560" y="368" text-anchor="middle" font-size="11" fill="#64748b">8</text>
+  <text x="660" y="368" text-anchor="middle" font-size="11" fill="#64748b">10</text>
+
+  <!-- Grid lines -->
+  <line x1="80" y1="205" x2="660" y2="205" stroke="#e2e8f0" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+  <!-- Flexible agent (r=0.1) — stays high -->
+  <polyline points="80,64 140,100 200,126 260,145 320,160 380,172 440,181 500,189 560,195 620,200 660,204"
+            fill="none" stroke="#22c55e" stroke-width="2.5"/>
+  <text x="665" y="204" font-size="11" fill="#22c55e" font-weight="500">r = 0.1 (flexible)</text>
+
+  <!-- Neutral agent (r=0.3) — moderate curve -->
+  <polyline points="80,64 140,138 200,175 260,197 320,211 380,221 440,229 500,234 560,239 620,243 660,246"
+            fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+  <text x="665" y="246" font-size="11" fill="#3b82f6" font-weight="500">r = 0.3 (neutral)</text>
+
+  <!-- Rigid agent (r=0.6) — drops fast -->
+  <polyline points="80,64 140,183 200,228 260,251 320,265 380,274 440,281 500,286 560,290 620,293 660,296"
+            fill="none" stroke="#ef4444" stroke-width="2.5"/>
+  <text x="665" y="296" font-size="11" fill="#ef4444" font-weight="500">r = 0.6 (rigid)</text>
+
+  <!-- Annotation -->
+  <text x="360" y="52" text-anchor="middle" font-size="11" fill="#94a3b8" font-style="italic">1 / (1 + revisionCount × resistanceFactor)</text>
+</svg>
