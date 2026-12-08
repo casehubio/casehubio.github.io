@@ -1,9 +1,11 @@
----layout: post
-
+---
 title: "Panels Leave Home"
 date: 2026-08-03
 sequence: 31
 tags: [extraction, blocks-ui, lit, components]
+entry_type: note
+subtype: diary
+projects: [casehubio/drafthouse]
 ---
 
 Extracted all 9 DraftHouse Lit panels into `@casehubio/agency-ui-document-workbench` —

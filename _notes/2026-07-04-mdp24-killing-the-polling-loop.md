@@ -1,11 +1,12 @@
----layout: post
-
+---
 title: "Killing the Polling Loop"
 date: 2026-07-04
 sequence: 24
 author: mdp
 projects: [casehub-drafthouse]
 tags: [websocket, pages, real-time, architecture]
+entry_type: note
+subtype: diary
 ---
 
 # Killing the Polling Loop
