@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <style>
+      .layer { rx: 8; ry: 8; stroke-width: 2; }
+      .label { font-size: 14px; font-weight: 600; fill: #1a1a2e; }
+      .detail { font-size: 11px; fill: #4a4a6a; }
+      .arrow { stroke: #6b7280; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+      .bracket { stroke: #9ca3af; stroke-width: 1.5; fill: none; }
+      .bracket-label { font-size: 11px; fill: #6b7280; font-style: italic; }
+      .issue { font-size: 11px; fill: #6366f1; font-weight: 600; }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="340" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1a1a2e">Rollback Test Coverage Layers</text>
+
+  <!-- Layer 1: Structural (goal YAML) -->
+  <rect x="40" y="50" width="600" height="70" class="layer" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="60" y="75" class="label">Structural — Goal YAML</text>
+  <text x="60" y="95" class="detail">Step names, ordering, asymmetry, cascade invalidation</text>
+  <text x="60" y="110" class="issue">#257-#260  CredentialChangeDimension  GracefulMigrationDimension</text>
+
+  <!-- Layer 2: Idempotency -->
+  <rect x="40" y="135" width="600" height="70" class="layer" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="60" y="160" class="label">Idempotency — Deprovision Contract</text>
+  <text x="60" y="180" class="detail">21 goals x 2 dimensions: deprovision twice, deprovision on absent</text>
+  <text x="60" y="195" class="issue">#261  DeploymentRollbackIdempotencyTest (all 4 domains)</text>
+
+  <!-- Layer 3: Resilience (THIS WORK) -->
+  <rect x="40" y="220" width="600" height="85" class="layer" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+  <text x="60" y="245" class="label">Resilience — Failure Modes</text>
+  <text x="60" y="265" class="detail">Partial failure, concurrent safety, state consistency, spec hash lifecycle</text>
+  <text x="60" y="280" class="detail">FailableNodeProvisioner failure injection + concurrent budget verification</text>
+  <text x="60" y="295" class="issue">#266  DeploymentRollbackResilienceTest  FailableNodeProvisionerTest</text>
+  <text x="570" y="245" font-size="22" fill="#f59e0b">NEW</text>
+
+  <!-- Layer 4: Runtime (desiredstate) -->
+  <rect x="40" y="320" width="600" height="80" class="layer" fill="#f3e8ff" stroke="#a855f7"/>
+  <text x="60" y="345" class="label">Runtime — desiredstate internals</text>
+  <text x="60" y="365" class="detail">Retry/backoff, crash recovery, provision-vs-rollback fencing, CloudEvents</text>
+  <text x="60" y="380" class="detail">NodeStepExecutor, RollbackCheckpoint, ReconciliationLoop lock</text>
+  <text x="60" y="395" class="issue">desiredstate #286-#292  (tested in desiredstate module, trusted by ops)</text>
+
+  <!-- Right-side bracket: "ops tests" -->
+  <path d="M 655 55 C 670 55, 670 300, 655 300" class="bracket"/>
+  <line x1="655" y1="55" x2="660" y2="55" class="bracket" />
+  <line x1="655" y1="300" x2="660" y2="300" class="bracket" />
+  <text x="665" y="182" class="bracket-label" transform="rotate(90, 665, 182)">ops module tests</text>
+
+  <!-- Right-side bracket: "desiredstate tests" -->
+  <path d="M 655 325 C 670 325, 670 395, 655 395" class="bracket"/>
+  <line x1="655" y1="325" x2="660" y2="325" class="bracket" />
+  <line x1="655" y1="395" x2="660" y2="395" class="bracket" />
+  <text x="665" y="365" class="bracket-label" transform="rotate(90, 665, 365)">desiredstate</text>
+</svg>
