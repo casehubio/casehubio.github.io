@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <!-- Before -->
+  <text x="200" y="24" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a2e">Before: shared state</text>
+  <rect x="40" y="40" width="320" height="340" rx="8" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="200" y="65" font-size="12" font-weight="600" fill="#495057" text-anchor="middle">MultiSwarmTopology</text>
+
+  <!-- Shared fields -->
+  <rect x="60" y="80" width="280" height="120" rx="4" fill="#fff3cd" stroke="#ffc107"/>
+  <text x="200" y="100" font-size="11" font-weight="600" fill="#856404" text-anchor="middle">Per-case state (shared!)</text>
+  <text x="70" y="118" font-size="10" fill="#664d03">beliefSet, latestProgress</text>
+  <text x="70" y="132" font-size="10" fill="#664d03">completedMembers, resourceClaims</text>
+  <text x="70" y="146" font-size="10" fill="#664d03">pendingNotifications, pendingConflicts</text>
+  <text x="70" y="160" font-size="10" fill="#664d03">relevanceScorers, escalationGates</text>
+  <text x="70" y="178" font-size="10" fill="#664d03">+ all processing methods</text>
+
+  <!-- Thin runtimes -->
+  <rect x="60" y="215" width="130" height="55" rx="4" fill="#d4edda" stroke="#28a745"/>
+  <text x="125" y="237" font-size="10" font-weight="600" fill="#155724" text-anchor="middle">Runtime A</text>
+  <text x="125" y="252" font-size="9" fill="#155724" text-anchor="middle">plan + delegate</text>
+
+  <rect x="210" y="215" width="130" height="55" rx="4" fill="#d4edda" stroke="#28a745"/>
+  <text x="275" y="237" font-size="10" font-weight="600" fill="#155724" text-anchor="middle">Runtime B</text>
+  <text x="275" y="252" font-size="9" fill="#155724" text-anchor="middle">plan + delegate</text>
+
+  <!-- Arrows showing both runtimes point to same state -->
+  <line x1="125" y1="215" x2="200" y2="200" stroke="#dc3545" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <line x1="275" y1="215" x2="200" y2="200" stroke="#dc3545" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <text x="200" y="310" font-size="11" fill="#dc3545" text-anchor="middle" font-weight="600">⚠ Both runtimes share state</text>
+
+  <!-- After -->
+  <text x="600" y="24" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a2e">After: isolated runtimes</text>
+  <rect x="440" y="40" width="320" height="340" rx="8" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="600" y="65" font-size="12" font-weight="600" fill="#495057" text-anchor="middle">MultiSwarmTopology (stateless factory)</text>
+
+  <!-- Shared config only -->
+  <rect x="460" y="80" width="280" height="50" rx="4" fill="#e8f4fd" stroke="#0d6efd"/>
+  <text x="600" y="100" font-size="10" font-weight="600" fill="#084298" text-anchor="middle">Shared config: registry, bus, factories</text>
+  <text x="600" y="115" font-size="10" fill="#084298" text-anchor="middle">scorers, gates (filtered by caseId)</text>
+
+  <!-- Independent runtimes -->
+  <rect x="460" y="145" width="130" height="110" rx="4" fill="#d4edda" stroke="#28a745"/>
+  <text x="525" y="165" font-size="10" font-weight="600" fill="#155724" text-anchor="middle">Runtime A</text>
+  <text x="470" y="183" font-size="9" fill="#155724">beliefSet</text>
+  <text x="470" y="195" font-size="9" fill="#155724">latestProgress</text>
+  <text x="470" y="207" font-size="9" fill="#155724">completedMembers</text>
+  <text x="470" y="219" font-size="9" fill="#155724">pendingNotifications</text>
+  <text x="470" y="231" font-size="9" fill="#155724">+ processing methods</text>
+
+  <rect x="610" y="145" width="130" height="110" rx="4" fill="#d1ecf1" stroke="#0dcaf0"/>
+  <text x="675" y="165" font-size="10" font-weight="600" fill="#0a4b5e" text-anchor="middle">Runtime B</text>
+  <text x="620" y="183" font-size="9" fill="#0a4b5e">beliefSet</text>
+  <text x="620" y="195" font-size="9" fill="#0a4b5e">latestProgress</text>
+  <text x="620" y="207" font-size="9" fill="#0a4b5e">completedMembers</text>
+  <text x="620" y="219" font-size="9" fill="#0a4b5e">pendingNotifications</text>
+  <text x="620" y="231" font-size="9" fill="#0a4b5e">+ processing methods</text>
+
+  <text x="600" y="310" font-size="11" fill="#28a745" text-anchor="middle" font-weight="600">✓ Independent per-case state</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowRed" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#dc3545"/>
+    </marker>
+  </defs>
+</svg>
