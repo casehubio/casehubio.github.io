@@ -1,6 +1,3 @@
----
-layout: null
----
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1449,9 +1446,10 @@ function renderFlakyPanel(data) {
 // ── Render stats + charts + history (unchanged logic) ─────────────
 function renderStats(hist){
   const el=document.getElementById('stats');if(!hist?.length){el.innerHTML='';return;}
-  const completed=hist.filter(h=>h.conclusion==='success'||h.conclusion==='failure');
-  const n=completed.length,passed=completed.filter(h=>h.conclusion==='success').length;
-  const cancelled=hist.filter(h=>h.conclusion==='cancelled').length;
+  hist.forEach(h=>{if(!h._effective)h._effective=effectiveConclusion(h);});
+  const completed=hist.filter(h=>h._effective==='success'||h._effective==='failure');
+  const n=completed.length,passed=completed.filter(h=>h._effective==='success').length;
+  const cancelled=hist.filter(h=>h._effective==='cancelled').length;
   const rate=n?Math.round(passed/n*100):0,rc=rate>=80?'green':rate>=50?'yellow':'red';
   const avg=s=>n?Math.round(completed.reduce((a,h)=>a+(h[s]||0),0)/n):0;
   el.innerHTML=`
@@ -1468,7 +1466,8 @@ function renderCharts(hist){
   const el=document.getElementById('charts');
   if(!hist||hist.length<2){el.innerHTML='';destroyCharts();return;}
   destroyCharts();
-  const runs=hist.filter(h=>h.conclusion==='success'||h.conclusion==='failure').slice(0,50).reverse();
+  hist.forEach(h=>{if(!h._effective)h._effective=effectiveConclusion(h);});
+  const runs=hist.filter(h=>h._effective==='success'||h._effective==='failure').slice(0,50).reverse();
   if(runs.length<2){el.innerHTML='';return;}
 
   el.innerHTML=
@@ -1483,7 +1482,7 @@ function renderCharts(hist){
     color:'#3b82f6',
     yFormat:v=>v+'m',
     tooltipFormat:v=>v+' min',
-    dotColorFn:(r)=>r.conclusion==='success'?'#22c55e':'#ef4444'
+    dotColorFn:(r)=>(r._effective||effectiveConclusion(r))==='success'?'#22c55e':'#ef4444'
   });
 
   createChart(document.getElementById('ch-tests'),runs,{
@@ -1533,10 +1532,17 @@ function renderCharts(hist){
   });
 }
 
+function effectiveConclusion(build){
+  if(!build)return'unknown';
+  if(build.phases&&build.phases.length>0&&build.phases.some(p=>p.status==='failure'))return'failure';
+  return build.conclusion||'unknown';
+}
+
 function renderHistory(hist){
   const el=document.getElementById('history');
   if(!hist?.length){el.innerHTML='<div class="no-data">No build history</div>';return;}
-  const firstGreenIdx=hist.findIndex(h=>h.conclusion==='success');
+  hist.forEach(h=>{h._effective=effectiveConclusion(h);});
+  const firstGreenIdx=hist.findIndex(h=>h._effective==='success');
   // Pin the latest green build at the top
   window._orderedHistory=[...hist.slice(0,30)];
   if(firstGreenIdx>0&&firstGreenIdx<30){const green=window._orderedHistory.splice(firstGreenIdx,1)[0];window._orderedHistory.unshift(green);}
@@ -1547,7 +1553,7 @@ function renderHistory(hist){
     const isLastGreen=firstGreenIdx>=0&&h.run_id===hist[firstGreenIdx].run_id;
     return`<div class="history-item${isLastGreen?' last-green':''}">`+
       `<div class="history-summary" onclick="toggleHist(${i})">`+
-      `<span class="hdot ${h.conclusion}"></span>`+
+      `<span class="hdot ${h._effective}"></span>`+
       (isLastGreen?`<span class="last-green-tag">latest green</span>`:'')+
       `<span>Run #${h.run_id||'?'}</span>`+
       `<span style="color:var(--muted)">${h.commit||''}</span>`+
