@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#1e293b">Inception Review Pipeline</text>
+
+  <!-- Engram input -->
+  <rect x="20" y="55" width="140" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="90" y="80" text-anchor="middle" font-size="13" fill="#334155">engram.json</text>
+
+  <!-- Arrow to import -->
+  <line x1="160" y1="75" x2="200" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Import box -->
+  <rect x="205" y="55" width="180" height="40" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="295" y="80" text-anchor="middle" font-size="13" fill="#1e40af">InceptionPipeline.incept()</text>
+
+  <!-- Arrow to stores -->
+  <line x1="385" y1="75" x2="425" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stores box -->
+  <rect x="430" y="50" width="270" height="50" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="565" y="72" text-anchor="middle" font-size="12" fill="#166534">MindMap + Memory + CAPS</text>
+  <text x="565" y="88" text-anchor="middle" font-size="11" fill="#166534">(in-memory, disposable)</text>
+
+  <!-- Arrow down to dimensions -->
+  <line x1="565" y1="100" x2="565" y2="130" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Dimension review section -->
+  <rect x="30" y="135" width="660" height="160" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5" fill-opacity="0.3"/>
+  <text x="50" y="158" font-size="14" font-weight="600" fill="#854d0e">Dimensional Review</text>
+
+  <!-- 8 dimension boxes -->
+  <rect x="50" y="170" width="130" height="28" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="115" y="189" text-anchor="middle" font-size="10" fill="#92400e">Graph Structure</text>
+
+  <rect x="195" y="170" width="130" height="28" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="260" y="189" text-anchor="middle" font-size="10" fill="#92400e">Entity Richness</text>
+
+  <rect x="340" y="170" width="130" height="28" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="405" y="189" text-anchor="middle" font-size="10" fill="#92400e">Memory Coverage</text>
+
+  <rect x="485" y="170" width="130" height="28" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="550" y="189" text-anchor="middle" font-size="10" fill="#92400e">CAPS Coherence</text>
+
+  <rect x="50" y="208" width="130" height="28" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="115" y="227" text-anchor="middle" font-size="10" fill="#92400e">Affect Trajectory</text>
+
+  <rect x="195" y="208" width="130" height="28" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="260" y="227" text-anchor="middle" font-size="10" fill="#92400e">Goal Structure</text>
+
+  <rect x="340" y="208" width="130" height="28" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="405" y="227" text-anchor="middle" font-size="10" fill="#92400e">Relationship Web</text>
+
+  <rect x="485" y="208" width="130" height="28" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="550" y="227" text-anchor="middle" font-size="10" fill="#92400e">Temporal Coherence</text>
+
+  <!-- Cross-cutting -->
+  <rect x="195" y="250" width="330" height="28" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+  <text x="360" y="269" text-anchor="middle" font-size="11" font-weight="500" fill="#78350f">Cross-Cutting: CAPS↔Affect · Goals↔Personality · Memory↔Graph</text>
+
+  <!-- Arrow down to gate -->
+  <line x1="360" y1="295" x2="360" y2="325" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Quality gate -->
+  <polygon points="360,330 440,365 360,400 280,365" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="1.5"/>
+  <text x="360" y="362" text-anchor="middle" font-size="12" font-weight="600" fill="#0369a1">Gate</text>
+  <text x="360" y="378" text-anchor="middle" font-size="10" fill="#0369a1">Pass?</text>
+
+  <!-- Pass arrow -->
+  <line x1="440" y1="365" x2="520" y2="365" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="480" y="358" text-anchor="middle" font-size="11" fill="#16a34a">YES</text>
+
+  <!-- Connectome output -->
+  <rect x="525" y="345" width="170" height="40" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="610" y="363" text-anchor="middle" font-size="12" fill="#166534">connectome-0.json</text>
+  <text x="610" y="378" text-anchor="middle" font-size="10" fill="#166534">+ improved engram</text>
+
+  <!-- Fail arrow -->
+  <line x1="360" y1="400" x2="360" y2="430" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="380" y="420" font-size="11" fill="#dc2626">NO</text>
+
+  <!-- Improvement pass -->
+  <rect x="230" y="435" width="260" height="40" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="360" y="455" text-anchor="middle" font-size="12" fill="#991b1b">Improvement Pass (LLM)</text>
+  <text x="360" y="470" text-anchor="middle" font-size="10" fill="#991b1b">findings → engram patches</text>
+
+  <!-- Loop arrow back to import -->
+  <path d="M230,455 L40,455 L40,75 L200,75" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrow-red)"/>
+  <text x="40" y="275" font-size="10" fill="#dc2626" transform="rotate(-90, 40, 275)">max 2 iterations</text>
+</svg>
