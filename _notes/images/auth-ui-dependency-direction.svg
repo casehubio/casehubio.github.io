@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, sans-serif">
+  <style>
+    .box { rx: 8; ry: 8; stroke-width: 1.5; }
+    .label { font-size: 13px; font-weight: 600; fill: #cdd6f4; }
+    .sublabel { font-size: 10px; fill: #a6adc8; }
+    .arrow { stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    .arrow-blocked { stroke: #f38ba8; stroke-dasharray: 6,3; }
+    .arrow-ok { stroke: #a6e3a1; }
+    .arrow-dep { stroke: #89b4fa; }
+    .cross { font-size: 18px; fill: #f38ba8; font-weight: 700; }
+    .check { font-size: 18px; fill: #a6e3a1; font-weight: 700; }
+    .heading { font-size: 15px; font-weight: 700; fill: #cdd6f4; }
+    .dim { opacity: 0.5; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#89b4fa"/>
+    </marker>
+    <marker id="arrowhead-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#f38ba8"/>
+    </marker>
+    <marker id="arrowhead-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#a6e3a1"/>
+    </marker>
+  </defs>
+
+  <!-- Before -->
+  <text x="180" y="24" text-anchor="middle" class="heading">Before</text>
+
+  <rect x="30" y="40" width="120" height="44" class="box" fill="#313244" stroke="#585b70"/>
+  <text x="90" y="58" text-anchor="middle" class="label">platform</text>
+  <text x="90" y="72" text-anchor="middle" class="sublabel">auth SPIs + REST</text>
+
+  <rect x="30" y="110" width="120" height="44" class="box" fill="#313244" stroke="#585b70"/>
+  <text x="90" y="128" text-anchor="middle" class="label">pages</text>
+  <text x="90" y="142" text-anchor="middle" class="sublabel">UI runtime</text>
+
+  <rect x="200" y="110" width="120" height="44" class="box" fill="#313244" stroke="#585b70"/>
+  <text x="260" y="128" text-anchor="middle" class="label">connectors</text>
+  <text x="260" y="142" text-anchor="middle" class="sublabel">MCP server</text>
+
+  <rect x="115" y="190" width="120" height="44" class="box" fill="#45475a" stroke="#f38ba8"/>
+  <text x="175" y="208" text-anchor="middle" class="label">mosaic</text>
+  <text x="175" y="222" text-anchor="middle" class="sublabel">auth UI here ✗</text>
+
+  <!-- arrows before -->
+  <path d="M 90 84 L 90 108" class="arrow arrow-dep" marker-end="url(#arrowhead)"/>
+  <path d="M 150 132 L 198 132" class="arrow arrow-dep" marker-end="url(#arrowhead)"/>
+  <path d="M 260 154 L 220 188" class="arrow arrow-blocked" stroke-dasharray="6,3" marker-end="url(#arrowhead-red)"/>
+  <text x="280" y="178" class="cross">✗</text>
+  <text x="296" y="178" class="sublabel" fill="#f38ba8">can't depend</text>
+
+  <!-- After -->
+  <text x="540" y="24" text-anchor="middle" class="heading">After</text>
+
+  <rect x="390" y="40" width="120" height="44" class="box" fill="#313244" stroke="#585b70"/>
+  <text x="450" y="58" text-anchor="middle" class="label">platform</text>
+  <text x="450" y="72" text-anchor="middle" class="sublabel">auth SPIs + REST</text>
+
+  <rect x="390" y="110" width="150" height="44" class="box" fill="#313244" stroke="#a6e3a1"/>
+  <text x="465" y="128" text-anchor="middle" class="label">pages + pages-auth</text>
+  <text x="465" y="142" text-anchor="middle" class="sublabel">UI runtime + auth UI ✓</text>
+
+  <rect x="570" y="110" width="120" height="44" class="box" fill="#313244" stroke="#585b70"/>
+  <text x="630" y="128" text-anchor="middle" class="label">connectors</text>
+  <text x="630" y="142" text-anchor="middle" class="sublabel">MCP server</text>
+
+  <rect x="480" y="190" width="120" height="44" class="box dim" fill="#313244" stroke="#585b70"/>
+  <text x="540" y="208" text-anchor="middle" class="label dim">mosaic</text>
+  <text x="540" y="222" text-anchor="middle" class="sublabel dim">auth UI removed</text>
+
+  <!-- arrows after -->
+  <path d="M 450 84 L 450 108" class="arrow arrow-dep" marker-end="url(#arrowhead)"/>
+  <path d="M 540 132 L 568 132" class="arrow arrow-dep" marker-end="url(#arrowhead)"/>
+  <path d="M 630 154 L 630 180 L 545 180 L 510 154" class="arrow arrow-ok" marker-end="url(#arrowhead-green)"/>
+  <text x="648" y="178" class="check">✓</text>
+
+  <!-- Divider -->
+  <line x1="360" y1="10" x2="360" y2="260" stroke="#45475a" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- Caption -->
+  <text x="360" y="290" text-anchor="middle" class="sublabel">Auth UI moves from mosaic (downstream) to pages (upstream),</text>
+  <text x="360" y="306" text-anchor="middle" class="sublabel">unblocking connectors' dependency on auth components.</text>
+</svg>

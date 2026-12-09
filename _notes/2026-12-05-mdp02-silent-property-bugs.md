@@ -54,4 +54,4 @@ The function had been there since navigation resolution was added. It compiled. 
 
 Both bugs share a trait worth watching for: they're at the boundary between two concerns. The timing bug sits between Lit's reactivity and the component's controller lifecycle. The naming bug sits between the type system (which uses `grid`) and a function that was written thinking about the concept (items in a grid) rather than the property name.
 
-Neither bug crashed. Neither was caught by the type checker — `items` isn't on the `Component` interface, but spreading an extra property onto an object literal is perfectly valid TypeScript. The only way to find them was to exercise the exact ordering that triggers the gap. In both cases, that ordering was the natural one a consumer would use.
+Neither bug crashed. Neither was caught by the type checker — `items` isn't on the `Component` interface, but spreading an extra property onto an object literal is perfectly valid TypeScript. The only way to find them was to exercise the exact ordering that triggers the gap. In both cases, that ordering was the natural one a consumer would us

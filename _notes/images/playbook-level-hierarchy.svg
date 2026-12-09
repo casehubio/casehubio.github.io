@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8f9fa"/>
+      <stop offset="100%" stop-color="#e9ecef"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="720" height="420" fill="url(#bg)" rx="8"/>
+
+  <text x="360" y="32" text-anchor="middle" font-size="16" font-weight="600" fill="#212529">Playbook Level Hierarchy — Cumulative Capabilities</text>
+
+  <!-- Level bars — stacked from bottom, each wider than the one above -->
+  <!-- L1: foundational -->
+  <rect x="40" y="340" width="640" height="52" rx="6" fill="#4263eb" opacity="0.15" stroke="#4263eb" stroke-width="1.5"/>
+  <text x="56" y="362" font-size="13" font-weight="600" fill="#364fc7">L1 foundational</text>
+  <text x="56" y="380" font-size="11" fill="#495057">steps · variable-resolution · control-flow</text>
+
+  <!-- L2: basic-patterns -->
+  <rect x="40" y="280" width="540" height="52" rx="6" fill="#7048e8" opacity="0.15" stroke="#7048e8" stroke-width="1.5"/>
+  <text x="56" y="302" font-size="13" font-weight="600" fill="#5f3dc4">L2 basic-patterns</text>
+  <text x="56" y="320" font-size="11" fill="#495057">+ decorators</text>
+
+  <!-- L3: intermediate -->
+  <rect x="40" y="220" width="440" height="52" rx="6" fill="#ae3ec9" opacity="0.15" stroke="#ae3ec9" stroke-width="1.5"/>
+  <text x="56" y="242" font-size="13" font-weight="600" fill="#862e9c">L3 intermediate</text>
+  <text x="56" y="260" font-size="11" fill="#495057">+ concurrency · modules</text>
+
+  <!-- L4: advanced -->
+  <rect x="40" y="160" width="340" height="52" rx="6" fill="#e8590c" opacity="0.15" stroke="#e8590c" stroke-width="1.5"/>
+  <text x="56" y="182" font-size="13" font-weight="600" fill="#d9480f">L4 advanced</text>
+  <text x="56" y="200" font-size="11" fill="#495057">+ orchestration · correlation · state-machine</text>
+
+  <!-- L5: expert -->
+  <rect x="40" y="100" width="240" height="52" rx="6" fill="#c92a2a" opacity="0.15" stroke="#c92a2a" stroke-width="1.5"/>
+  <text x="56" y="122" font-size="13" font-weight="600" fill="#c92a2a">L5 expert</text>
+  <text x="56" y="140" font-size="11" fill="#495057">+ mcp-invoke · graphql-invoke · codegen</text>
+
+  <!-- Annotation: cumulative arrow -->
+  <line x1="700" y1="380" x2="700" y2="110" stroke="#868e96" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#868e96"/>
+    </marker>
+  </defs>
+  <text x="698" y="96" text-anchor="end" font-size="10" fill="#868e96">cumulative</text>
+
+  <!-- Annotation: LevelFilteredCatalog -->
+  <rect x="440" y="56" width="260" height="40" rx="4" fill="#fff3bf" stroke="#fab005" stroke-width="1"/>
+  <text x="570" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#e67700">LevelFilteredCatalog</text>
+  <text x="570" y="86" text-anchor="middle" font-size="10" fill="#862e9c">wraps Catalog, filters by level.capabilities</text>
+</svg>
