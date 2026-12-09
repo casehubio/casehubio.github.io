@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#1e293b">IntentNormaliser Learning Loop</text>
+
+  <!-- Caller box -->
+  <rect x="20" y="60" width="120" height="50" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="80" y="90" text-anchor="middle" font-size="13" fill="#334155">Caller</text>
+
+  <!-- IntentNormaliser box -->
+  <rect x="200" y="60" width="180" height="50" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="290" y="82" text-anchor="middle" font-size="12" font-weight="500" fill="#0c4a6e">IntentNormaliser</text>
+  <text x="290" y="97" text-anchor="middle" font-size="10" fill="#475569">resolve(text, namespace)</text>
+
+  <!-- AutoPromoting decorator -->
+  <rect x="195" y="55" width="190" height="60" rx="8" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="390" y="52" font-size="10" fill="#7c3aed">@Decorator</text>
+  <text x="390" y="64" font-size="9" fill="#6d28d9">AutoPromoting</text>
+
+  <!-- Template Registry -->
+  <rect x="440" y="60" width="160" height="50" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="520" y="82" text-anchor="middle" font-size="12" font-weight="500" fill="#78350f">TemplateRegistry</text>
+  <text x="520" y="97" text-anchor="middle" font-size="10" fill="#475569">regex → NLP → LLM</text>
+
+  <!-- Resolved result -->
+  <rect x="440" y="160" width="160" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="520" y="184" text-anchor="middle" font-size="12" font-weight="500" fill="#14532d">Resolved (0.97)</text>
+
+  <!-- IntentFeedback -->
+  <rect x="200" y="230" width="180" height="50" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+  <text x="290" y="252" text-anchor="middle" font-size="12" font-weight="500" fill="#831843">IntentFeedback</text>
+  <text x="290" y="267" text-anchor="middle" font-size="10" fill="#475569">confirm(resolved, text)</text>
+
+  <!-- Collision check -->
+  <rect x="200" y="310" width="180" height="45" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="290" y="330" text-anchor="middle" font-size="11" font-weight="500" fill="#7c2d12">CollisionDetector</text>
+  <text x="290" y="345" text-anchor="middle" font-size="10" fill="#475569">test against all intents</text>
+
+  <!-- VariationCorpus -->
+  <rect x="440" y="310" width="160" height="45" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="520" y="330" text-anchor="middle" font-size="12" font-weight="500" fill="#14532d">VariationCorpus</text>
+  <text x="520" y="345" text-anchor="middle" font-size="10" fill="#475569">register(intent, text)</text>
+
+  <!-- Feedback arrow back to registry -->
+  <path d="M 600,332 C 680,332 680,85 600,85" fill="none" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-green)" stroke-dasharray="6,3"/>
+  <text x="660" y="210" font-size="10" fill="#059669" transform="rotate(90, 660, 210)">next resolve() matches mechanically</text>
+
+  <!-- Arrows -->
+  <!-- Caller → Normaliser -->
+  <line x1="140" y1="85" x2="195" y2="85" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="167" y="78" text-anchor="middle" font-size="9" fill="#64748b">text</text>
+
+  <!-- Normaliser → Registry -->
+  <line x1="390" y1="85" x2="435" y2="85" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Registry → Resolved -->
+  <line x1="520" y1="110" x2="520" y2="155" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Resolved → back to caller (return) -->
+  <path d="M 440,180 L 80,180 L 80,115" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="260" y="173" text-anchor="middle" font-size="9" fill="#64748b">return Resolved</text>
+
+  <!-- Auto-promote check -->
+  <path d="M 440,190 L 290,190 L 290,225" fill="none" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="365" y="203" text-anchor="middle" font-size="9" fill="#7c3aed">if AUTO_EXECUTE</text>
+
+  <!-- IntentFeedback → Collision -->
+  <line x1="290" y1="280" x2="290" y2="305" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Collision → Corpus (safe) -->
+  <line x1="380" y1="332" x2="435" y2="332" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <text x="407" y="325" text-anchor="middle" font-size="9" fill="#059669">safe</text>
+
+  <!-- Collision → reject -->
+  <line x1="290" y1="355" x2="290" y2="385" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <text x="290" y="395" text-anchor="middle" font-size="10" fill="#dc2626">collision → reject</text>
+</svg>
