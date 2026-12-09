@@ -1,6 +1,5 @@
 ---
 layout: null
-permalink: /casehub-all/
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -901,7 +900,7 @@ function phaseBox(p,clickFn,run){
   if(!ctx?.conclusion&&window._pipeline&&(displayStatus==='pending'||displayStatus==='in_progress')){
     const myLevel=findPhaseLevel(p.name);
     const activeLevel=highestActiveLevel(ctx?.phases||[]);
-    if(myLevel>=0&&activeLevel>myLevel&&displayStatus==='pending')displayStatus='success';
+    if(myLevel>=0&&activeLevel>myLevel&&(displayStatus==='pending'||displayStatus==='in_progress'))displayStatus='success';
   }
   if(isResumed&&window._pipeline){
     const resumeLevelIdx=window._pipeline.levels.findIndex(lv=>lv.id===ctx.resume_from);
