@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Before -->
+  <text x="180" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">Before</text>
+
+  <rect x="30" y="40" width="140" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="100" y="58" text-anchor="middle" font-size="11" fill="#92400e">LLM Fallback</text>
+  <text x="100" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">confidence ≥ 0.8</text>
+
+  <rect x="200" y="40" width="140" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="270" y="58" text-anchor="middle" font-size="11" fill="#92400e">TemplateMatch</text>
+  <text x="270" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">score = 0.9 (fixed)</text>
+
+  <line x1="170" y1="62" x2="198" y2="62" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <rect x="30" y="100" width="140" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="100" y="118" text-anchor="middle" font-size="11" fill="#92400e">Cache replay</text>
+  <text x="100" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">score = 0.9 (fixed)</text>
+
+  <rect x="200" y="100" width="140" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="270" y="118" text-anchor="middle" font-size="11" fill="#92400e">IntentNormaliser</text>
+  <text x="270" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">ConfidenceScore.of(0.9)</text>
+
+  <line x1="170" y1="122" x2="198" y2="122" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <text x="180" y="176" text-anchor="middle" font-size="12" fill="#94a3b8" font-style="italic">real confidence lost — everything is 0.9</text>
+
+  <!-- Divider -->
+  <line x1="10" y1="200" x2="710" y2="200" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+  <!-- After -->
+  <text x="180" y="230" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">After</text>
+
+  <rect x="30" y="246" width="140" height="44" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="100" y="264" text-anchor="middle" font-size="11" fill="#166534">LLM Fallback</text>
+  <text x="100" y="280" text-anchor="middle" font-size="11" font-weight="600" fill="#15803d">band ≠ ESCALATE</text>
+
+  <rect x="200" y="246" width="140" height="44" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="270" y="264" text-anchor="middle" font-size="11" fill="#166534">TemplateMatch</text>
+  <text x="270" y="280" text-anchor="middle" font-size="11" font-weight="600" fill="#15803d">score = LLM conf.</text>
+
+  <line x1="170" y1="268" x2="198" y2="268" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <rect x="30" y="306" width="140" height="44" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="100" y="324" text-anchor="middle" font-size="11" fill="#166534">Cache replay</text>
+  <text x="100" y="340" text-anchor="middle" font-size="11" font-weight="600" fill="#15803d">score = LLM conf.</text>
+
+  <rect x="200" y="306" width="140" height="44" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="270" y="324" text-anchor="middle" font-size="11" fill="#166534">IntentNormaliser</text>
+  <text x="270" y="340" text-anchor="middle" font-size="11" font-weight="600" fill="#15803d">ConfidenceScore.of(conf, a, c)</text>
+
+  <line x1="170" y1="328" x2="198" y2="328" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <text x="180" y="382" text-anchor="middle" font-size="12" fill="#16a34a" font-style="italic">real confidence flows through — bands are meaningful</text>
+
+  <!-- Right side: VariationStore migration -->
+  <rect x="420" y="40" width="280" height="150" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+  <text x="560" y="62" text-anchor="middle" font-size="14" font-weight="600" fill="#c2410c">VariationStore (deprecated)</text>
+  <text x="440" y="88" font-size="11" fill="#9a3412">save(ns, template, pattern)</text>
+  <text x="440" y="106" font-size="11" fill="#9a3412">loadAll(ns) → LearnedVariation[]</text>
+  <text x="440" y="124" font-size="11" fill="#9a3412">deleteAll(ns)</text>
+  <text x="440" y="150" font-size="11" fill="#9a3412" font-style="italic">namespace-scoped, internal API</text>
+  <text x="440" y="170" font-size="11" fill="#9a3412" font-style="italic">synonyms in-memory only</text>
+
+  <line x1="560" y1="192" x2="560" y2="240" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="572" y="220" font-size="11" fill="#64748b">migrated to</text>
+
+  <rect x="420" y="246" width="280" height="150" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="560" y="268" text-anchor="middle" font-size="14" font-weight="600" fill="#166534">VariationCorpus SPI</text>
+  <text x="440" y="294" font-size="11" fill="#166534">register(canonical, variations)</text>
+  <text x="440" y="312" font-size="11" fill="#166534">variationsOf(canonical) → Set</text>
+  <text x="440" y="330" font-size="11" fill="#166534">allCanonicals() → Set</text>
+  <text x="440" y="356" font-size="11" fill="#166534" font-style="italic">per-namespace via CorpusRegistry</text>
+  <text x="440" y="376" font-size="11" fill="#166534" font-style="italic">synonyms also persisted</text>
+</svg>
