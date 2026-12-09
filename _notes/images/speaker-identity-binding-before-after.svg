@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <style>
+    .title { font-size: 15px; font-weight: 600; }
+    .label { font-size: 12px; fill: #555; }
+    .code { font-family: 'SF Mono', 'Menlo', monospace; font-size: 11px; }
+    .strike { text-decoration: line-through; opacity: 0.4; }
+    .bad { fill: #dc2626; }
+    .good { fill: #16a34a; }
+  </style>
+
+  <!-- BEFORE -->
+  <text x="180" y="24" text-anchor="middle" class="title bad">Before</text>
+
+  <!-- Session 1 (discarded) -->
+  <rect x="20" y="40" width="140" height="60" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="90" y="62" text-anchor="middle" class="code">Session 1</text>
+  <text x="90" y="78" text-anchor="middle" class="code strike">identifiedSpeaker</text>
+
+  <!-- Supplier arrow from Session 1 -->
+  <line x1="160" y1="70" x2="200" y2="70" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+
+  <!-- Supplier box -->
+  <rect x="200" y="50" width="130" height="40" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="265" y="74" text-anchor="middle" class="code bad">supplier</text>
+
+  <!-- Cognition -->
+  <rect x="200" y="110" width="130" height="40" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="265" y="134" text-anchor="middle" class="code">AvatarCognition</text>
+  <line x1="265" y1="90" x2="265" y2="110" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+
+  <!-- Session 2 (actual) -->
+  <rect x="20" y="170" width="140" height="60" rx="6" fill="#fff" stroke="#94a3b8"/>
+  <text x="90" y="192" text-anchor="middle" class="code">Session 2</text>
+  <text x="90" y="208" text-anchor="middle" class="code">identifiedSpeaker</text>
+
+  <!-- Speaker ID writes to Session 2 -->
+  <text x="90" y="254" text-anchor="middle" class="label">speaker ID updates here</text>
+  <line x1="90" y1="230" x2="90" y2="240" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowGray)"/>
+
+  <!-- X mark showing disconnect -->
+  <text x="170" y="145" font-size="28" fill="#dc2626" text-anchor="middle">✗</text>
+  <text x="90" y="145" text-anchor="middle" class="label bad">discarded</text>
+
+  <!-- Divider -->
+  <line x1="360" y1="10" x2="360" y2="330" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4"/>
+
+  <!-- AFTER -->
+  <text x="540" y="24" text-anchor="middle" class="title good">After</text>
+
+  <!-- Single Session -->
+  <rect x="390" y="40" width="140" height="60" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="460" y="62" text-anchor="middle" class="code">Session</text>
+  <text x="460" y="78" text-anchor="middle" class="code good">identifiedSpeaker</text>
+
+  <!-- AtomicRef -->
+  <rect x="390" y="120" width="140" height="36" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="460" y="142" text-anchor="middle" class="code">AtomicRef</text>
+
+  <!-- Arrow Session → AtomicRef -->
+  <line x1="460" y1="100" x2="460" y2="120" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+
+  <!-- Supplier box -->
+  <rect x="560" y="50" width="130" height="40" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="625" y="74" text-anchor="middle" class="code good">supplier</text>
+
+  <!-- Arrow AtomicRef → Supplier -->
+  <path d="M530 138 L625 138 L625 90" fill="none" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+
+  <!-- Cognition -->
+  <rect x="560" y="110" width="130" height="40" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="625" y="134" text-anchor="middle" class="code">AvatarCognition</text>
+
+  <!-- Arrow supplier → Cognition -->
+  <line x1="625" y1="90" x2="625" y2="110" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+
+  <!-- Speaker ID writes to Session -->
+  <text x="460" y="184" text-anchor="middle" class="label">speaker ID updates here</text>
+  <line x1="460" y1="168" x2="460" y2="162" stroke="#16a34a" stroke-width="1.5"/>
+
+  <!-- volatile label -->
+  <text x="460" y="200" text-anchor="middle" class="code good">volatile</text>
+
+  <!-- Check mark -->
+  <text x="540" y="145" font-size="28" fill="#16a34a" text-anchor="middle">✓</text>
+
+  <!-- Annotations -->
+  <text x="90" y="300" text-anchor="middle" class="label">Supplier bound to Session 1</text>
+  <text x="90" y="316" text-anchor="middle" class="label">Session 2 gets the updates</text>
+  <text x="90" y="332" text-anchor="middle" class="label bad">Cognition always sees "anonymous"</text>
+
+  <text x="540" y="260" text-anchor="middle" class="label">One session, one supplier</text>
+  <text x="540" y="276" text-anchor="middle" class="label">AtomicRef closes the loop</text>
+  <text x="540" y="292" text-anchor="middle" class="label good">Cognition sees "Mark"</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowRed" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#dc2626"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowGray" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#94a3b8"/>
+    </marker>
+  </defs>
+</svg>
