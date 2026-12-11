@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- IdentityEndpointCore -->
+  <rect x="220" y="20" width="240" height="60" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="340" y="45" text-anchor="middle" font-weight="600" fill="#1e40af">IdentityEndpointCore</text>
+  <text x="340" y="62" text-anchor="middle" font-size="11" fill="#64748b">GET /api/identity/me</text>
+
+  <!-- CurrentPrincipal -->
+  <rect x="20" y="120" width="140" height="50" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="90" y="142" text-anchor="middle" font-weight="600" font-size="12" fill="#854d0e">CurrentPrincipal</text>
+  <text x="90" y="158" text-anchor="middle" font-size="10" fill="#64748b">actorId, groups, tenancy</text>
+
+  <!-- ServiceConnectionProvider -->
+  <rect x="180" y="120" width="150" height="50" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="255" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Connection</text>
+  <text x="255" y="153" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Provider</text>
+  <text x="255" y="166" text-anchor="middle" font-size="9" fill="#64748b">connected providers</text>
+
+  <!-- WebAuthnStore -->
+  <rect x="350" y="120" width="140" height="50" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="420" y="142" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">WebAuthn Store</text>
+  <text x="420" y="158" text-anchor="middle" font-size="9" fill="#64748b">passkey count</text>
+
+  <!-- StaticCredentialStore -->
+  <rect x="510" y="120" width="150" height="50" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="585" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Credential</text>
+  <text x="585" y="153" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Store</text>
+  <text x="585" y="166" text-anchor="middle" font-size="9" fill="#64748b">static cred count</text>
+
+  <!-- UserProfile output -->
+  <rect x="240" y="200" width="200" height="45" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="340" y="228" text-anchor="middle" font-weight="600" fill="#166534">UserProfile</text>
+
+  <!-- Arrows from SPIs to endpoint -->
+  <line x1="90" y1="120" x2="280" y2="80" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="255" y1="120" x2="310" y2="80" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="420" y1="120" x2="370" y2="80" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="585" y1="120" x2="420" y2="80" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Arrow from endpoint to output -->
+  <line x1="340" y1="80" x2="340" y2="192" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Error isolation labels -->
+  <text x="210" y="195" text-anchor="middle" font-size="9" fill="#94a3b8">error-isolated</text>
+  <text x="470" y="195" text-anchor="middle" font-size="9" fill="#94a3b8">error-isolated</text>
+</svg>
