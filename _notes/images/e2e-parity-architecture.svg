@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#666"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a2e">E2E Test Suite Architecture</text>
+
+  <!-- Helpers layer -->
+  <rect x="40" y="50" width="640" height="80" rx="8" fill="#e8f4fd" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="60" y="72" font-size="13" font-weight="bold" fill="#1e40af">Shared Helpers</text>
+  <text x="60" y="92" font-size="11" fill="#374151">sample-loader</text>
+  <text x="170" y="92" font-size="11" fill="#374151">component-status</text>
+  <text x="310" y="92" font-size="11" fill="#374151">assertions</text>
+  <text x="400" y="92" font-size="11" fill="#374151">filter-helpers</text>
+  <text x="520" y="92" font-size="11" fill="#374151">navigation</text>
+  <text x="620" y="92" font-size="11" fill="#374151">table</text>
+  <text x="60" y="118" font-size="10" fill="#6b7280">openSample · getComponentStatuses · countRenderedCharts · expectNoErrors · getSelectorOptions · switchToTab · sortByColumn</text>
+
+  <!-- Arrows from helpers to specs -->
+  <line x1="360" y1="130" x2="360" y2="155" stroke="#666" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Parity specs layer -->
+  <rect x="40" y="160" width="640" height="130" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="60" y="182" font-size="13" font-weight="bold" fill="#166534">17 Parity Specs — per category</text>
+
+  <!-- Spec grid -->
+  <rect x="55" y="192" width="90" height="28" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="100" y="210" text-anchor="middle" font-size="10" fill="#166534">Charts (11)</text>
+
+  <rect x="150" y="192" width="90" height="28" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="195" y="210" text-anchor="middle" font-size="10" fill="#166534">Tables (18)</text>
+
+  <rect x="245" y="192" width="90" height="28" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="290" y="210" text-anchor="middle" font-size="10" fill="#166534">Metrics (3)</text>
+
+  <rect x="340" y="192" width="90" height="28" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="385" y="210" text-anchor="middle" font-size="10" fill="#166534">Layout (11)</text>
+
+  <rect x="435" y="192" width="90" height="28" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="480" y="210" text-anchor="middle" font-size="10" fill="#166534">Forms (3)</text>
+
+  <rect x="530" y="192" width="90" height="28" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="575" y="210" text-anchor="middle" font-size="10" fill="#166534">Monitoring (12)</text>
+
+  <rect x="55" y="225" width="90" height="28" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="100" y="243" text-anchor="middle" font-size="10" fill="#166534">Scenarios (13)</text>
+
+  <rect x="150" y="225" width="90" height="28" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="195" y="243" text-anchor="middle" font-size="10" fill="#166534">Domain (9)</text>
+
+  <rect x="245" y="225" width="90" height="28" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="290" y="243" text-anchor="middle" font-size="10" fill="#166534">Cross-Filter</text>
+
+  <rect x="340" y="225" width="90" height="28" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="385" y="243" text-anchor="middle" font-size="10" fill="#166534">Interactivity</text>
+
+  <rect x="435" y="225" width="90" height="28" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="480" y="243" text-anchor="middle" font-size="10" fill="#166534">Theming (4)</text>
+
+  <rect x="530" y="225" width="90" height="28" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="575" y="243" text-anchor="middle" font-size="10" fill="#166534">Content (2)</text>
+
+  <rect x="55" y="258" width="90" height="28" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="100" y="276" text-anchor="middle" font-size="10" fill="#166534">Graph Edit (4)</text>
+
+  <rect x="150" y="258" width="90" height="28" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="195" y="276" text-anchor="middle" font-size="10" fill="#166534">Grid Edit (3)</text>
+
+  <rect x="245" y="258" width="90" height="28" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="290" y="276" text-anchor="middle" font-size="10" fill="#166534">Custom (6)</text>
+
+  <rect x="340" y="258" width="90" height="28" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="385" y="276" text-anchor="middle" font-size="10" fill="#166534">Maps (2)</text>
+
+  <rect x="435" y="258" width="90" height="28" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="480" y="276" text-anchor="middle" font-size="10" fill="#92400e">Live Data</text>
+
+  <rect x="530" y="258" width="90" height="28" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="575" y="276" text-anchor="middle" font-size="10" fill="#92400e">Server (WS)</text>
+
+  <!-- Infrastructure layer -->
+  <rect x="40" y="310" width="310" height="70" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="60" y="332" font-size="13" font-weight="bold" fill="#92400e">Mock WS Server</text>
+  <text x="60" y="350" font-size="10" fill="#374151">Port 8082 · pages push protocol</text>
+  <text x="60" y="366" font-size="10" fill="#374151">dataset → periodic data rows</text>
+
+  <rect x="370" y="310" width="310" height="70" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="390" y="332" font-size="13" font-weight="bold" fill="#6b21a8">CI Workflow</text>
+  <text x="390" y="350" font-size="10" fill="#374151">playwright.yml · Chromium</text>
+  <text x="390" y="366" font-size="10" fill="#374151">PR + push → build → test → artifact</text>
+
+  <!-- Gallery / Runtime -->
+  <rect x="40" y="400" width="640" height="60" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="60" y="422" font-size="13" font-weight="bold" fill="#334155">Examples Gallery</text>
+  <text x="60" y="442" font-size="10" fill="#6b7280">116 samples · 18 categories · http-server :8081 · dist/samples.json</text>
+
+  <!-- Arrows -->
+  <line x1="195" y1="290" x2="195" y2="308" stroke="#666" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="540" y1="290" x2="540" y2="308" stroke="#666" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="360" y1="380" x2="360" y2="398" stroke="#666" stroke-width="1" marker-end="url(#arrow)"/>
+</svg>
