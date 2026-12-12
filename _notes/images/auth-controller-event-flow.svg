@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="system-ui, sans-serif" font-size="13">
+  <!-- Background -->
+  <rect width="760" height="340" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">AuthController — event flow</text>
+
+  <!-- Components box -->
+  <rect x="30" y="50" width="160" height="240" rx="6" fill="#e8f0fe" stroke="#4a7de8" stroke-width="1.5"/>
+  <text x="110" y="72" text-anchor="middle" font-weight="600" fill="#2c5fc7">Components</text>
+
+  <rect x="46" y="84" width="128" height="30" rx="4" fill="#fff" stroke="#4a7de8" stroke-width="1"/>
+  <text x="110" y="104" text-anchor="middle" fill="#2c5fc7">pages-login-page</text>
+
+  <rect x="46" y="124" width="128" height="30" rx="4" fill="#fff" stroke="#4a7de8" stroke-width="1"/>
+  <text x="110" y="144" text-anchor="middle" fill="#2c5fc7">pages-connect-button</text>
+
+  <rect x="46" y="164" width="128" height="30" rx="4" fill="#fff" stroke="#4a7de8" stroke-width="1"/>
+  <text x="110" y="184" text-anchor="middle" fill="#2c5fc7">pages-passkey-register</text>
+
+  <rect x="46" y="204" width="128" height="30" rx="4" fill="#fff" stroke="#4a7de8" stroke-width="1"/>
+  <text x="110" y="224" text-anchor="middle" fill="#2c5fc7">pages-passkey-row</text>
+
+  <rect x="46" y="244" width="128" height="30" rx="4" fill="#fff" stroke="#4a7de8" stroke-width="1"/>
+  <text x="110" y="264" text-anchor="middle" fill="#2c5fc7">pages-provider-status-row</text>
+
+  <!-- Arrow: components → event -->
+  <line x1="190" y1="170" x2="230" y2="170" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="210" y="162" text-anchor="middle" font-size="11" fill="#555">pages-event</text>
+  <text x="210" y="175" text-anchor="middle" font-size="11" fill="#555">(bubbles up)</text>
+
+  <!-- AuthController box -->
+  <rect x="230" y="80" width="200" height="180" rx="6" fill="#fff3e0" stroke="#f57c00" stroke-width="1.5"/>
+  <text x="330" y="102" text-anchor="middle" font-weight="600" fill="#e65100">AuthController</text>
+
+  <rect x="246" y="112" width="168" height="22" rx="3" fill="#ffe0b2" stroke="#f57c00" stroke-width="0.5"/>
+  <text x="330" y="128" text-anchor="middle" font-size="11" fill="#e65100">attach(element)</text>
+
+  <text x="330" y="154" text-anchor="middle" font-size="11" fill="#555">topic → handler routing</text>
+
+  <rect x="246" y="162" width="168" height="22" rx="3" fill="#ffe0b2" stroke="#f57c00" stroke-width="0.5"/>
+  <text x="330" y="178" text-anchor="middle" font-size="11" fill="#e65100">withLoading(el, fn)</text>
+
+  <text x="330" y="204" text-anchor="middle" font-size="11" fill="#555">refresh() → allSettled</text>
+  <text x="330" y="220" text-anchor="middle" font-size="11" fill="#555">setProp(el, key, value)</text>
+
+  <rect x="246" y="230" width="168" height="22" rx="3" fill="#ffe0b2" stroke="#f57c00" stroke-width="0.5"/>
+  <text x="330" y="246" text-anchor="middle" font-size="11" fill="#e65100">destroy()</text>
+
+  <!-- Arrow: controller → REST -->
+  <line x1="430" y1="170" x2="468" y2="170" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="449" y="162" text-anchor="middle" font-size="11" fill="#555">fetch()</text>
+
+  <!-- REST endpoints box -->
+  <rect x="468" y="50" width="260" height="240" rx="6" fill="#e8f5e9" stroke="#388e3c" stroke-width="1.5"/>
+  <text x="598" y="72" text-anchor="middle" font-weight="600" fill="#1b5e20">Platform REST</text>
+
+  <rect x="484" y="84" width="228" height="20" rx="3" fill="#fff" stroke="#388e3c" stroke-width="0.5"/>
+  <text x="598" y="99" text-anchor="middle" font-size="11" fill="#2e7d32">/connections/list-providers</text>
+
+  <rect x="484" y="110" width="228" height="20" rx="3" fill="#fff" stroke="#388e3c" stroke-width="0.5"/>
+  <text x="598" y="125" text-anchor="middle" font-size="11" fill="#2e7d32">/connections/list-connections</text>
+
+  <rect x="484" y="136" width="228" height="20" rx="3" fill="#fff" stroke="#388e3c" stroke-width="0.5"/>
+  <text x="598" y="151" text-anchor="middle" font-size="11" fill="#2e7d32">/social-auth/authorize/{provider}</text>
+
+  <rect x="484" y="162" width="228" height="20" rx="3" fill="#fff" stroke="#388e3c" stroke-width="0.5"/>
+  <text x="598" y="177" text-anchor="middle" font-size="11" fill="#2e7d32">/social-auth/callback</text>
+
+  <rect x="484" y="188" width="228" height="20" rx="3" fill="#fff" stroke="#388e3c" stroke-width="0.5"/>
+  <text x="598" y="203" text-anchor="middle" font-size="11" fill="#2e7d32">/webauthn/register-options</text>
+
+  <rect x="484" y="214" width="228" height="20" rx="3" fill="#fff" stroke="#388e3c" stroke-width="0.5"/>
+  <text x="598" y="229" text-anchor="middle" font-size="11" fill="#2e7d32">/webauthn/authenticate-options</text>
+
+  <rect x="484" y="240" width="228" height="20" rx="3" fill="#fff" stroke="#388e3c" stroke-width="0.5"/>
+  <text x="598" y="255" text-anchor="middle" font-size="11" fill="#2e7d32">/webauthn/credentials/{id}</text>
+
+  <!-- Back arrow: REST → controller (setProp) -->
+  <path d="M 430 200 Q 450 290 430 300 Q 200 300 190 300 Q 60 300 60 290" stroke="#999" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#arrow-dash)"/>
+  <text x="310" y="318" text-anchor="middle" font-size="11" fill="#777">setProp(el, 'providers' | 'connections' | 'credentials' | ...)</text>
+
+  <!-- Arrow defs -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#666"/>
+    </marker>
+    <marker id="arrow-dash" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+</svg>
