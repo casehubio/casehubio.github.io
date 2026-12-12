@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340">
+  <style>
+    text { font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 13px; fill: #1a1a2e; }
+    .title { font-size: 14px; font-weight: 600; }
+    .label { font-size: 11px; fill: #555; }
+    .box { rx: 6; ry: 6; stroke-width: 1.5; }
+    .api { fill: #e8f0fe; stroke: #4285f4; }
+    .impl { fill: #e6f4ea; stroke: #34a853; }
+    .noop { fill: #fef7e0; stroke: #f9ab00; }
+    .arrow { stroke: #666; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    .dashed { stroke-dasharray: 6,3; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#666"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" class="title">UserProfile enrichment via UserProfileSource SPI</text>
+
+  <!-- platform-api layer -->
+  <text x="20" y="58" class="label">platform-api</text>
+  <rect x="20" y="66" width="160" height="50" class="box api"/>
+  <text x="100" y="86" text-anchor="middle" class="title">UserProfileSource</text>
+  <text x="100" y="102" text-anchor="middle" class="label">lookup(actorId, tenancyId)</text>
+
+  <rect x="200" y="66" width="140" height="50" class="box api"/>
+  <text x="270" y="86" text-anchor="middle" class="title">UserProfileData</text>
+  <text x="270" y="102" text-anchor="middle" class="label">displayName, email</text>
+
+  <rect x="360" y="66" width="180" height="50" class="box api"/>
+  <text x="450" y="86" text-anchor="middle" class="title">UserProfile</text>
+  <text x="450" y="102" text-anchor="middle" class="label">+ displayName, email (nullable)</text>
+
+  <!-- Arrow from Source to Data -->
+  <path d="M 180 91 L 195 91" class="arrow"/>
+
+  <!-- authn-core layer -->
+  <text x="20" y="148" class="label">authn-core</text>
+  <rect x="130" y="156" width="250" height="50" class="box api"/>
+  <text x="255" y="176" text-anchor="middle" class="title">IdentityEndpointCore</text>
+  <text x="255" y="192" text-anchor="middle" class="label">me() → UserProfile (error-isolated)</text>
+
+  <!-- Arrow from endpoint to UserProfile -->
+  <path d="M 380 181 L 420 181 L 420 120" class="arrow"/>
+  <!-- Arrow from endpoint to Source -->
+  <path d="M 190 156 L 190 120" class="arrow"/>
+
+  <!-- platform-core layer (no-op) -->
+  <text x="20" y="238" class="label">platform-core</text>
+  <rect x="20" y="246" width="200" height="50" class="box noop"/>
+  <text x="120" y="266" text-anchor="middle" class="title">NoOpUserProfileSource</text>
+  <text x="120" y="282" text-anchor="middle" class="label">returns Optional.empty()</text>
+
+  <!-- registration-core layer -->
+  <text x="400" y="238" class="label">registration-core</text>
+  <rect x="400" y="246" width="280" height="50" class="box impl"/>
+  <text x="540" y="266" text-anchor="middle" class="title">UserStoreUserProfileSource</text>
+  <text x="540" y="282" text-anchor="middle" class="label">UserStore.findById() → displayName, email</text>
+
+  <!-- implements arrows -->
+  <path d="M 100 246 L 100 120" class="arrow dashed"/>
+  <path d="M 540 246 L 540 180 L 400 120" class="arrow dashed"/>
+
+  <!-- Legend -->
+  <rect x="20" y="310" width="14" height="14" class="box noop"/>
+  <text x="40" y="322" class="label">@DefaultBean (no registration module)</text>
+  <rect x="260" y="310" width="14" height="14" class="box impl"/>
+  <text x="280" y="322" class="label">@Alternative @Priority(200) (registration on classpath)</text>
+</svg>
