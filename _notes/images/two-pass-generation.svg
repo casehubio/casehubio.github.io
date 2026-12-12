@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440">
+  <style>
+    text { font-family: -apple-system, 'Segoe UI', sans-serif; fill: #1a1a2e; }
+    .title { font-size: 14px; font-weight: 600; }
+    .label { font-size: 11px; }
+    .small { font-size: 10px; fill: #555; }
+    .box { rx: 6; ry: 6; stroke-width: 1.5; }
+    .arrow { stroke: #666; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    .feedback { stroke: #e6a23c; stroke-width: 1.5; fill: none; stroke-dasharray: 5,3; marker-end: url(#arrowOrange); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#666"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#e6a23c"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" class="title">Two-Pass Generation Pipeline</text>
+
+  <!-- Pass 1 container -->
+  <rect x="20" y="40" width="680" height="210" class="box" fill="#e8f4f8" stroke="#4a90d9" fill-opacity="0.3"/>
+  <text x="40" y="62" class="title" fill="#2c5f8a">Pass 1 — Generation (incremental trie)</text>
+
+  <!-- Input -->
+  <rect x="40" y="80" width="100" height="40" class="box" fill="#fff" stroke="#999"/>
+  <text x="90" y="104" text-anchor="middle" class="label">Passage N</text>
+
+  <path d="M 140 100 L 170 100" class="arrow"/>
+
+  <!-- Trie scan -->
+  <rect x="180" y="78" width="120" height="44" class="box" fill="#e3f2fd" stroke="#1976d2"/>
+  <text x="240" y="96" text-anchor="middle" class="label">SurfaceFormTrie</text>
+  <text x="240" y="110" text-anchor="middle" class="small">.scan()</text>
+
+  <path d="M 300 100 L 320 100" class="arrow"/>
+
+  <!-- Annotator -->
+  <rect x="330" y="74" width="140" height="52" class="box" fill="#fff3e0" stroke="#e6a23c"/>
+  <text x="400" y="94" text-anchor="middle" class="label">PassageEntity</text>
+  <text x="400" y="108" text-anchor="middle" class="label">Annotator</text>
+  <text x="400" y="120" text-anchor="middle" class="small">trie + JW + co-occurrence</text>
+
+  <path d="M 470 100 L 490 100" class="arrow"/>
+
+  <!-- MindMapExtractor -->
+  <rect x="500" y="74" width="130" height="52" class="box" fill="#e8f5e9" stroke="#4caf50"/>
+  <text x="565" y="94" text-anchor="middle" class="label">MindMapExtractor</text>
+  <text x="565" y="108" text-anchor="middle" class="small">.parse(Annotated)</text>
+  <text x="565" y="120" text-anchor="middle" class="small">disambiguate + enrich</text>
+
+  <path d="M 565 126 L 565 150" class="arrow"/>
+
+  <!-- Store -->
+  <rect x="500" y="155" width="130" height="40" class="box" fill="#f3e5f5" stroke="#9c27b0"/>
+  <text x="565" y="172" text-anchor="middle" class="label">MindMapStore +</text>
+  <text x="565" y="186" text-anchor="middle" class="label">MemoryStore</text>
+
+  <!-- Feedback loop -->
+  <path d="M 500 175 C 420 200, 280 200, 240 125" class="feedback"/>
+  <text x="360" y="210" text-anchor="middle" class="small" fill="#e6a23c">trie rebuilt from store</text>
+
+  <!-- Next passage indicator -->
+  <text x="90" y="145" text-anchor="middle" class="small">passage 1, 2, ... N</text>
+  <text x="90" y="158" text-anchor="middle" class="small">vocabulary grows →</text>
+
+  <!-- Arrow between passes -->
+  <path d="M 360 250 L 360 275" class="arrow"/>
+
+  <!-- Pass 2 container -->
+  <rect x="20" y="280" width="680" height="140" class="box" fill="#fde8e8" stroke="#e25555" fill-opacity="0.15"/>
+  <text x="40" y="302" class="title" fill="#c0392b">Pass 2 — Gestation (full trie, batch repair)</text>
+
+  <!-- Retokenisation -->
+  <rect x="40" y="315" width="120" height="40" class="box" fill="#fff" stroke="#999"/>
+  <text x="100" y="332" text-anchor="middle" class="label">Retokenise</text>
+  <text x="100" y="346" text-anchor="middle" class="small">full trie rescan</text>
+
+  <path d="M 160 335 L 180 335" class="arrow"/>
+
+  <!-- Merge -->
+  <rect x="190" y="315" width="110" height="40" class="box" fill="#fff" stroke="#999"/>
+  <text x="245" y="332" text-anchor="middle" class="label">Merge</text>
+  <text x="245" y="346" text-anchor="middle" class="small">alias-aware</text>
+
+  <path d="M 300 335 L 320 335" class="arrow"/>
+
+  <!-- Contradiction -->
+  <rect x="330" y="315" width="110" height="40" class="box" fill="#fff" stroke="#999"/>
+  <text x="385" y="332" text-anchor="middle" class="label">Contradictions</text>
+  <text x="385" y="346" text-anchor="middle" class="small">+ 10 other phases</text>
+
+  <path d="M 440 335 L 460 335" class="arrow"/>
+
+  <!-- Quality gate -->
+  <rect x="470" y="315" width="100" height="40" class="box" fill="#e8f5e9" stroke="#4caf50"/>
+  <text x="520" y="332" text-anchor="middle" class="label">Quality Gate</text>
+  <text x="520" y="346" text-anchor="middle" class="small">scorer + gate</text>
+
+  <path d="M 570 335 L 590 335" class="arrow"/>
+
+  <!-- Output -->
+  <rect x="600" y="315" width="90" height="40" class="box" fill="#f3e5f5" stroke="#9c27b0"/>
+  <text x="645" y="332" text-anchor="middle" class="label">Connectome</text>
+  <text x="645" y="346" text-anchor="middle" class="small">.json</text>
+
+  <!-- Annotation -->
+  <text x="100" y="395" text-anchor="middle" class="small">3 passes × 13 phases</text>
+  <text x="385" y="395" text-anchor="middle" class="small">fixes what early sparse trie missed</text>
+</svg>
