@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" font-family="system-ui, sans-serif" font-size="12">
+  <rect width="760" height="260" fill="#fafafa" rx="8"/>
+  <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">tokenFn data flow through the data layer</text>
+
+  <!-- SessionBridge box -->
+  <rect x="20" y="50" width="150" height="160" rx="6" fill="#fff3e0" stroke="#f57c00" stroke-width="1.5"/>
+  <text x="95" y="72" text-anchor="middle" font-weight="600" fill="#e65100">SessionBridge</text>
+  <text x="95" y="92" text-anchor="middle" font-size="11" fill="#555">stores JWT in</text>
+  <text x="95" y="106" text-anchor="middle" font-size="11" fill="#555">sessionStorage</text>
+  <rect x="36" y="118" width="118" height="24" rx="4" fill="#ffe0b2" stroke="#f57c00" stroke-width="0.5"/>
+  <text x="95" y="135" text-anchor="middle" font-size="11" font-weight="600" fill="#e65100">tokenFn: () =&gt; string | null</text>
+  <text x="95" y="162" text-anchor="middle" font-size="11" fill="#555">reads storage,</text>
+  <text x="95" y="176" text-anchor="middle" font-size="11" fill="#555">checks expiry</text>
+  <text x="95" y="196" text-anchor="middle" font-size="11" fill="#555">on every call</text>
+
+  <!-- Arrow: tokenFn passed to consumers -->
+  <line x1="170" y1="130" x2="208" y2="130" stroke="#666" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <text x="190" y="122" text-anchor="middle" font-size="10" fill="#777">passed</text>
+  <text x="190" y="136" text-anchor="middle" font-size="10" fill="#777">once</text>
+
+  <!-- Consumers box -->
+  <rect x="208" y="50" width="210" height="160" rx="6" fill="#e8f0fe" stroke="#4a7de8" stroke-width="1.5"/>
+  <text x="313" y="72" text-anchor="middle" font-weight="600" fill="#2c5fc7">Data Layer Consumers</text>
+
+  <rect x="224" y="84" width="178" height="22" rx="3" fill="#fff" stroke="#4a7de8" stroke-width="0.5"/>
+  <text x="313" y="100" text-anchor="middle" font-size="11" fill="#2c5fc7">ServerQueryClient</text>
+
+  <rect x="224" y="112" width="178" height="22" rx="3" fill="#fff" stroke="#4a7de8" stroke-width="0.5"/>
+  <text x="313" y="128" text-anchor="middle" font-size="11" fill="#2c5fc7">ServerRelayProvider</text>
+
+  <rect x="224" y="140" width="178" height="22" rx="3" fill="#fff" stroke="#4a7de8" stroke-width="0.5"/>
+  <text x="313" y="156" text-anchor="middle" font-size="11" fill="#2c5fc7">PageApiClient</text>
+
+  <rect x="224" y="168" width="178" height="22" rx="3" fill="#fff" stroke="#4a7de8" stroke-width="0.5"/>
+  <text x="313" y="184" text-anchor="middle" font-size="11" fill="#2c5fc7">createRestLayoutStore</text>
+
+  <!-- Arrow: consumers → platform -->
+  <line x1="418" y1="130" x2="458" y2="130" stroke="#666" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <text x="438" y="122" text-anchor="middle" font-size="10" fill="#777">Bearer</text>
+  <text x="438" y="136" text-anchor="middle" font-size="10" fill="#777">header</text>
+
+  <!-- Platform box -->
+  <rect x="458" y="50" width="145" height="80" rx="6" fill="#e8f5e9" stroke="#388e3c" stroke-width="1.5"/>
+  <text x="530" y="72" text-anchor="middle" font-weight="600" fill="#1b5e20">Platform REST</text>
+  <text x="530" y="96" text-anchor="middle" font-size="11" fill="#555">validates JWT</text>
+  <text x="530" y="112" text-anchor="middle" font-size="11" fill="#555">on every request</text>
+
+  <!-- 401 → pages-auth-expired -->
+  <line x1="530" y1="130" x2="530" y2="175" stroke="#c2185b" stroke-width="1.5" marker-end="url(#arr2-red)"/>
+  <text x="590" y="158" text-anchor="middle" font-size="11" fill="#c2185b">401</text>
+
+  <rect x="458" y="175" width="145" height="30" rx="4" fill="#fce4ec" stroke="#c2185b" stroke-width="1"/>
+  <text x="530" y="195" text-anchor="middle" font-size="11" fill="#880e4f">pages-auth-expired</text>
+  <text x="530" y="210" text-anchor="middle" font-size="10" fill="#777">dispatched on document</text>
+
+  <!-- pages-auth-expired → SessionBridge clears -->
+  <path d="M 458 190 Q 400 240 95 210" stroke="#c2185b" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#arr2-red)"/>
+  <text x="310" y="240" text-anchor="middle" font-size="11" fill="#c2185b">clearSession() → tokenFn returns null</text>
+
+  <defs>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#555"/>
+    </marker>
+    <marker id="arr2-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#c2185b"/>
+    </marker>
+  </defs>
+</svg>
