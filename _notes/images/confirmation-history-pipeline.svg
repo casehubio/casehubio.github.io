@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="340" fill="#fafafa" rx="4"/>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#222">Confirmation feedback pipeline</text>
+
+  <!-- Trigger event -->
+  <rect x="30" y="55" width="140" height="50" rx="6" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+  <text x="100" y="77" text-anchor="middle" font-weight="500" fill="#1a73e8">User confirms</text>
+  <text x="100" y="93" text-anchor="middle" font-size="11" fill="#5f6368">resolved intent</text>
+
+  <!-- Arrow from trigger -->
+  <line x1="170" y1="80" x2="220" y2="80" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- IntentFeedback box -->
+  <rect x="225" y="48" width="160" height="64" rx="6" fill="#fff" stroke="#dadce0" stroke-width="1.5"/>
+  <text x="305" y="72" text-anchor="middle" font-weight="600" font-size="12" fill="#333">IntentFeedback</text>
+  <text x="305" y="88" text-anchor="middle" font-size="11" fill="#5f6368">confirm(resolved, text)</text>
+  <text x="305" y="102" text-anchor="middle" font-size="10" fill="#888">existing SPI</text>
+
+  <!-- Fork arrows -->
+  <line x1="385" y1="68" x2="460" y2="68" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="385" y1="92" x2="460" y2="170" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- VariationCorpus box (top path) -->
+  <rect x="465" y="42" width="220" height="52" rx="6" fill="#e6f4ea" stroke="#34a853" stroke-width="1.5"/>
+  <text x="575" y="64" text-anchor="middle" font-weight="500" fill="#137333">VariationCorpus.register()</text>
+  <text x="575" y="80" text-anchor="middle" font-size="11" fill="#5f6368">matching coverage</text>
+
+  <!-- ConfirmationHistoryStore box (bottom path) -->
+  <rect x="465" y="145" width="220" height="52" rx="6" fill="#fce8e6" stroke="#ea4335" stroke-width="1.5"/>
+  <text x="575" y="164" text-anchor="middle" font-weight="500" fill="#c5221f">ConfirmationHistoryStore</text>
+  <text x="575" y="182" text-anchor="middle" font-size="11" fill="#5f6368">confidence personalisation</text>
+
+  <!-- NEW label -->
+  <rect x="470" y="133" width="36" height="16" rx="3" fill="#ea4335"/>
+  <text x="488" y="145" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">NEW</text>
+
+  <!-- Downstream: CalibrationStore -->
+  <rect x="80" y="230" width="200" height="64" rx="6" fill="#fff" stroke="#dadce0" stroke-width="1.5"/>
+  <text x="180" y="254" text-anchor="middle" font-weight="500" fill="#333">CalibrationStore</text>
+  <text x="180" y="270" text-anchor="middle" font-size="11" fill="#5f6368">namespace-level precision</text>
+  <text x="180" y="284" text-anchor="middle" font-size="10" fill="#888">global floor</text>
+
+  <!-- Downstream: Band promotion -->
+  <rect x="360" y="230" width="200" height="64" rx="6" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.5"/>
+  <text x="460" y="254" text-anchor="middle" font-weight="500" fill="#e37400">Band promotion</text>
+  <text x="460" y="270" text-anchor="middle" font-size="11" fill="#5f6368">per-principal adjustment</text>
+  <text x="460" y="284" text-anchor="middle" font-size="10" fill="#888">#1129 — next</text>
+
+  <!-- Arrow from ConfirmationHistoryStore to Band promotion -->
+  <line x1="575" y1="197" x2="575" y2="250" stroke="#555" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="575" y1="250" x2="560" y2="250" stroke="#555" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <!-- Arrow from CalibrationStore to Band promotion -->
+  <line x1="280" y1="262" x2="355" y2="262" stroke="#555" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <!-- Labels on fork arrows -->
+  <text x="420" y="58" text-anchor="middle" font-size="10" fill="#888">existing</text>
+  <text x="400" y="150" text-anchor="middle" font-size="10" fill="#888">new</text>
+
+  <!-- Legend -->
+  <text x="30" y="325" font-size="10" fill="#888">Solid = current flow  |  Dashed = feeds into (future wiring)</text>
+</svg>
