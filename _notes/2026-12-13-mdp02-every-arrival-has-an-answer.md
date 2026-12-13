@@ -39,4 +39,4 @@ I tried wiring in the "always leave at two or more" rule directly. At two worker
 
 The fix is straightforward: only leave if a less-busy patch exists. That's what SC2 does (189 of 189 leaves go to a patch with fewer total workers; zero go to one with more). But in the emulator's simulation, `MAX_MINERS` is one, the queueing dynamics don't match SC2's, and counting waiting workers inflates the dock count at high saturation. The rule stays in `evaluateArrival` where the test validates it, but `buildPatchInfos` counts only the active miner until real walk baselines at high saturation can confirm the behaviour.
 
-The test is the bridge. The SC2 rules are measured and validated per arrival. The emulator delegates its stay-or-leave decision to the same function the test checks, keeping them in sync as the queueing model improves.ye
+The test is the bridge. The SC2 rules are measured and validated per arrival. The emulator delegates its stay-or-leave decision to the same function the test checks, keeping them in sync as the queueing model improves.

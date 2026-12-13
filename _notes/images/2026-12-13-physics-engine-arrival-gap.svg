@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340">
+  <style>
+    text { font-family: 'Segoe UI', system-ui, sans-serif; fill: #1a1a2e; }
+    .title { font-size: 14px; font-weight: 600; }
+    .label { font-size: 11px; }
+    .small { font-size: 10px; fill: #555; }
+    .code { font-family: 'JetBrains Mono', monospace; font-size: 10px; }
+    .box { rx: 6; ry: 6; }
+    .arrow { fill: none; stroke: #444; stroke-width: 1.5; marker-end: url(#arrowhead); }
+    .cross { stroke: #c0392b; stroke-width: 2.5; }
+    .ok { stroke: #27ae60; stroke-width: 2; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#444"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" class="title">The Arrival Gap: PhysicsEngine vs WorkerSimulation</text>
+
+  <!-- Without physics engine (working path) -->
+  <text x="20" y="58" class="label" font-weight="600" fill="#27ae60">Without physics engine (working)</text>
+
+  <rect x="20" y="68" width="140" height="36" fill="#e8f5e9" stroke="#66bb6a" class="box"/>
+  <text x="90" y="84" text-anchor="middle" class="code">moveOneLoop()</text>
+  <text x="90" y="96" text-anchor="middle" class="small">moves worker</text>
+
+  <line x1="160" y1="86" x2="200" y2="86" class="arrow"/>
+
+  <rect x="200" y="68" width="140" height="36" fill="#e8f5e9" stroke="#66bb6a" class="box"/>
+  <text x="270" y="84" text-anchor="middle" class="code">returns true</text>
+  <text x="270" y="96" text-anchor="middle" class="small">target preserved</text>
+
+  <line x1="340" y1="86" x2="380" y2="86" class="arrow"/>
+
+  <rect x="380" y="68" width="140" height="36" fill="#e8f5e9" stroke="#66bb6a" class="box"/>
+  <text x="450" y="84" text-anchor="middle" class="code">isAtTarget() ✓</text>
+  <text x="450" y="96" text-anchor="middle" class="small">target != null</text>
+
+  <line x1="520" y1="86" x2="560" y2="86" class="arrow"/>
+
+  <rect x="560" y="68" width="140" height="36" fill="#c8e6c9" stroke="#43a047" class="box"/>
+  <text x="630" y="84" text-anchor="middle" class="code">tryStartMining()</text>
+  <text x="630" y="96" text-anchor="middle" class="small">mining begins</text>
+
+  <!-- With physics engine (broken path) -->
+  <text x="20" y="148" class="label" font-weight="600" fill="#c0392b">With physics engine (broken)</text>
+
+  <rect x="20" y="158" width="140" height="36" fill="#fce4ec" stroke="#ef5350" class="box"/>
+  <text x="90" y="174" text-anchor="middle" class="code">PhysicsEngine</text>
+  <text x="90" y="186" text-anchor="middle" class="small">moves worker</text>
+
+  <line x1="160" y1="176" x2="200" y2="176" class="arrow"/>
+
+  <rect x="200" y="158" width="140" height="36" fill="#fce4ec" stroke="#ef5350" class="box"/>
+  <text x="270" y="174" text-anchor="middle" class="code">setTarget(null)</text>
+  <text x="270" y="186" text-anchor="middle" class="small">on arrival</text>
+
+  <line x1="340" y1="176" x2="380" y2="176" class="arrow"/>
+
+  <rect x="380" y="158" width="140" height="36" fill="#ffebee" stroke="#e53935" class="box"/>
+  <text x="450" y="174" text-anchor="middle" class="code">isAtTarget() ✗</text>
+  <text x="450" y="186" text-anchor="middle" class="small">target == null</text>
+
+  <line x1="460" y1="194" x2="460" y2="210" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="460" y="224" text-anchor="middle" class="small" fill="#c0392b">stuck forever — 0 income</text>
+
+  <!-- With physics engine (fixed path) -->
+  <text x="20" y="262" class="label" font-weight="600" fill="#2196f3">With physics engine (fix)</text>
+
+  <rect x="20" y="272" width="140" height="36" fill="#e3f2fd" stroke="#42a5f5" class="box"/>
+  <text x="90" y="288" text-anchor="middle" class="code">PhysicsEngine</text>
+  <text x="90" y="300" text-anchor="middle" class="small">moves, nulls target</text>
+
+  <line x1="160" y1="290" x2="200" y2="290" class="arrow"/>
+
+  <rect x="200" y="272" width="160" height="36" fill="#bbdefb" stroke="#1e88e5" class="box"/>
+  <text x="280" y="288" text-anchor="middle" class="code">stepOneLoop restore</text>
+  <text x="280" y="300" text-anchor="middle" class="small">target = position</text>
+
+  <line x1="360" y1="290" x2="400" y2="290" class="arrow"/>
+
+  <rect x="400" y="272" width="140" height="36" fill="#e3f2fd" stroke="#42a5f5" class="box"/>
+  <text x="470" y="288" text-anchor="middle" class="code">isAtTarget() ✓</text>
+  <text x="470" y="300" text-anchor="middle" class="small">0 ≤ threshold</text>
+
+  <line x1="540" y1="290" x2="560" y2="290" class="arrow"/>
+
+  <rect x="560" y="272" width="140" height="36" fill="#c8e6c9" stroke="#43a047" class="box"/>
+  <text x="630" y="288" text-anchor="middle" class="code">tryStartMining()</text>
+  <text x="630" y="300" text-anchor="middle" class="small">mining begins</text>
+</svg>

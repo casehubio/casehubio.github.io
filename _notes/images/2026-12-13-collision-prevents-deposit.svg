@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320">
+  <style>
+    text { font-family: 'Segoe UI', system-ui, sans-serif; fill: #1a1a2e; }
+    .title { font-size: 13px; font-weight: 600; }
+    .label { font-size: 11px; }
+    .small { font-size: 10px; fill: #555; }
+    .dim { font-size: 9px; fill: #888; }
+  </style>
+
+  <text x="250" y="20" text-anchor="middle" class="title">Why Workers Can't Deposit: Building Circumradius vs Deposit Distance</text>
+
+  <!-- Nexus -->
+  <rect x="175" y="100" width="100" height="100" fill="#e8eaf6" stroke="#5c6bc0" rx="4" opacity="0.6"/>
+  <text x="225" y="155" text-anchor="middle" class="label">Nexus</text>
+  <text x="225" y="168" text-anchor="middle" class="small">5×5 tile</text>
+
+  <!-- Circumradius circle -->
+  <circle cx="225" cy="150" r="130" fill="none" stroke="#e53935" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="362" y="140" class="small" fill="#e53935">circumradius</text>
+  <text x="362" y="152" class="small" fill="#e53935">3.54u</text>
+
+  <!-- Deposit distance circle -->
+  <circle cx="225" cy="150" r="106" fill="none" stroke="#43a047" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="338" y="175" class="small" fill="#43a047">deposit</text>
+  <text x="338" y="187" class="small" fill="#43a047">2.87u</text>
+
+  <!-- Worker trying to reach deposit -->
+  <circle cx="336" cy="150" r="6" fill="#ff9800" stroke="#e65100"/>
+  <text x="348" y="210" class="small" fill="#e65100">worker</text>
+
+  <!-- Deposit point -->
+  <circle cx="331" cy="150" r="4" fill="#43a047"/>
+  <text x="338" y="230" class="dim" fill="#43a047">deposit point</text>
+
+  <!-- Push arrow -->
+  <line x1="340" y1="150" x2="360" y2="150" stroke="#e53935" stroke-width="2" marker-end="url(#push)"/>
+  <defs>
+    <marker id="push" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#e53935"/>
+    </marker>
+  </defs>
+
+  <!-- Explanation -->
+  <text x="250" y="270" text-anchor="middle" class="label">Deposit point is inside the building's collision zone.</text>
+  <text x="250" y="286" text-anchor="middle" class="small">Collision resolver pushes the worker out every loop.</text>
+  <text x="250" y="302" text-anchor="middle" class="small" fill="#2196f3">Fix: workers return collisionRadius() = 0 — excluded from collision grid.</text>
+</svg>
