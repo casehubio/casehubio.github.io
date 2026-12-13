@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="ui-monospace, 'Cascadia Code', monospace" font-size="13">
+  <!-- Background -->
+  <rect width="760" height="420" fill="#0f1117"/>
+
+  <!-- Title -->
+  <text x="380" y="30" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="bold">Request flow: before and after provider-scoped token forwarding</text>
+
+  <!-- BEFORE column -->
+  <text x="190" y="62" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="bold">BEFORE</text>
+
+  <!-- Browser box -->
+  <rect x="60" y="80" width="120" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="120" y="105" text-anchor="middle" fill="#94a3b8" font-size="12">Browser</text>
+
+  <!-- Pages Data box -->
+  <rect x="230" y="80" width="130" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="295" y="100" text-anchor="middle" fill="#94a3b8" font-size="12">ServerQuery</text>
+  <text x="295" y="114" text-anchor="middle" fill="#94a3b8" font-size="12">Client</text>
+
+  <!-- Arrow browser → SQC -->
+  <line x1="180" y1="100" x2="230" y2="100" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+
+  <!-- Backend box -->
+  <rect x="230" y="175" width="130" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="295" y="195" text-anchor="middle" fill="#94a3b8" font-size="12">Backend</text>
+  <text x="295" y="209" text-anchor="middle" fill="#94a3b8" font-size="12">(proxy)</text>
+
+  <!-- Arrow SQC → Backend (before) -->
+  <line x1="295" y1="120" x2="295" y2="175" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <!-- Header label (before) -->
+  <rect x="232" y="130" width="124" height="38" rx="4" fill="#0f1117"/>
+  <text x="295" y="145" text-anchor="middle" fill="#ef4444" font-size="11">Authorization:</text>
+  <text x="295" y="160" text-anchor="middle" fill="#ef4444" font-size="11">Bearer &lt;jwt&gt;</text>
+
+  <!-- Third party box (before - grayed out) -->
+  <rect x="230" y="265" width="130" height="40" rx="6" fill="#0f1117" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="295" y="285" text-anchor="middle" fill="#334155" font-size="12">Google Calendar</text>
+  <text x="295" y="299" text-anchor="middle" fill="#334155" font-size="12">API</text>
+
+  <!-- Arrow backend → 3rd party (before - dashed, red = broken) -->
+  <line x1="295" y1="215" x2="295" y2="265" stroke="#7f1d1d" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+  <text x="313" y="245" fill="#7f1d1d" font-size="11">missing token</text>
+
+  <!-- DIVIDER -->
+  <line x1="395" y1="55" x2="395" y2="390" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- AFTER column -->
+  <text x="570" y="62" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="bold">AFTER</text>
+
+  <!-- Browser box (after) -->
+  <rect x="440" y="80" width="120" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="500" y="105" text-anchor="middle" fill="#94a3b8" font-size="12">Browser</text>
+
+  <!-- Pages Data box (after) -->
+  <rect x="600" y="80" width="130" height="40" rx="6" fill="#1e2a1e" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="665" y="100" text-anchor="middle" fill="#86efac" font-size="12">ServerQuery</text>
+  <text x="665" y="114" text-anchor="middle" fill="#86efac" font-size="12">Client</text>
+
+  <!-- Arrow browser → SQC (after) -->
+  <line x1="560" y1="100" x2="600" y2="100" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+
+  <!-- Backend box (after) -->
+  <rect x="600" y="175" width="130" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="665" y="195" text-anchor="middle" fill="#94a3b8" font-size="12">Backend</text>
+  <text x="665" y="209" text-anchor="middle" fill="#94a3b8" font-size="12">(proxy)</text>
+
+  <!-- Arrow SQC → Backend (after) -->
+  <line x1="665" y1="120" x2="665" y2="175" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <!-- Header labels (after) -->
+  <rect x="602" y="124" width="124" height="48" rx="4" fill="#0f1117"/>
+  <text x="665" y="137" text-anchor="middle" fill="#86efac" font-size="11">Authorization: &lt;jwt&gt;</text>
+  <text x="665" y="151" text-anchor="middle" fill="#4ade80" font-size="11">X-Provider-Token-</text>
+  <text x="665" y="165" text-anchor="middle" fill="#4ade80" font-size="11">Google: &lt;oauth&gt;</text>
+
+  <!-- Third party box (after - active) -->
+  <rect x="600" y="265" width="130" height="40" rx="6" fill="#1e2a1e" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="665" y="285" text-anchor="middle" fill="#86efac" font-size="12">Google Calendar</text>
+  <text x="665" y="299" text-anchor="middle" fill="#86efac" font-size="12">API</text>
+
+  <!-- Arrow backend → 3rd party (after - solid) -->
+  <line x1="665" y1="215" x2="665" y2="265" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- SessionBridge box (after) -->
+  <rect x="440" y="175" width="140" height="40" rx="6" fill="#1a1a2e" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="510" y="195" text-anchor="middle" fill="#a5b4fc" font-size="12">SessionBridge</text>
+  <text x="510" y="209" text-anchor="middle" fill="#a5b4fc" font-size="12">providerTokenFn()</text>
+
+  <!-- Arrow SessionBridge → SQC -->
+  <line x1="580" y1="195" x2="600" y2="110" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-indigo)"/>
+
+  <!-- Platform endpoint -->
+  <rect x="440" y="265" width="140" height="40" rx="6" fill="#1a1a2e" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="510" y="285" text-anchor="middle" fill="#a5b4fc" font-size="11">/api/connections/</text>
+  <text x="510" y="299" text-anchor="middle" fill="#a5b4fc" font-size="11">access-token/google</text>
+
+  <!-- Arrow SessionBridge → Platform -->
+  <line x1="510" y1="215" x2="510" y2="265" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-indigo)"/>
+  <text x="455" y="245" fill="#818cf8" font-size="10">fetches on demand</text>
+
+  <!-- Legend -->
+  <text x="60" y="380" fill="#475569" font-size="11">— — —  dashed arrow = missing / broken</text>
+  <text x="60" y="395" fill="#475569" font-size="11">——— solid green = working token delegation</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrow-gray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#7f1d1d"/>
+    </marker>
+    <marker id="arrow-indigo" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
+    </marker>
+  </defs>
+</svg>
