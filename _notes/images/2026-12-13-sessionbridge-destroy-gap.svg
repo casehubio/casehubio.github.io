@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" font-family="ui-monospace, 'SF Mono', monospace" font-size="11">
+  <rect width="680" height="280" fill="#0f1117"/>
+
+  <!-- Timeline axis -->
+  <line x1="60" y1="50" x2="620" y2="50" stroke="#334155" stroke-width="1.5"/>
+  <text x="340" y="30" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="600">destroy() called mid-retry</text>
+  <text x="615" y="47" fill="#94a3b8" font-size="10">time →</text>
+
+  <!-- === Events (top lane: schedule timer) === -->
+  <text x="55" y="85" text-anchor="end" fill="#64748b" font-size="10">schedule</text>
+  <text x="55" y="97" text-anchor="end" fill="#64748b" font-size="10">timer</text>
+
+  <!-- t=0: timer fires -->
+  <circle cx="120" cy="50" r="4" fill="#3b82f6"/>
+  <line x1="120" y1="54" x2="120" y2="90" stroke="#3b82f6" stroke-width="1" stroke-dasharray="2,2"/>
+  <rect x="80" y="90" width="130" height="24" rx="4" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1"/>
+  <text x="145" y="106" text-anchor="middle" fill="#93c5fd">refresh timer fires</text>
+
+  <!-- === Events (middle lane: attemptRefresh) === -->
+  <text x="55" y="140" text-anchor="end" fill="#64748b" font-size="10">attempt</text>
+  <text x="55" y="152" text-anchor="end" fill="#64748b" font-size="10">Refresh</text>
+
+  <!-- fetch fails -->
+  <line x1="210" y1="50" x2="210" y2="130" stroke="#475569" stroke-width="1" stroke-dasharray="2,2"/>
+  <rect x="175" y="130" width="90" height="24" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="220" y="146" text-anchor="middle" fill="#94a3b8">fetch → fail</text>
+
+  <!-- sleep timer created -->
+  <line x1="300" y1="50" x2="300" y2="130" stroke="#f59e0b" stroke-width="1" stroke-dasharray="2,2"/>
+  <rect x="250" y="130" width="120" height="24" rx="4" fill="#292524" stroke="#f59e0b" stroke-width="1"/>
+  <text x="310" y="146" text-anchor="middle" fill="#fbbf24">sleep(1000ms)</text>
+  <text x="310" y="158" text-anchor="middle" fill="#78716c" font-size="9">anonymous setTimeout — no ref</text>
+
+  <!-- destroy called -->
+  <line x1="390" y1="50" x2="390" y2="90" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <circle cx="390" cy="50" r="5" fill="#dc2626"/>
+  <rect x="345" y="90" width="110" height="24" rx="4" fill="#450a0a" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="400" y="106" text-anchor="middle" fill="#f87171">destroy() called</text>
+  <line x1="390" y1="114" x2="390" y2="130" stroke="#dc2626" stroke-width="1" stroke-dasharray="2,2"/>
+  <rect x="345" y="130" width="110" height="24" rx="4" fill="#450a0a" stroke="#dc2626" stroke-width="1"/>
+  <text x="400" y="146" text-anchor="middle" fill="#f87171">refreshTimer = null</text>
+  <text x="400" y="158" text-anchor="middle" fill="#7f1d1d" font-size="9">sleep timer still alive ↑</text>
+
+  <!-- sleep resolves -->
+  <line x1="520" y1="50" x2="520" y2="130" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="520" cy="50" r="4" fill="#f59e0b"/>
+  <rect x="468" y="130" width="124" height="24" rx="4" fill="#292524" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="530" y="146" text-anchor="middle" fill="#fbbf24">sleep resolves</text>
+
+  <!-- loop wakes → bad outcome -->
+  <text x="55" y="210" text-anchor="end" fill="#64748b" font-size="10">outcome</text>
+
+  <line x1="520" y1="154" x2="520" y2="190" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="440" y="190" width="195" height="44" rx="4" fill="#420808" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="537" y="208" text-anchor="middle" fill="#fca5a5" font-weight="600">loop wakes on dead bridge</text>
+  <text x="537" y="222" text-anchor="middle" fill="#f87171" font-size="10">may re-arm refreshTimer</text>
+  <text x="537" y="234" text-anchor="middle" fill="#f87171" font-size="10">or dispatch pages-auth-expired</text>
+
+  <!-- Fix note -->
+  <rect x="60" y="190" width="230" height="44" rx="4" fill="#052e16" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="175" y="208" text-anchor="middle" fill="#86efac" font-weight="600">fix: check destroyed flag</text>
+  <text x="175" y="222" text-anchor="middle" fill="#4ade80" font-size="10">while (!this.destroyed) { ... }</text>
+  <text x="175" y="234" text-anchor="middle" fill="#4ade80" font-size="10">tracked as issue #810</text>
+
+  <!-- Time markers -->
+  <text x="120" y="44" text-anchor="middle" fill="#475569" font-size="9">t=60s</text>
+  <text x="390" y="44" text-anchor="middle" fill="#dc2626" font-size="9">t=61s</text>
+  <text x="520" y="44" text-anchor="middle" fill="#f59e0b" font-size="9">t=62s</text>
+</svg>
