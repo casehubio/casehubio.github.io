@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="system-ui, sans-serif" font-size="13">
+
+  <!-- BEFORE panel -->
+  <rect x="10" y="10" width="320" height="300" rx="8" fill="#f8f8f8" stroke="#ddd"/>
+  <text x="170" y="36" text-anchor="middle" font-weight="600" font-size="14" fill="#555">Before</text>
+
+  <!-- passkey-row box -->
+  <rect x="30" y="50" width="130" height="80" rx="6" fill="#fff" stroke="#bbb"/>
+  <text x="95" y="72" text-anchor="middle" font-weight="500" fill="#333">passkey-row.ts</text>
+  <rect x="40" y="82" width="110" height="36" rx="4" fill="#ffeaea" stroke="#f99"/>
+  <text x="95" y="97" text-anchor="middle" font-size="11" fill="#c33">relativeTime()</text>
+  <text x="95" y="111" text-anchor="middle" font-size="10" fill="#c33">(local copy)</text>
+
+  <!-- static-credential-row box -->
+  <rect x="180" y="50" width="130" height="80" rx="6" fill="#fff" stroke="#bbb"/>
+  <text x="245" y="72" text-anchor="middle" font-weight="500" fill="#333">static-credential-row.ts</text>
+  <rect x="190" y="82" width="110" height="36" rx="4" fill="#ffeaea" stroke="#f99"/>
+  <text x="245" y="97" text-anchor="middle" font-size="11" fill="#c33">relativeTime()</text>
+  <text x="245" y="111" text-anchor="middle" font-size="10" fill="#c33">(local copy)</text>
+
+  <!-- duplicate label -->
+  <text x="170" y="160" text-anchor="middle" font-size="12" fill="#c33">⚠ identical logic, two locations</text>
+  <text x="170" y="178" text-anchor="middle" font-size="11" fill="#999">change formatting in one place</text>
+  <text x="170" y="194" text-anchor="middle" font-size="11" fill="#999">and you must remember the other</text>
+
+  <!-- AFTER panel -->
+  <rect x="390" y="10" width="320" height="300" rx="8" fill="#f8f8f8" stroke="#ddd"/>
+  <text x="550" y="36" text-anchor="middle" font-weight="600" font-size="14" fill="#555">After</text>
+
+  <!-- shared utility -->
+  <rect x="460" y="50" width="180" height="60" rx="6" fill="#e8f5e9" stroke="#66bb6a"/>
+  <text x="550" y="74" text-anchor="middle" font-weight="600" fill="#2e7d32">utils/relative-time.ts</text>
+  <text x="550" y="94" text-anchor="middle" font-size="11" fill="#388e3c">export relativeTime()</text>
+
+  <!-- passkey-row box after -->
+  <rect x="410" y="160" width="130" height="60" rx="6" fill="#fff" stroke="#bbb"/>
+  <text x="475" y="183" text-anchor="middle" font-weight="500" fill="#333">passkey-row.ts</text>
+  <text x="475" y="203" text-anchor="middle" font-size="11" fill="#555">imports ↑</text>
+
+  <!-- static-credential-row box after -->
+  <rect x="560" y="160" width="130" height="60" rx="6" fill="#fff" stroke="#bbb"/>
+  <text x="625" y="183" text-anchor="middle" font-weight="500" fill="#333">static-credential-row.ts</text>
+  <text x="625" y="203" text-anchor="middle" font-size="11" fill="#555">imports ↑</text>
+
+  <!-- arrows after -->
+  <line x1="475" y1="160" x2="520" y2="110" stroke="#66bb6a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="625" y1="160" x2="580" y2="110" stroke="#66bb6a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- test file -->
+  <rect x="460" y="250" width="180" height="44" rx="6" fill="#e3f2fd" stroke="#64b5f6"/>
+  <text x="550" y="270" text-anchor="middle" font-size="11" fill="#1565c0">relative-time.test.ts</text>
+  <text x="550" y="286" text-anchor="middle" font-size="10" fill="#1565c0">10 tests · all 4 bands + cutoffs</text>
+  <line x1="550" y1="250" x2="550" y2="110" stroke="#64b5f6" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrb)"/>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#66bb6a"/>
+    </marker>
+    <marker id="arrb" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#64b5f6"/>
+    </marker>
+  </defs>
+</svg>
