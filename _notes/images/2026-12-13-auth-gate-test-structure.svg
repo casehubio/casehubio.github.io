@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="system-ui, sans-serif" font-size="13">
+
+  <!-- BEFORE panel -->
+  <rect x="10" y="10" width="310" height="275" rx="8" fill="#f8f8f8" stroke="#ddd"/>
+  <text x="165" y="34" text-anchor="middle" font-weight="600" font-size="13" fill="#555">Before — flat YAML pages</text>
+
+  <rect x="25" y="48" width="280" height="110" rx="6" fill="#fff" stroke="#bbb"/>
+  <text x="40" y="68" font-size="11" fill="#888">pages:</text>
+  <text x="52" y="85" font-size="11" fill="#888">- name: home</text>
+  <text x="52" y="100" font-size="11" fill="#888">- name: login</text>
+  <text x="52" y="115" font-size="11" fill="#888">- name: private</text>
+  <text x="64" y="130" font-size="11" fill="#888">auth: { required: true }</text>
+  <text x="64" y="145" font-size="11" fill="#888">loginPage: /login</text>
+
+  <rect x="25" y="175" width="280" height="50" rx="6" fill="#ffeaea" stroke="#f99"/>
+  <text x="165" y="198" text-anchor="middle" font-size="11" fill="#c33">walkNavigate returns ""</text>
+  <text x="165" y="214" text-anchor="middle" font-size="11" fill="#c33">no interactive container → silent no-op</text>
+
+  <text x="165" y="258" text-anchor="middle" font-size="11" fill="#888">assertion: .not.toBe('private')</text>
+  <text x="165" y="274" text-anchor="middle" font-size="10" fill="#c33">passes even when gate does nothing</text>
+
+  <!-- AFTER panel -->
+  <rect x="340" y="10" width="330" height="275" rx="8" fill="#f8f8f8" stroke="#ddd"/>
+  <text x="505" y="34" text-anchor="middle" font-weight="600" font-size="13" fill="#555">After — tabs Component structure</text>
+
+  <!-- root page -->
+  <rect x="355" y="48" width="300" height="160" rx="6" fill="#fff" stroke="#bbb"/>
+  <text x="505" y="68" text-anchor="middle" font-size="11" fill="#888">type: page</text>
+
+  <!-- tabs container -->
+  <rect x="368" y="78" width="275" height="120" rx="5" fill="#e8f5e9" stroke="#66bb6a"/>
+  <text x="505" y="97" text-anchor="middle" font-size="11" font-weight="500" fill="#2e7d32">type: tabs  id="main-nav"</text>
+
+  <!-- login slot -->
+  <rect x="378" y="107" width="115" height="78" rx="4" fill="#fff" stroke="#bbb"/>
+  <text x="435" y="124" text-anchor="middle" font-size="10" fill="#555">slot: login</text>
+  <text x="435" y="140" text-anchor="middle" font-size="10" fill="#888">title: "Login"</text>
+  <text x="435" y="155" text-anchor="middle" font-size="9" fill="#aaa">(no page wrapper —</text>
+  <text x="435" y="168" text-anchor="middle" font-size="9" fill="#aaa">no guard on login)</text>
+
+  <!-- private slot -->
+  <rect x="503" y="107" width="130" height="78" rx="4" fill="#fce4ec" stroke="#e57373"/>
+  <text x="568" y="124" text-anchor="middle" font-size="10" fill="#555">slot: private</text>
+  <text x="568" y="140" text-anchor="middle" font-size="10" fill="#c62828">type: page</text>
+  <text x="568" y="155" text-anchor="middle" font-size="9" fill="#c62828">auth.required: true</text>
+  <text x="568" y="168" text-anchor="middle" font-size="9" fill="#c62828">loginPage: /login</text>
+
+  <rect x="355" y="225" width="300" height="30" rx="5" fill="#e8f5e9" stroke="#66bb6a"/>
+  <text x="505" y="244" text-anchor="middle" font-size="11" fill="#2e7d32">walkNavigate activates slot → currentPage = "login"</text>
+
+  <text x="505" y="274" text-anchor="middle" font-size="11" fill="#2e7d32">assertion: .toBe('login') ✓ affirmative</text>
+</svg>
