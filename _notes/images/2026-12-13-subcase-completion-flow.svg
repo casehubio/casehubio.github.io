@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="340" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Ungrouped Sub-case Completion</text>
+
+  <!-- Child terminal event -->
+  <rect x="20" y="50" width="160" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="100" y="73" text-anchor="middle" fill="#334155" font-weight="500">Child terminates</text>
+
+  <!-- Branch diamond -->
+  <polygon points="340,68 400,90 340,112 280,90" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="340" y="94" text-anchor="middle" fill="#92400e" font-size="12" font-weight="500">childStatus?</text>
+
+  <!-- Arrow to diamond -->
+  <line x1="180" y1="68" x2="278" y2="85" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- COMPLETED path -->
+  <text x="260" y="138" text-anchor="middle" fill="#059669" font-size="12" font-weight="600">COMPLETED</text>
+  <line x1="310" y1="112" x2="260" y2="148" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="160" y="155" width="200" height="30" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+  <text x="260" y="175" text-anchor="middle" fill="#065f46" font-size="12">Apply output mapping</text>
+
+  <rect x="160" y="195" width="200" height="30" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+  <text x="260" y="215" text-anchor="middle" fill="#065f46" font-size="12">Resume parent</text>
+
+  <rect x="160" y="235" width="200" height="30" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+  <text x="260" y="255" text-anchor="middle" fill="#065f46" font-size="12">SubCaseExecutionCompleted</text>
+
+  <rect x="160" y="280" width="200" height="36" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="260" y="303" text-anchor="middle" fill="#065f46" font-weight="600">PlanItem COMPLETED</text>
+
+  <!-- FAULTED/CANCELLED path -->
+  <text x="490" y="138" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="600">FAULTED / CANCELLED</text>
+  <line x1="370" y1="112" x2="440" y2="148" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+  <rect x="400" y="155" width="200" height="30" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+  <text x="500" y="175" text-anchor="middle" fill="#991b1b" font-size="12">Skip output mapping</text>
+
+  <rect x="400" y="195" width="200" height="30" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+  <text x="500" y="215" text-anchor="middle" fill="#991b1b" font-size="12">Resume parent</text>
+
+  <rect x="400" y="235" width="200" height="30" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+  <text x="500" y="255" text-anchor="middle" fill="#991b1b" font-size="12">failPlanItem(targetStatus)</text>
+
+  <rect x="400" y="280" width="200" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="500" y="303" text-anchor="middle" fill="#991b1b" font-weight="600">PlanItem FAULTED</text>
+</svg>
