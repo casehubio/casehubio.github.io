@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <!-- Background -->
+  <rect width="680" height="320" fill="#f8f9fa" rx="8"/>
+
+  <!-- Title -->
+  <text x="340" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a2e">Auth Gate — What the test suite covered (and didn't)</text>
+
+  <!-- Navigate to /private box -->
+  <rect x="260" y="50" width="160" height="40" rx="6" fill="#e8eaf6" stroke="#5c6bc0" stroke-width="1.5"/>
+  <text x="340" y="75" text-anchor="middle" fill="#303f9f" font-weight="600">navigate('/private')</text>
+
+  <!-- Decision diamond -->
+  <polygon points="340,120 410,155 340,190 270,155" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+  <text x="340" y="151" text-anchor="middle" fill="#e65100" font-weight="600">session</text>
+  <text x="340" y="167" text-anchor="middle" fill="#e65100" font-weight="600">token?</text>
+
+  <!-- Arrow from navigate to decision -->
+  <line x1="340" y1="90" x2="340" y2="118" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- No branch (left) -->
+  <line x1="270" y1="155" x2="130" y2="155" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="200" y="148" text-anchor="middle" fill="#666" font-size="11">no session</text>
+
+  <!-- Redirect box -->
+  <rect x="40" y="135" width="90" height="40" rx="6" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+  <text x="85" y="156" text-anchor="middle" fill="#c62828" font-weight="500">redirect to</text>
+  <text x="85" y="170" text-anchor="middle" fill="#c62828" font-weight="500">/login</text>
+
+  <!-- Yes branch (right) -->
+  <line x1="410" y1="155" x2="550" y2="155" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="480" y="148" text-anchor="middle" fill="#666" font-size="11">valid token</text>
+
+  <!-- Allow box -->
+  <rect x="550" y="135" width="90" height="40" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="595" y="156" text-anchor="middle" fill="#2e7d32" font-weight="500">allow</text>
+  <text x="595" y="170" text-anchor="middle" fill="#2e7d32" font-weight="500">/private</text>
+
+  <!-- Test coverage indicators -->
+  <!-- Left side — covered (#809) -->
+  <rect x="20" y="200" width="150" height="52" rx="6" fill="#fff" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="95" y="220" text-anchor="middle" fill="#1565c0" font-size="11" font-weight="600">✓ #809 covered this</text>
+  <text x="95" y="237" text-anchor="middle" fill="#1565c0" font-size="11">no session →</text>
+  <text x="95" y="252" text-anchor="middle" fill="#1565c0" font-size="11">currentPage = 'login'</text>
+
+  <!-- Right side — gap (#811) -->
+  <rect x="510" y="200" width="150" height="52" rx="6" fill="#fff" stroke="#c62828" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="585" y="220" text-anchor="middle" fill="#c62828" font-size="11" font-weight="600">✗ gap before #811</text>
+  <text x="585" y="237" text-anchor="middle" fill="#c62828" font-size="11">valid session →</text>
+  <text x="585" y="252" text-anchor="middle" fill="#c62828" font-size="11">currentPage = 'private'?</text>
+
+  <!-- After fix -->
+  <rect x="510" y="265" width="150" height="38" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="585" y="283" text-anchor="middle" fill="#2e7d32" font-size="11" font-weight="600">✓ #811 added this</text>
+  <text x="585" y="298" text-anchor="middle" fill="#2e7d32" font-size="11">seeds token, asserts</text>
+
+  <!-- Arrow marker -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#666"/>
+    </marker>
+  </defs>
+</svg>
