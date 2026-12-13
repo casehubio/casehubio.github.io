@@ -48,7 +48,7 @@ response_strength = EMA strength
 arousal_gate     = 1 − smoothstep((arousal_delta − 0.3) / 0.3)
 ```
 
-Each maps to a literature construct. Context match is Wood's context stability. Experience depth is MDL-C's compression (Moskovitz et al. 2024). Response strength is Daw's model-free Q-value reliability. The arousal gate is Wood and Neal's finding that elevated arousal breaks habits.
+Each maps to a literature construct. Context match is Wood's context stability. Experience depth is MDL-C's compression (Moskovitz et al. 2022). Response strength is Daw's model-free Q-value reliability. The arousal gate is Wood and Neal's finding that elevated arousal breaks habits.
 
 The arousal gate is baseline-relative — `arousal_delta` is current arousal minus the agent's MoodBaseline. An anxious character with baseline arousal of 0.5 needs to reach 0.8 for habits to start suppressing. This matters because anxious people form habits readily — habits reduce decision-making anxiety. An absolute threshold would prevent them from ever reaching the automatic band.
 
