@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <style>
+      .label { font-size: 11px; fill: #374151; }
+      .title { font-size: 13px; font-weight: 600; fill: #1f2937; }
+      .small { font-size: 10px; fill: #6b7280; }
+      .code { font-size: 10px; font-family: 'SF Mono', 'Menlo', monospace; fill: #374151; }
+      .before-box { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1; rx: 4; }
+      .after-box { fill: #f0fdf4; stroke: #86efac; stroke-width: 1; rx: 4; }
+      .service-box { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.5; rx: 6; }
+      .arrow { stroke: #9ca3af; stroke-width: 1.2; fill: none; marker-end: url(#arrowhead); }
+      .dim { fill: #d1d5db; stroke: #e5e7eb; stroke-width: 1; rx: 3; }
+      .active { fill: #dbeafe; stroke: #93c5fd; stroke-width: 1; rx: 3; }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#9ca3af"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" class="title">Handler Migration: Unique Snowflakes → Uniform Delegation</text>
+
+  <!-- BEFORE side -->
+  <text x="180" y="50" text-anchor="middle" class="title" style="fill:#991b1b">Before</text>
+
+  <!-- Handler 1 -->
+  <rect x="20" y="62" width="320" height="52" class="before-box"/>
+  <text x="30" y="78" class="code">PlanItemCompletionHandler</text>
+  <rect x="30" y="84" width="36" height="14" class="active"/><text x="34" y="94" class="small">CAS</text>
+  <rect x="70" y="84" width="58" height="14" class="active"/><text x="74" y="94" class="small">Adaptation</text>
+  <rect x="132" y="84" width="72" height="14" class="active"/><text x="136" y="94" class="small">CompoundEval</text>
+  <rect x="208" y="84" width="34" height="14" class="active"/><text x="213" y="94" class="small">SE</text>
+  <rect x="246" y="84" width="84" height="14" class="active"/><text x="250" y="94" class="small">CONTEXT_CHG</text>
+
+  <!-- Handler 2 -->
+  <rect x="20" y="120" width="320" height="52" class="before-box"/>
+  <text x="30" y="136" class="code">WorkerRetryExhaustionHandler</text>
+  <rect x="30" y="142" width="36" height="14" class="active"/><text x="34" y="152" class="small">CAS</text>
+  <rect x="70" y="142" width="58" height="14" class="active"/><text x="74" y="152" class="small">Adaptation</text>
+  <rect x="132" y="142" width="72" height="14" class="active"/><text x="136" y="152" class="small">CompoundEval</text>
+  <rect x="208" y="142" width="34" height="14" class="active"/><text x="213" y="152" class="small">SE</text>
+  <rect x="246" y="142" width="84" height="14" class="dim"/><text x="262" y="152" class="small" style="fill:#9ca3af">missing</text>
+
+  <!-- Handler 3 -->
+  <rect x="20" y="178" width="320" height="52" class="before-box"/>
+  <text x="30" y="194" class="code">ActionGateRejectedHandler</text>
+  <rect x="30" y="200" width="36" height="14" class="active"/><text x="34" y="210" class="small">CAS</text>
+  <rect x="70" y="200" width="58" height="14" class="dim"/><text x="86" y="210" class="small" style="fill:#9ca3af">—</text>
+  <rect x="132" y="200" width="72" height="14" class="dim"/><text x="158" y="210" class="small" style="fill:#9ca3af">—</text>
+  <rect x="208" y="200" width="34" height="14" class="active"/><text x="213" y="210" class="small">SE</text>
+  <rect x="246" y="200" width="84" height="14" class="dim"/><text x="262" y="210" class="small" style="fill:#9ca3af">missing</text>
+
+  <!-- Handler 4 -->
+  <rect x="20" y="236" width="320" height="52" class="before-box"/>
+  <text x="30" y="252" class="code">SubCaseExecutionHandler</text>
+  <rect x="30" y="258" width="36" height="14" class="active"/><text x="34" y="268" class="small">CAS</text>
+  <rect x="70" y="258" width="58" height="14" class="dim"/><text x="86" y="268" class="small" style="fill:#9ca3af">—</text>
+  <rect x="132" y="258" width="72" height="14" class="dim"/><text x="158" y="268" class="small" style="fill:#9ca3af">—</text>
+  <rect x="208" y="258" width="34" height="14" class="dim"/><text x="218" y="268" class="small" style="fill:#9ca3af">—</text>
+  <rect x="246" y="258" width="84" height="14" class="dim"/><text x="262" y="268" class="small" style="fill:#9ca3af">missing</text>
+
+  <text x="180" y="308" text-anchor="middle" class="small">Each handler: unique subset of effects, unique bugs</text>
+
+  <!-- AFTER side -->
+  <text x="540" y="50" text-anchor="middle" class="title" style="fill:#166534">After</text>
+
+  <!-- Handlers (slim) -->
+  <rect x="400" y="62" width="280" height="30" class="after-box"/>
+  <text x="410" y="82" class="code">PlanItemCompletionHandler</text>
+  <text x="610" y="82" class="small" style="fill:#166534">route → delegate</text>
+
+  <rect x="400" y="98" width="280" height="30" class="after-box"/>
+  <text x="410" y="118" class="code">WorkerRetryExhaustionHandler</text>
+  <text x="610" y="118" class="small" style="fill:#166534">route → delegate</text>
+
+  <rect x="400" y="134" width="280" height="30" class="after-box"/>
+  <text x="410" y="154" class="code">ActionGateRejectedHandler</text>
+  <text x="610" y="154" class="small" style="fill:#166534">route → delegate</text>
+
+  <rect x="400" y="170" width="280" height="30" class="after-box"/>
+  <text x="410" y="190" class="code">SubCaseExecutionHandler</text>
+  <text x="610" y="190" class="small" style="fill:#166534">route → delegate</text>
+
+  <text x="540" y="218" text-anchor="middle" class="small" style="fill:#6b7280">... + 7 more handlers</text>
+
+  <!-- Arrow down to service -->
+  <path d="M540,225 L540,250" class="arrow"/>
+
+  <!-- Transition Service -->
+  <rect x="400" y="255" width="280" height="80" class="service-box"/>
+  <text x="540" y="275" text-anchor="middle" class="title" style="fill:#1e40af">PlanItemTransitionService</text>
+  <text x="540" y="295" text-anchor="middle" class="code">CAS → Persist → StateEvent →</text>
+  <text x="540" y="310" text-anchor="middle" class="code">Adaptation → CompoundEval → CC</text>
+  <text x="540" y="328" text-anchor="middle" class="small" style="fill:#1e40af">Effect matrix decides what fires</text>
+
+  <!-- Stats -->
+  <text x="180" y="348" text-anchor="middle" class="label" style="fill:#991b1b">479 lines of scattered protocol logic</text>
+  <text x="540" y="362" text-anchor="middle" class="label" style="fill:#166534">287 lines — protocol encoded once</text>
+
+  <!-- Bottom note -->
+  <text x="360" y="392" text-anchor="middle" class="small">Grey = missing effect (the bugs the audit found)</text>
+</svg>

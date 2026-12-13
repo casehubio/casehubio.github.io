@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="system-ui, -apple-system, sans-serif">
+  <style>
+    .title { font-size: 14px; font-weight: 600; fill: #1a1a2e; }
+    .label { font-size: 11px; fill: #333; }
+    .label-bold { font-size: 11px; font-weight: 600; fill: #333; }
+    .label-small { font-size: 10px; fill: #666; }
+    .box-before { fill: #fff0f0; stroke: #cc4444; stroke-width: 1.5; rx: 6; }
+    .box-after { fill: #f0fff0; stroke: #44aa44; stroke-width: 1.5; rx: 6; }
+    .box-neutral { fill: #f8f8ff; stroke: #6666aa; stroke-width: 1.5; rx: 6; }
+    .arrow { fill: none; stroke: #888; stroke-width: 1.5; marker-end: url(#arrowhead); }
+    .arrow-broken { fill: none; stroke: #cc4444; stroke-width: 1.5; stroke-dasharray: 6,4; }
+    .arrow-fixed { fill: none; stroke: #44aa44; stroke-width: 1.5; marker-end: url(#arrowhead-green); }
+    .cross { stroke: #cc4444; stroke-width: 2.5; }
+    .divider { stroke: #ccc; stroke-width: 1; stroke-dasharray: 4,4; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#888"/>
+    </marker>
+    <marker id="arrowhead-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#44aa44"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" class="title">Compensation Lifecycle: Before and After</text>
+
+  <!-- Divider -->
+  <line x1="360" y1="45" x2="360" y2="380" class="divider"/>
+  <text x="180" y="58" text-anchor="middle" class="label-bold" fill="#cc4444">Before</text>
+  <text x="540" y="58" text-anchor="middle" class="label-bold" fill="#44aa44">After</text>
+
+  <!-- BEFORE side -->
+  <!-- Case completes -->
+  <rect x="30" y="75" width="140" height="36" class="box-neutral"/>
+  <text x="100" y="97" text-anchor="middle" class="label">Case COMPLETED</text>
+
+  <!-- Plan evicted -->
+  <rect x="30" y="140" width="140" height="36" class="box-before"/>
+  <text x="100" y="162" text-anchor="middle" class="label">Plan model evicted</text>
+  <path d="M100,111 L100,140" class="arrow"/>
+
+  <!-- Compensation triggered -->
+  <rect x="30" y="205" width="140" height="36" class="box-neutral"/>
+  <text x="100" y="227" text-anchor="middle" class="label">compensate() called</text>
+  <path d="M100,176 L100,205" class="arrow"/>
+
+  <!-- getAllPlanItems -->
+  <rect x="195" y="205" width="140" height="36" class="box-before"/>
+  <text x="265" y="222" text-anchor="middle" class="label">plan.getAllPlanItems()</text>
+  <text x="265" y="234" text-anchor="middle" class="label-small">returns empty list</text>
+  <path d="M170,223 L195,223" class="arrow"/>
+
+  <!-- Result: nothing to compensate -->
+  <rect x="195" y="270" width="140" height="36" class="box-before"/>
+  <text x="265" y="292" text-anchor="middle" class="label">COMPENSATED (empty)</text>
+  <path d="M265,241 L265,270" class="arrow"/>
+
+  <!-- X mark -->
+  <line x1="253" y1="278" x2="277" y2="298" class="cross"/>
+  <line x1="277" y1="278" x2="253" y2="298" class="cross"/>
+
+  <!-- Also broken: stuck at DISPATCHING -->
+  <rect x="30" y="320" width="300" height="36" class="box-before"/>
+  <text x="180" y="336" text-anchor="middle" class="label">Items stuck at DISPATCHING</text>
+  <text x="180" y="350" text-anchor="middle" class="label-small">never reach RUNNING, not persisted to store</text>
+
+  <!-- AFTER side -->
+  <!-- Case completes -->
+  <rect x="400" y="75" width="140" height="36" class="box-neutral"/>
+  <text x="470" y="97" text-anchor="middle" class="label">Case COMPLETED</text>
+
+  <!-- Plan evicted (still happens) -->
+  <rect x="400" y="140" width="140" height="36" class="box-neutral"/>
+  <text x="470" y="162" text-anchor="middle" class="label">Plan model evicted</text>
+  <path d="M470,111 L470,140" class="arrow"/>
+
+  <!-- Compensation triggered -->
+  <rect x="400" y="205" width="140" height="36" class="box-neutral"/>
+  <text x="470" y="227" text-anchor="middle" class="label">compensate() called</text>
+  <path d="M470,176 L470,205" class="arrow"/>
+
+  <!-- PlanItemStore query -->
+  <rect x="555" y="205" width="145" height="36" class="box-after"/>
+  <text x="627" y="222" text-anchor="middle" class="label">store.findByCaseId()</text>
+  <text x="627" y="234" text-anchor="middle" class="label-small">returns COMPLETED records</text>
+  <path d="M540,223 L555,223" class="arrow-fixed"/>
+
+  <!-- Dispatch + save + RUNNING -->
+  <rect x="400" y="270" width="300" height="36" class="box-after"/>
+  <text x="550" y="286" text-anchor="middle" class="label">Create item, save to store, mark RUNNING</text>
+  <text x="550" y="298" text-anchor="middle" class="label-small">dispatch WorkerScheduleEvent</text>
+  <path d="M627,241 L627,255 L550,255 L550,270" class="arrow-fixed"/>
+
+  <!-- Saga advances -->
+  <rect x="400" y="335" width="300" height="36" class="box-after"/>
+  <text x="550" y="351" text-anchor="middle" class="label">Saga advances: RUNNING → COMPLETED → next</text>
+  <text x="550" y="363" text-anchor="middle" class="label-small">completion event fires, observer continues</text>
+  <path d="M550,306 L550,335" class="arrow-fixed"/>
+</svg>
