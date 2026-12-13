@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340">
+  <style>
+    text { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; fill: #1a1a2e; }
+    .title { font-size: 13px; font-weight: 600; }
+    .label { font-size: 11px; }
+    .small { font-size: 10px; fill: #555; }
+    .patch { fill: #e8f0fe; stroke: #4a7ab5; stroke-width: 1.5; rx: 3; }
+    .nexus { fill: #f0e8fe; stroke: #7a4ab5; stroke-width: 1.5; rx: 3; }
+    .worker { fill: #4a7ab5; }
+    .worker-reroute { fill: #e05555; }
+    .arrow { stroke: #4a7ab5; stroke-width: 1.5; fill: none; marker-end: url(#arrowBlue); }
+    .arrow-reroute { stroke: #e05555; stroke-width: 1.5; fill: none; stroke-dasharray: 5,3; marker-end: url(#arrowRed); }
+    .divider { stroke: #ccc; stroke-width: 1; stroke-dasharray: 4,4; }
+  </style>
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4a7ab5"/></marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#e05555"/></marker>
+  </defs>
+
+  <!-- Left: Old model (assignment-time) -->
+  <text x="180" y="22" text-anchor="middle" class="title">Before: Assignment-Time Check</text>
+  <text x="180" y="38" text-anchor="middle" class="small">Worker checks occupancy before walking</text>
+
+  <rect x="140" y="55" width="80" height="30" class="nexus"/>
+  <text x="180" y="74" text-anchor="middle" class="label">Nexus</text>
+
+  <!-- Worker at nexus deciding -->
+  <circle cx="150" cy="110" r="6" class="worker"/>
+  <text x="162" y="114" class="small">deposit</text>
+
+  <!-- Decision diamond -->
+  <polygon points="180,130 210,150 180,170 150,150" fill="#fff3e0" stroke="#e6a020" stroke-width="1.5"/>
+  <text x="180" y="154" text-anchor="middle" class="small">occupied?</text>
+
+  <!-- Direct to alternative -->
+  <path d="M 210,150 L 290,150" class="arrow"/>
+  <text x="250" y="143" text-anchor="middle" class="small">yes → skip</text>
+
+  <rect x="290" y="140" width="50" height="20" class="patch"/>
+  <text x="315" y="154" text-anchor="middle" class="small">alt</text>
+
+  <!-- Direct to home -->
+  <path d="M 180,170 L 180,210" class="arrow"/>
+  <text x="195" y="195" class="small">no → walk</text>
+
+  <rect x="155" y="210" width="50" height="20" class="patch"/>
+  <text x="180" y="224" text-anchor="middle" class="small">home</text>
+
+  <text x="180" y="260" text-anchor="middle" class="small" fill="#888">Result: 0 reroutes, flat walks</text>
+  <text x="180" y="275" text-anchor="middle" class="small" fill="#888">Walk stays ~2.9u at all saturations</text>
+
+  <!-- Divider -->
+  <line x1="360" y1="10" x2="360" y2="310" class="divider"/>
+
+  <!-- Right: New model (arrival-time) -->
+  <text x="540" y="22" text-anchor="middle" class="title">After: Arrival-Time Contention</text>
+  <text x="540" y="38" text-anchor="middle" class="small">Worker always walks home first</text>
+
+  <rect x="500" y="55" width="80" height="30" class="nexus"/>
+  <text x="540" y="74" text-anchor="middle" class="label">Nexus</text>
+
+  <!-- Worker walks home always -->
+  <circle cx="510" cy="110" r="6" class="worker"/>
+  <text x="522" y="114" class="small">deposit</text>
+  <path d="M 510,116 L 510,210" class="arrow"/>
+  <text x="525" y="165" class="small">always walk</text>
+
+  <rect x="485" y="210" width="50" height="20" class="patch"/>
+  <text x="510" y="224" text-anchor="middle" class="small">home</text>
+  <circle cx="520" cy="216" r="4" fill="#e05555" opacity="0.6"/>
+  <text x="540" y="220" class="small" fill="#e05555">occupied!</text>
+
+  <!-- Reroute from patch -->
+  <path d="M 535,218 C 570,218 600,195 640,185" class="arrow-reroute"/>
+  <text x="600" y="210" class="small" fill="#e05555">wait → reroute</text>
+
+  <rect x="620" y="175" width="50" height="20" class="patch"/>
+  <text x="645" y="189" text-anchor="middle" class="small">alt</text>
+
+  <!-- Walk extension annotation -->
+  <text x="540" y="260" text-anchor="middle" class="small" fill="#888">Result: walk = home + wait + reroute</text>
+  <text x="540" y="275" text-anchor="middle" class="small" fill="#888">SC2: 12-29% of trips contend</text>
+
+  <!-- Bottom comparison -->
+  <rect x="20" y="295" width="680" height="35" fill="#f8f8f8" stroke="#ddd" rx="4"/>
+  <text x="360" y="317" text-anchor="middle" class="label">Home patch is sticky — reroute is a temporary detour, worker returns home next trip</text>
+</svg>

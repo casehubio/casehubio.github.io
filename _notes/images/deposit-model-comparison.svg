@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#555" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="300" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">Circular vs Rectangular Deposit Model</text>
+  <text x="300" y="40" text-anchor="middle" font-size="11" fill="#666">Walk distance from deposit point to dock point at different heading angles</text>
+
+  <!-- Nexus (center) -->
+  <rect x="250" y="150" width="100" height="100" fill="#e8e8f0" stroke="#8888aa" stroke-width="1.5" rx="2"/>
+  <text x="300" y="205" text-anchor="middle" font-size="11" fill="#555">Nexus</text>
+  <text x="300" y="218" text-anchor="middle" font-size="10" fill="#888">2.5 × 2.5</text>
+
+  <!-- Circular deposit boundary -->
+  <circle cx="300" cy="200" r="115" fill="none" stroke="#2d7d46" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="420" y="145" font-size="10" fill="#2d7d46">Circular deposit</text>
+  <text x="420" y="157" font-size="10" fill="#2d7d46">(constant 2.874u)</text>
+
+  <!-- Rectangular deposit boundary -->
+  <rect x="185" y="85" width="230" height="230" fill="none" stroke="#c44" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <text x="420" y="100" font-size="10" fill="#c44">Rectangular deposit</text>
+  <text x="420" y="112" font-size="10" fill="#c44">(up to 3.88u at 45°)</text>
+
+  <!-- 0° patch (right) - models converge -->
+  <rect x="460" y="190" width="30" height="15" fill="#dde" stroke="#88a" stroke-width="1"/>
+  <text x="500" y="202" font-size="9" fill="#555">0° — models agree</text>
+  <line x1="415" y1="200" x2="460" y2="198" stroke="#2d7d46" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 90° patch (top) - models converge -->
+  <rect x="288" y="30" width="30" height="15" fill="#dde" stroke="#88a" stroke-width="1"/>
+  <text x="330" y="40" font-size="9" fill="#555">90° — models agree</text>
+  <line x1="300" y1="85" x2="302" y2="45" stroke="#2d7d46" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 42° patch - models diverge dramatically -->
+  <rect x="410" y="60" width="30" height="15" fill="#fdd" stroke="#c66" stroke-width="1.5"/>
+  <text x="448" y="65" font-size="9" fill="#c44" font-weight="bold">42° — 1.04u error</text>
+  <text x="448" y="77" font-size="9" fill="#c44">Rect walk too short</text>
+
+  <!-- Circular deposit point at 42° -->
+  <circle cx="380" cy="118" r="4" fill="#2d7d46"/>
+  <text x="346" y="115" font-size="9" fill="#2d7d46">Circ</text>
+
+  <!-- Rectangular deposit point at 42° (corner of rect, further out) -->
+  <circle cx="415" cy="85" r="4" fill="#c44"/>
+  <text x="395" y="80" font-size="9" fill="#c44">Rect</text>
+
+  <!-- Walk arrows -->
+  <line x1="380" y1="118" x2="425" y2="68" stroke="#2d7d46" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="415" y1="85" x2="425" y2="68" stroke="#c44" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Legend -->
+  <rect x="20" y="330" width="560" height="55" fill="#f8f8f8" stroke="#ddd" rx="4"/>
+  <text x="40" y="350" font-size="11" fill="#333" font-weight="bold">Result:</text>
+  <text x="40" y="368" font-size="11" fill="#2d7d46">● Circular RMSE = 0.069u across 8 heading angles</text>
+  <text x="40" y="382" font-size="11" fill="#c44">● Rectangular RMSE = 0.473u — 6.8× worse at oblique angles</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="760" height="400" fill="#ffffff"/>
+  <text x="20" y="26" font-size="16" font-weight="bold" fill="#1a1a1a">Five probes sent to one patch: where the order changes</text>
+
+  <!-- neighbour patches -->
+  <g fill="#cfe8f7" stroke="#2b6c99" stroke-width="1.5">
+    <rect x="90" y="70" width="120" height="60" rx="4"/>
+    <rect x="530" y="70" width="120" height="60" rx="4"/>
+    <rect x="600" y="170" width="120" height="60" rx="4"/>
+  </g>
+  <text x="150" y="105" text-anchor="middle" fill="#1a3d57">neighbour</text>
+  <text x="590" y="105" text-anchor="middle" fill="#1a3d57">neighbour</text>
+  <text x="660" y="205" text-anchor="middle" fill="#1a3d57">neighbour</text>
+
+  <!-- target patch with Minkowski outline -->
+  <rect x="297" y="57" width="166" height="106" rx="6" fill="none" stroke="#b5651d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="320" y="80" width="120" height="60" rx="4" fill="#7fc4ee" stroke="#2b6c99" stroke-width="2"/>
+  <text x="380" y="115" text-anchor="middle" font-weight="bold" fill="#0f2c40">target patch</text>
+  <text x="472" y="54" fill="#b5651d" font-size="12">footprint + probe radius 0.375</text>
+
+  <!-- approach lines to centre -->
+  <g stroke="#888" stroke-width="1.2">
+    <line x1="300" y1="350" x2="352" y2="163"/>
+    <line x1="340" y1="350" x2="366" y2="163"/>
+    <line x1="380" y1="350" x2="380" y2="163"/>
+    <line x1="420" y1="350" x2="394" y2="163"/>
+    <line x1="460" y1="350" x2="408" y2="163"/>
+  </g>
+  <g stroke="#bbb" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="352" y1="163" x2="380" y2="110"/>
+    <line x1="366" y1="163" x2="380" y2="110"/>
+    <line x1="394" y1="163" x2="380" y2="110"/>
+    <line x1="408" y1="163" x2="380" y2="110"/>
+  </g>
+
+  <!-- probes at start -->
+  <g fill="#f2c94c" stroke="#8a6d00" stroke-width="1.2">
+    <circle cx="300" cy="350" r="8"/><circle cx="340" cy="350" r="8"/><circle cx="380" cy="350" r="8"/><circle cx="420" cy="350" r="8"/><circle cx="460" cy="350" r="8"/>
+  </g>
+  <text x="380" y="382" text-anchor="middle" fill="#444">five probes, one gather command</text>
+
+  <!-- dock arrivals -->
+  <circle cx="380" cy="163" r="7" fill="#27ae60" stroke="#145a32" stroke-width="1.2"/>
+  <g fill="#e74c3c" stroke="#7b241c" stroke-width="1.2">
+    <circle cx="352" cy="163" r="7"/><circle cx="366" cy="163" r="7"/><circle cx="394" cy="163" r="7"/><circle cx="408" cy="163" r="7"/>
+  </g>
+
+  <!-- retarget arrows -->
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <g stroke="#c0392b" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M346,160 C280,170 200,160 170,134"/>
+    <path d="M414,160 C470,170 540,160 570,134"/>
+    <path d="M414,168 C480,190 540,200 596,200"/>
+  </g>
+
+  <!-- legend -->
+  <circle cx="30" cy="250" r="7" fill="#27ae60" stroke="#145a32"/>
+  <text x="44" y="254" fill="#1a1a1a">first to arrive keeps the patch</text>
+  <circle cx="30" cy="276" r="7" fill="#e74c3c" stroke="#7b241c"/>
+  <text x="44" y="280" fill="#1a1a1a">order target changes 1–2 loops</text>
+  <text x="44" y="296" fill="#1a1a1a">after arriving at the dock</text>
+  <text x="20" y="330" fill="#555" font-size="12">Every probe walks the straight line to the</text>
+  <text x="20" y="346" fill="#555" font-size="12">patch centre and stops on the outline.</text>
+  <text x="20" y="362" fill="#555" font-size="12">None is turned away before it gets there.</text>
+</svg>

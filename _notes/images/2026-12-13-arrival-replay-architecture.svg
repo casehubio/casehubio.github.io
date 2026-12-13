@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#475569" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="340" fill="#f8fafc" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">ArrivalDecisionTest: recording → decision → comparison</text>
+
+  <!-- Left: Recording JSON -->
+  <rect x="30" y="55" width="180" height="120" rx="6" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.2"/>
+  <text x="120" y="78" text-anchor="middle" font-weight="600" fill="#0369a1" font-size="12">SC2 Recording</text>
+  <text x="120" y="98" text-anchor="middle" fill="#475569" font-size="11">337 JSON files</text>
+  <text x="120" y="115" text-anchor="middle" fill="#475569" font-size="11">per-loop observations:</text>
+  <text x="120" y="132" text-anchor="middle" fill="#64748b" font-size="10">position, orderTargetTag,</text>
+  <text x="120" y="147" text-anchor="middle" fill="#64748b" font-size="10">carrying, facing</text>
+  <text x="120" y="165" text-anchor="middle" font-weight="600" fill="#0369a1" font-size="11">3,557 arrivals found</text>
+
+  <!-- Middle: State Reconstruction -->
+  <rect x="260" y="55" width="200" height="120" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="360" y="78" text-anchor="middle" font-weight="600" fill="#92400e" font-size="12">PatchInfo[] per arrival</text>
+  <text x="360" y="100" text-anchor="middle" fill="#475569" font-size="11">workersAtDock</text>
+  <text x="360" y="116" text-anchor="middle" fill="#475569" font-size="11">harvesterLr</text>
+  <text x="360" y="132" text-anchor="middle" fill="#475569" font-size="11">claimed · totalWorkers</text>
+  <text x="360" y="148" text-anchor="middle" fill="#475569" font-size="11">recentlyMined</text>
+  <text x="360" y="165" text-anchor="middle" fill="#64748b" font-size="10">8 patches × state snapshot</text>
+
+  <!-- Right: evaluateArrival -->
+  <rect x="510" y="55" width="180" height="120" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1.2"/>
+  <text x="600" y="78" text-anchor="middle" font-weight="600" fill="#166534" font-size="12">evaluateArrival()</text>
+  <text x="600" y="100" text-anchor="middle" fill="#475569" font-size="11">2+ at dock → leave</text>
+  <text x="600" y="116" text-anchor="middle" fill="#475569" font-size="11">1 at dock, lr≥25 → gate</text>
+  <text x="600" y="132" text-anchor="middle" fill="#475569" font-size="11">acceptable patch?</text>
+  <text x="600" y="148" text-anchor="middle" fill="#475569" font-size="11">pick: empty → ¬recent</text>
+  <text x="600" y="165" text-anchor="middle" fill="#475569" font-size="11">→ distance → map-scan</text>
+
+  <!-- Arrows -->
+  <line x1="210" y1="115" x2="258" y2="115" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="460" y1="115" x2="508" y2="115" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Bottom: Results comparison -->
+  <rect x="80" y="210" width="560" height="110" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="360" y="233" text-anchor="middle" font-weight="600" fill="#1e293b" font-size="13">SC2 outcome vs EM decision</text>
+
+  <!-- Results table -->
+  <text x="130" y="258" fill="#166534" font-size="11" font-weight="600">1-dock lr≥26</text>
+  <text x="130" y="275" fill="#475569" font-size="11">2,802 agree · 2 edge</text>
+
+  <text x="310" y="258" fill="#166534" font-size="11" font-weight="600">1-dock lr≤24</text>
+  <text x="310" y="275" fill="#475569" font-size="11">437 agree · 11 gap</text>
+
+  <text x="480" y="258" fill="#166534" font-size="11" font-weight="600">2+ at dock</text>
+  <text x="480" y="275" fill="#475569" font-size="11">191 agree · 3 edge</text>
+
+  <text x="310" y="305" text-anchor="middle" fill="#0369a1" font-size="12" font-weight="600">Pick: 1,780 agree · 1,022 blocked-line variance</text>
+
+  <!-- Arrow from evaluateArrival down to comparison -->
+  <line x1="600" y1="177" x2="600" y2="195" stroke="#475569" stroke-width="1.5"/>
+  <line x1="600" y1="195" x2="560" y2="208" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Arrow from recording down to comparison -->
+  <line x1="120" y1="177" x2="120" y2="195" stroke="#475569" stroke-width="1.5"/>
+  <line x1="120" y1="195" x2="160" y2="208" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+</svg>

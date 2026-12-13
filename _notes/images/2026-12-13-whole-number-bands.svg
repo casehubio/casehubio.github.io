@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="760" height="360" fill="#ffffff"/>
+  <text x="20" y="28" font-size="16" font-weight="bold" fill="#1a1a1a">Distance to the patch centre, with the fraction thrown away</text>
+
+  <defs>
+    <clipPath id="l"><rect x="20" y="44" width="350" height="250"/></clipPath>
+    <clipPath id="r"><rect x="390" y="44" width="350" height="250"/></clipPath>
+  </defs>
+
+  <!-- left: probe at (110,220); 1 unit = 60 px -->
+  <g clip-path="url(#l)">
+    <rect x="20" y="44" width="350" height="250" fill="#fafafa"/>
+    <circle cx="110" cy="220" r="240" fill="#eef4f8" stroke="#9db8c9" stroke-dasharray="5 4"/>
+    <circle cx="110" cy="220" r="180" fill="#dcebf4" stroke="#9db8c9" stroke-dasharray="5 4"/>
+    <circle cx="110" cy="220" r="120" fill="#ffffff" stroke="#9db8c9" stroke-dasharray="5 4"/>
+    <line x1="110" y1="220" x2="256" y2="120" stroke="#2f7a45" stroke-width="2"/>
+    <line x1="110" y1="220" x2="306" y2="225" stroke="#999" stroke-width="1.5"/>
+    <rect x="226" y="105" width="60" height="30" rx="3" fill="#9fd3ad" stroke="#2f7a45" stroke-width="2"/>
+    <text x="256" y="125" text-anchor="middle" font-weight="bold" fill="#123d20">A</text>
+    <rect x="276" y="210" width="60" height="30" rx="3" fill="#cfe8f7" stroke="#2b6c99" stroke-width="1.5"/>
+    <text x="306" y="230" text-anchor="middle" font-weight="bold" fill="#0f2c40">B</text>
+    <circle cx="110" cy="220" r="9" fill="#f2c94c" stroke="#8a6d00" stroke-width="1.5"/>
+    <text x="232" y="96" fill="#1d5230">2.95, counts as 2</text>
+    <text x="262" y="258" fill="#333">3.27, counts as 3</text>
+  </g>
+
+  <!-- right: probe at (475,224), both centres just beyond 3 -->
+  <g clip-path="url(#r)">
+    <rect x="390" y="44" width="350" height="250" fill="#fafafa"/>
+    <circle cx="475" cy="224" r="240" fill="#dcebf4" stroke="#9db8c9" stroke-dasharray="5 4"/>
+    <circle cx="475" cy="224" r="180" fill="#ffffff" stroke="#9db8c9" stroke-dasharray="5 4"/>
+    <circle cx="475" cy="224" r="120" fill="#ffffff" stroke="#9db8c9" stroke-dasharray="5 4"/>
+    <line x1="475" y1="224" x2="626" y2="120" stroke="#999" stroke-width="1.5"/>
+    <line x1="475" y1="224" x2="676" y2="225" stroke="#2f7a45" stroke-width="2"/>
+    <rect x="596" y="105" width="60" height="30" rx="3" fill="#cfe8f7" stroke="#2b6c99" stroke-width="1.5"/>
+    <text x="626" y="125" text-anchor="middle" font-weight="bold" fill="#0f2c40">A</text>
+    <rect x="646" y="210" width="60" height="30" rx="3" fill="#9fd3ad" stroke="#2f7a45" stroke-width="2"/>
+    <text x="676" y="230" text-anchor="middle" font-weight="bold" fill="#123d20">B</text>
+    <circle cx="475" cy="224" r="9" fill="#f2c94c" stroke="#8a6d00" stroke-width="1.5"/>
+    <text x="602" y="96" fill="#333">3.06, counts as 3</text>
+    <text x="622" y="258" fill="#1d5230">3.35, counts as 3</text>
+  </g>
+
+  <text x="195" y="318" text-anchor="middle" fill="#222">A is in the lower band. A is taken.</text>
+  <text x="565" y="318" text-anchor="middle" fill="#222">The probe docks slightly further left: a tie.</text>
+  <text x="565" y="337" text-anchor="middle" fill="#222">The map scan reaches B first, so the farther patch is taken.</text>
+</svg>
