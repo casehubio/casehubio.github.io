@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="system-ui, -apple-system, sans-serif">
+  <!-- Title -->
+  <text x="340" y="22" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">SC2 vs EM Walk Distance by Patch (1.0 w/p, TorchesAIE)</text>
+
+  <!-- Legend -->
+  <rect x="200" y="34" width="12" height="12" rx="2" fill="#3b82f6"/>
+  <text x="216" y="45" font-size="11" fill="#475569">SC2</text>
+  <rect x="260" y="34" width="12" height="12" rx="2" fill="#16a34a"/>
+  <text x="276" y="45" font-size="11" fill="#475569">EM</text>
+  <rect x="330" y="34" width="12" height="12" rx="2" fill="#fca5a5"/>
+  <text x="346" y="45" font-size="11" fill="#475569">SC2 contention-inflated</text>
+
+  <!-- Chart area -->
+  <line x1="80" y1="60" x2="80" y2="270" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="80" y1="270" x2="650" y2="270" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Y-axis labels (walk distance in units) -->
+  <text x="72" y="272" text-anchor="end" font-size="10" fill="#94a3b8">0</text>
+  <text x="72" y="222" text-anchor="end" font-size="10" fill="#94a3b8">1.0</text>
+  <line x1="78" y1="220" x2="650" y2="220" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="72" y="172" text-anchor="end" font-size="10" fill="#94a3b8">2.0</text>
+  <line x1="78" y1="170" x2="650" y2="170" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="72" y="122" text-anchor="end" font-size="10" fill="#94a3b8">3.0</text>
+  <line x1="78" y1="120" x2="650" y2="120" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="72" y="72" text-anchor="end" font-size="10" fill="#94a3b8">4.0</text>
+  <line x1="78" y1="70" x2="650" y2="70" stroke="#f1f5f9" stroke-width="1"/>
+
+  <!-- Scale: 50px per unit, baseline at y=270 -->
+  <!-- p-0: SC2=2.814(contention), EM=2.240 -->
+  <g transform="translate(110,0)">
+    <rect x="0" y="129.3" width="22" height="140.7" rx="2" fill="#fca5a5"/>
+    <rect x="26" y="158.0" width="22" height="112.0" rx="2" fill="#16a34a"/>
+    <text x="24" y="286" text-anchor="middle" font-size="10" fill="#475569">p-0</text>
+    <text x="11" y="126" text-anchor="middle" font-size="8" fill="#dc2626">2.81</text>
+    <text x="37" y="155" text-anchor="middle" font-size="8" fill="#166534">2.24</text>
+  </g>
+
+  <!-- p-1: SC2=2.731(contention), EM=2.226 -->
+  <g transform="translate(180,0)">
+    <rect x="0" y="133.5" width="22" height="136.5" rx="2" fill="#fca5a5"/>
+    <rect x="26" y="158.7" width="22" height="111.3" rx="2" fill="#16a34a"/>
+    <text x="24" y="286" text-anchor="middle" font-size="10" fill="#475569">p-1</text>
+    <text x="11" y="130" text-anchor="middle" font-size="8" fill="#dc2626">2.73</text>
+    <text x="37" y="155" text-anchor="middle" font-size="8" fill="#166534">2.23</text>
+  </g>
+
+  <!-- p-2: SC2=2.381, EM=2.337 (clean match) -->
+  <g transform="translate(250,0)">
+    <rect x="0" y="151.0" width="22" height="119.0" rx="2" fill="#3b82f6"/>
+    <rect x="26" y="153.2" width="22" height="116.8" rx="2" fill="#16a34a"/>
+    <text x="24" y="286" text-anchor="middle" font-size="10" fill="#475569">p-2</text>
+    <text x="11" y="148" text-anchor="middle" font-size="8" fill="#1d4ed8">2.38</text>
+    <text x="37" y="150" text-anchor="middle" font-size="8" fill="#166534">2.34</text>
+    <text x="24" y="300" text-anchor="middle" font-size="8" font-weight="600" fill="#16a34a">-0.04u</text>
+  </g>
+
+  <!-- p-3: SC2=n/a, EM=3.288 -->
+  <g transform="translate(320,0)">
+    <rect x="26" y="105.6" width="22" height="164.4" rx="2" fill="#16a34a" opacity="0.5"/>
+    <text x="24" y="286" text-anchor="middle" font-size="10" fill="#94a3b8">p-3</text>
+    <text x="37" y="102" text-anchor="middle" font-size="8" fill="#166534">3.29</text>
+    <text x="11" y="195" text-anchor="middle" font-size="8" fill="#94a3b8">n/a</text>
+  </g>
+
+  <!-- p-4: SC2=3.300, EM=3.210 (clean match) -->
+  <g transform="translate(390,0)">
+    <rect x="0" y="105.0" width="22" height="165.0" rx="2" fill="#3b82f6"/>
+    <rect x="26" y="109.5" width="22" height="160.5" rx="2" fill="#16a34a"/>
+    <text x="24" y="286" text-anchor="middle" font-size="10" fill="#475569">p-4</text>
+    <text x="11" y="102" text-anchor="middle" font-size="8" fill="#1d4ed8">3.30</text>
+    <text x="37" y="106" text-anchor="middle" font-size="8" fill="#166534">3.21</text>
+    <text x="24" y="300" text-anchor="middle" font-size="8" font-weight="600" fill="#16a34a">-0.09u</text>
+  </g>
+
+  <!-- p-5: SC2=3.156, EM=3.465 -->
+  <g transform="translate(460,0)">
+    <rect x="0" y="112.2" width="22" height="157.8" rx="2" fill="#3b82f6"/>
+    <rect x="26" y="96.8" width="22" height="173.2" rx="2" fill="#16a34a"/>
+    <text x="24" y="286" text-anchor="middle" font-size="10" fill="#475569">p-5</text>
+    <text x="11" y="109" text-anchor="middle" font-size="8" fill="#1d4ed8">3.16</text>
+    <text x="37" y="93" text-anchor="middle" font-size="8" fill="#166534">3.46</text>
+  </g>
+
+  <!-- p-6: SC2=n/a, EM=3.232 -->
+  <g transform="translate(530,0)">
+    <rect x="26" y="108.4" width="22" height="161.6" rx="2" fill="#16a34a" opacity="0.5"/>
+    <text x="24" y="286" text-anchor="middle" font-size="10" fill="#94a3b8">p-6</text>
+    <text x="37" y="105" text-anchor="middle" font-size="8" fill="#166534">3.23</text>
+    <text x="11" y="195" text-anchor="middle" font-size="8" fill="#94a3b8">n/a</text>
+  </g>
+
+  <!-- p-7: SC2=3.229, EM=3.034 -->
+  <g transform="translate(600,0)">
+    <rect x="0" y="108.5" width="22" height="161.5" rx="2" fill="#3b82f6"/>
+    <rect x="26" y="118.3" width="22" height="151.7" rx="2" fill="#16a34a"/>
+    <text x="24" y="286" text-anchor="middle" font-size="10" fill="#475569">p-7</text>
+    <text x="11" y="105" text-anchor="middle" font-size="8" fill="#1d4ed8">3.23</text>
+    <text x="37" y="115" text-anchor="middle" font-size="8" fill="#166534">3.03</text>
+  </g>
+</svg>
