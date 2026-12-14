@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#374151" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="680" height="420" fill="#fafafa" rx="4"/>
+
+  <!-- Title -->
+  <text x="340" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">Resolution Path — Four Outcomes</text>
+
+  <!-- Input -->
+  <rect x="250" y="48" width="180" height="36" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="340" y="71" text-anchor="middle" font-weight="500" fill="#1e40af">resolve(text, namespace)</text>
+
+  <!-- Arrow down -->
+  <line x1="340" y1="84" x2="340" y2="110" stroke="#374151" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Corpus lookup -->
+  <rect x="250" y="112" width="180" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="340" y="135" text-anchor="middle" font-weight="500" fill="#92400e">Corpus Lookup</text>
+
+  <!-- Hit arrow left -->
+  <line x1="250" y1="130" x2="120" y2="130" stroke="#374151" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="185" y="122" text-anchor="middle" font-size="11" fill="#6b7280">hit</text>
+
+  <!-- Corpus Hit box -->
+  <rect x="20" y="112" width="100" height="36" rx="6" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="70" y="135" text-anchor="middle" font-weight="600" fill="#065f46">corpusHit</text>
+  <text x="70" y="166" text-anchor="middle" font-size="11" fill="#6b7280">confidence = 1.0</text>
+
+  <!-- Miss arrow down -->
+  <line x1="340" y1="148" x2="340" y2="190" stroke="#374151" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="355" y="172" font-size="11" fill="#6b7280">miss</text>
+
+  <!-- Structural matching -->
+  <rect x="240" y="192" width="200" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="340" y="215" text-anchor="middle" font-weight="500" fill="#92400e">Structural Matching</text>
+
+  <!-- Matched arrow left -->
+  <line x1="240" y1="210" x2="120" y2="260" stroke="#374151" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="160" y="230" font-size="11" fill="#6b7280">matched</text>
+
+  <!-- resolveMatched decision -->
+  <rect x="20" y="244" width="100" height="36" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.2"/>
+  <text x="70" y="267" text-anchor="middle" font-weight="500" fill="#3730a3">resolveMatched</text>
+
+  <!-- Single winner -->
+  <line x1="70" y1="280" x2="70" y2="310" stroke="#374151" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <rect x="10" y="312" width="120" height="32" rx="6" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="70" y="333" text-anchor="middle" font-weight="600" fill="#065f46">structuralHit</text>
+
+  <!-- Competing -->
+  <line x1="120" y1="262" x2="210" y2="315" stroke="#374151" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="175" y="296" font-size="11" fill="#6b7280">competing</text>
+  <rect x="160" y="312" width="120" height="32" rx="6" fill="#fce7f3" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="220" y="333" text-anchor="middle" font-weight="600" fill="#9d174d">ambiguous</text>
+
+  <!-- NearMiss/Unmatched arrows right -->
+  <line x1="440" y1="210" x2="520" y2="260" stroke="#374151" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="500" y="230" font-size="11" fill="#6b7280">miss</text>
+
+  <!-- Unresolved box -->
+  <rect x="510" y="244" width="120" height="36" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="570" y="267" text-anchor="middle" font-weight="600" fill="#991b1b">unresolved</text>
+
+  <!-- Derived metrics -->
+  <rect x="20" y="368" width="640" height="40" rx="6" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+  <text x="40" y="393" font-size="12" fill="#374151">
+    <tspan font-weight="600">Derived:</tspan>
+    <tspan dx="8">missRate = unresolved / total</tspan>
+    <tspan dx="20">ambiguousRate = ambiguous / total</tspan>
+    <tspan dx="20">corpusCoverage = corpus / (corpus + structural)</tspan>
+  </text>
+</svg>
