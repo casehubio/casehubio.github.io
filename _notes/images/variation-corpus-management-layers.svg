@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#555" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="420" fill="#fafafa" rx="4"/>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#222">Variation Corpus — Management &amp; Usage Layers</text>
+
+  <!-- Hot path layer -->
+  <rect x="40" y="50" width="300" height="100" rx="6" fill="#e8f5e9" stroke="#66bb6a" stroke-width="1.5"/>
+  <text x="190" y="72" text-anchor="middle" font-weight="600" fill="#2e7d32" font-size="12">HOT PATH (unchanged)</text>
+  <text x="190" y="94" text-anchor="middle" fill="#333" font-size="11">VariationCorpus.lookup()</text>
+  <text x="190" y="112" text-anchor="middle" fill="#333" font-size="11">VariationCorpus.lookupWithTemplates()</text>
+  <text x="190" y="130" text-anchor="middle" fill="#333" font-size="11">→ returns canonical / TemplateMatch</text>
+  <text x="190" y="145" text-anchor="middle" fill="#888" font-size="10">+ AtomicLong hit counter (lock-free)</text>
+
+  <!-- Usage tracking box -->
+  <rect x="380" y="50" width="300" height="100" rx="6" fill="#fff3e0" stroke="#ffa726" stroke-width="1.5"/>
+  <text x="530" y="72" text-anchor="middle" font-weight="600" fill="#e65100" font-size="12">USAGE TRACKING (new)</text>
+  <text x="530" y="94" text-anchor="middle" fill="#333" font-size="11">surfaceHitCount: AtomicLong per variation</text>
+  <text x="530" y="112" text-anchor="middle" fill="#333" font-size="11">surfaceLastHit: Instant per variation</text>
+  <text x="530" y="130" text-anchor="middle" fill="#333" font-size="11">IntentMetrics.recordMiss(namespace)</text>
+  <text x="530" y="145" text-anchor="middle" fill="#888" font-size="10">coverageScore = mechanical / total</text>
+
+  <!-- Arrow from hot path to usage -->
+  <line x1="340" y1="100" x2="378" y2="100" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="359" y="93" text-anchor="middle" fill="#888" font-size="9">on match</text>
+
+  <!-- Management API layer -->
+  <rect x="40" y="180" width="300" height="120" rx="6" fill="#e3f2fd" stroke="#42a5f5" stroke-width="1.5"/>
+  <text x="190" y="202" text-anchor="middle" font-weight="600" fill="#1565c0" font-size="12">MANAGEMENT API (new)</text>
+  <text x="190" y="224" text-anchor="middle" fill="#333" font-size="11">listManagedVariations — provenance</text>
+  <text x="190" y="242" text-anchor="middle" fill="#333" font-size="11">listTemplates / registerTemplate</text>
+  <text x="190" y="260" text-anchor="middle" fill="#333" font-size="11">importVariations — bulk import</text>
+  <text x="190" y="278" text-anchor="middle" fill="#333" font-size="11">deadVariations — zero-hit report</text>
+
+  <!-- Approval SPI layer -->
+  <rect x="380" y="180" width="300" height="120" rx="6" fill="#fce4ec" stroke="#ef5350" stroke-width="1.5"/>
+  <text x="530" y="202" text-anchor="middle" font-weight="600" fill="#c62828" font-size="12">APPROVAL SPI (new)</text>
+  <text x="530" y="224" text-anchor="middle" fill="#333" font-size="11">PendingVariationHandler.submit()</text>
+  <text x="530" y="242" text-anchor="middle" fill="#333" font-size="11">NoOp @DefaultBean → auto-approve</text>
+  <text x="530" y="260" text-anchor="middle" fill="#333" font-size="11">NamespaceMatchConfig.approvalRequired</text>
+  <text x="530" y="278" text-anchor="middle" fill="#888" font-size="10">casehub-work adapter (downstream)</text>
+
+  <!-- Metadata layer -->
+  <rect x="40" y="330" width="640" height="70" rx="6" fill="#f3e5f5" stroke="#ab47bc" stroke-width="1.5"/>
+  <text x="360" y="352" text-anchor="middle" font-weight="600" fill="#6a1b9a" font-size="12">PROVENANCE METADATA</text>
+  <text x="360" y="374" text-anchor="middle" fill="#333" font-size="11">VariationDetail(surfaceForm, source, createdAt, origin, hitCount, lastHitAt)</text>
+  <text x="360" y="392" text-anchor="middle" fill="#888" font-size="10">source: MANUAL | CONFIRMED | GENERATED | TRANSFERRED | IMPORTED</text>
+
+  <!-- Arrows from management to metadata -->
+  <line x1="190" y1="300" x2="190" y2="328" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="530" y1="300" x2="530" y2="328" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+</svg>

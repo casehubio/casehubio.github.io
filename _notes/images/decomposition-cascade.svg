@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#475569" stroke-width="1.5"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#16a34a" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="350" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#1e293b">DecomposingIntentNormaliser Cascade</text>
+
+  <!-- Step 1: Single-intent fast path -->
+  <rect x="200" y="50" width="300" height="44" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="350" y="68" text-anchor="middle" font-weight="600" fill="#166534" font-size="12">Step 1</text>
+  <text x="350" y="84" text-anchor="middle" fill="#166534">Single-intent fast path</text>
+
+  <!-- Arrow down with label -->
+  <line x1="350" y1="94" x2="350" y2="136" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <text x="362" y="118" fill="#dc2626" font-size="11" font-style="italic">Unresolved</text>
+
+  <!-- Arrow right for Resolved -->
+  <line x1="500" y1="72" x2="600" y2="72" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <text x="610" y="68" fill="#16a34a" font-size="11" font-weight="500">Resolved</text>
+  <text x="610" y="82" fill="#16a34a" font-size="11">→ return as-is</text>
+
+  <!-- Step 2: Syntactic split -->
+  <rect x="200" y="140" width="300" height="44" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="350" y="158" text-anchor="middle" font-weight="600" fill="#1e40af" font-size="12">Step 2</text>
+  <text x="350" y="174" text-anchor="middle" fill="#1e40af">Syntactic split (mechanical)</text>
+
+  <!-- Arrow down with label -->
+  <line x1="350" y1="184" x2="350" y2="226" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <text x="362" y="210" fill="#dc2626" font-size="11" font-style="italic">Validation fails</text>
+
+  <!-- Arrow right for all resolve -->
+  <line x1="500" y1="162" x2="600" y2="162" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <text x="610" y="158" fill="#16a34a" font-size="11" font-weight="500">All resolve</text>
+  <text x="610" y="172" fill="#16a34a" font-size="11">→ Composed</text>
+
+  <!-- Step 3: LLM decomposition -->
+  <rect x="200" y="230" width="300" height="44" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="350" y="248" text-anchor="middle" font-weight="600" fill="#92400e" font-size="12">Step 3</text>
+  <text x="350" y="264" text-anchor="middle" fill="#92400e">LLM decomposition (fallback)</text>
+
+  <!-- Arrow down with label -->
+  <line x1="350" y1="274" x2="350" y2="316" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <text x="362" y="300" fill="#dc2626" font-size="11" font-style="italic">LLM fails</text>
+
+  <!-- Arrow right for clauses found -->
+  <line x1="500" y1="252" x2="600" y2="252" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <text x="610" y="248" fill="#16a34a" font-size="11" font-weight="500">Clauses found</text>
+  <text x="610" y="262" fill="#16a34a" font-size="11">→ Composed</text>
+
+  <!-- Step 4: No decomposition -->
+  <rect x="200" y="320" width="300" height="44" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="350" y="338" text-anchor="middle" font-weight="600" fill="#991b1b" font-size="12">Step 4</text>
+  <text x="350" y="354" text-anchor="middle" fill="#991b1b">Return original (Unresolved/OutOfScope)</text>
+
+  <!-- Left side labels -->
+  <text x="30" y="162" fill="#64748b" font-size="11" font-weight="500">Free</text>
+  <text x="30" y="176" fill="#64748b" font-size="11">(no external calls)</text>
+
+  <text x="30" y="252" fill="#64748b" font-size="11" font-weight="500">Expensive</text>
+  <text x="30" y="266" fill="#64748b" font-size="11">(LLM call)</text>
+
+  <!-- Learning loop annotation -->
+  <path d="M600,262 Q650,262 650,300 Q650,340 600,340 L510,340" fill="none" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="660" y="296" fill="#7c3aed" font-size="10" font-weight="500">Learning loop:</text>
+  <text x="660" y="310" fill="#7c3aed" font-size="10">confirmed clauses</text>
+  <text x="660" y="324" fill="#7c3aed" font-size="10">→ VariationCorpus</text>
+
+  <!-- Subtitle -->
+  <text x="350" y="405" text-anchor="middle" fill="#94a3b8" font-size="11">Each tier handles what it can; everything else falls through.</text>
+  <text x="350" y="418" text-anchor="middle" fill="#94a3b8" font-size="11">Confirmed LLM decompositions become mechanical via per-clause variation registration.</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Per-Principal Confidence Pipeline</text>
+
+  <!-- ReflexEvaluator box -->
+  <rect x="20" y="50" width="680" height="350" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="40" y="72" font-weight="600" fill="#334155">ReflexEvaluator.evaluateResolved()</text>
+
+  <!-- Step 1: Namespace calibration -->
+  <rect x="50" y="90" width="200" height="70" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="150" y="115" text-anchor="middle" font-weight="600" fill="#0c4a6e" font-size="12">TemplateBackedIntentNormaliser</text>
+  <text x="150" y="135" text-anchor="middle" fill="#0c4a6e" font-size="11">CalibrationStore.current(ns)</text>
+  <text x="150" y="150" text-anchor="middle" fill="#64748b" font-size="10">→ namespace-default band</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="250" y1="125" x2="290" y2="125" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+  <!-- Step 2: Per-principal re-score -->
+  <rect x="295" y="90" width="200" height="70" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="395" y="110" text-anchor="middle" font-weight="600" fill="#78350f" font-size="12">Per-Principal Re-Score</text>
+  <text x="395" y="130" text-anchor="middle" fill="#78350f" font-size="11">CalibrationStore.current(ns, pid)</text>
+  <text x="395" y="150" text-anchor="middle" fill="#92400e" font-size="10">→ ConfidenceScore.of(score, thresholds)</text>
+
+  <!-- Arrow 2→3 -->
+  <line x1="495" y1="125" x2="535" y2="125" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+  <!-- Step 3: BandAdjuster -->
+  <rect x="540" y="90" width="140" height="70" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.2"/>
+  <text x="610" y="115" text-anchor="middle" font-weight="600" fill="#831843" font-size="12">BandAdjuster</text>
+  <text x="610" y="135" text-anchor="middle" fill="#831843" font-size="11">adjust(band, pid,</text>
+  <text x="610" y="150" text-anchor="middle" fill="#831843" font-size="11">intent, ns)</text>
+
+  <!-- Data stores -->
+  <!-- Namespace counters -->
+  <rect x="70" y="200" width="160" height="55" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="150" y="222" text-anchor="middle" font-size="11" fill="#475569">CalibrationCounterStore</text>
+  <text x="150" y="240" text-anchor="middle" font-size="10" fill="#64748b">per-namespace counters</text>
+
+  <!-- Principal counters -->
+  <rect x="315" y="200" width="160" height="55" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="395" y="222" text-anchor="middle" font-size="11" fill="#713f12">CalibrationCounterStore</text>
+  <text x="395" y="240" text-anchor="middle" font-size="10" fill="#854d0e">per-principal counters</text>
+
+  <!-- Confirmation history -->
+  <rect x="540" y="200" width="140" height="55" rx="6" fill="#fdf2f8" stroke="#be185d" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="610" y="222" text-anchor="middle" font-size="11" fill="#831843">ConfirmationHistory</text>
+  <text x="610" y="240" text-anchor="middle" font-size="10" fill="#9d174d">decisions + timestamps</text>
+
+  <!-- Dashed arrows to stores -->
+  <line x1="150" y1="160" x2="150" y2="197" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrowhead)"/>
+  <line x1="395" y1="160" x2="395" y2="197" stroke="#ca8a04" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrowhead)"/>
+  <line x1="610" y1="160" x2="610" y2="197" stroke="#be185d" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrowhead)"/>
+
+  <!-- Trust decay section -->
+  <rect x="420" y="290" width="260" height="90" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="550" y="315" text-anchor="middle" font-weight="600" fill="#7c2d12" font-size="12">Trust Decay (inside BandAdjuster)</text>
+  <text x="550" y="338" text-anchor="middle" fill="#7c2d12" font-size="11">if lastDecision &gt; inactivityDays:</text>
+  <text x="550" y="358" text-anchor="middle" fill="#9a3412" font-size="11">AUTO_EXECUTE → CONFIRM</text>
+  <text x="550" y="373" text-anchor="middle" fill="#9a3412" font-size="10">CONFIRM stays CONFIRM (no cascade)</text>
+
+  <!-- Arrow from BandAdjuster to decay -->
+  <line x1="610" y1="160" x2="580" y2="287" stroke="#ea580c" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrowhead)"/>
+
+  <!-- Fallback arrow -->
+  <rect x="50" y="300" width="310" height="70" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1"/>
+  <text x="205" y="325" text-anchor="middle" font-weight="600" fill="#14532d" font-size="12">Fallback chain</text>
+  <text x="205" y="348" text-anchor="middle" fill="#14532d" font-size="11">per-principal counters present → use them</text>
+  <text x="205" y="363" text-anchor="middle" fill="#166534" font-size="11">absent → namespace defaults</text>
+</svg>

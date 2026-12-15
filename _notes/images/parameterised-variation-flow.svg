@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Confirmation → Template Registration → Resolution</text>
+
+  <!-- Phase 1: Confirmation -->
+  <rect x="20" y="50" width="210" height="140" rx="8" fill="#f0f9ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="125" y="72" text-anchor="middle" font-weight="600" fill="#1e40af">Confirmation</text>
+
+  <text x="35" y="96" fill="#334155" font-size="11">User confirms resolution:</text>
+  <text x="35" y="114" fill="#475569" font-size="11" font-style="italic">"Transfer £100 from A to B"</text>
+  <text x="35" y="132" fill="#334155" font-size="11">extractedFields:</text>
+  <text x="45" y="148" fill="#475569" font-size="10">amount=£100, source=A, target=B</text>
+
+  <rect x="35" y="158" width="180" height="22" rx="4" fill="#dbeafe"/>
+  <text x="125" y="174" text-anchor="middle" fill="#1e40af" font-size="11">Register literal + template</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="230" y1="120" x2="270" y2="120" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Phase 2: Derivation -->
+  <rect x="275" y="50" width="195" height="140" rx="8" fill="#fefce8" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="372" y="72" text-anchor="middle" font-weight="600" fill="#92400e">Template Derivation</text>
+
+  <text x="290" y="96" fill="#334155" font-size="11">Replace values with slots:</text>
+  <text x="290" y="114" fill="#059669" font-size="11" font-style="italic">"Transfer {amount} from</text>
+  <text x="296" y="130" fill="#059669" font-size="11" font-style="italic">{source} to {target}"</text>
+
+  <text x="290" y="152" fill="#334155" font-size="11">Guards:</text>
+  <text x="300" y="168" fill="#475569" font-size="10">≥2 fixed words, no adjacent slots</text>
+  <text x="300" y="182" fill="#475569" font-size="10">SlotType from schema, collision check</text>
+
+  <!-- Arrow 2→3 -->
+  <line x1="470" y1="120" x2="510" y2="120" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Phase 3: Storage -->
+  <rect x="515" y="50" width="185" height="140" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="607" y="72" text-anchor="middle" font-weight="600" fill="#166534">VariationCorpus</text>
+
+  <text x="530" y="96" fill="#334155" font-size="11">Literals (hash map):</text>
+  <text x="540" y="112" fill="#475569" font-size="10">"Transfer £100..." → transfer-funds</text>
+
+  <text x="530" y="134" fill="#334155" font-size="11">Templates (PatternElement[]):</text>
+  <text x="540" y="150" fill="#475569" font-size="10">[L:transfer, S:MONEY, L:from,</text>
+  <text x="545" y="164" fill="#475569" font-size="10">S:TEXT, L:to, S:TEXT]</text>
+  <text x="540" y="180" fill="#475569" font-size="10">→ transfer-funds</text>
+
+  <!-- Phase 4: Resolution -->
+  <rect x="140" y="250" width="460" height="140" rx="8" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="1.5"/>
+  <text x="370" y="272" text-anchor="middle" font-weight="600" fill="#9d174d">Resolution Cascade</text>
+
+  <!-- Step boxes inside resolution -->
+  <rect x="155" y="285" width="125" height="40" rx="4" fill="#fff" stroke="#e2e8f0"/>
+  <text x="217" y="300" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">1. Template Engine</text>
+  <text x="217" y="316" text-anchor="middle" fill="#64748b" font-size="10">matchWithTrace()</text>
+
+  <rect x="295" y="285" width="125" height="40" rx="4" fill="#fff" stroke="#e2e8f0"/>
+  <text x="357" y="300" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">2. Literal Lookup</text>
+  <text x="357" y="316" text-anchor="middle" fill="#64748b" font-size="10">O(1) hash</text>
+
+  <rect x="435" y="285" width="150" height="40" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+  <text x="510" y="300" text-anchor="middle" fill="#166534" font-size="11" font-weight="600">3. Template Match</text>
+  <text x="510" y="316" text-anchor="middle" fill="#166534" font-size="10">token walk + SlotType</text>
+
+  <!-- Arrows between resolution steps -->
+  <line x1="280" y1="305" x2="295" y2="305" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="287" y="298" fill="#dc2626" font-size="9">miss</text>
+  <line x1="420" y1="305" x2="435" y2="305" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="427" y="298" fill="#dc2626" font-size="9">miss</text>
+
+  <!-- Result -->
+  <text x="370" y="355" text-anchor="middle" fill="#334155" font-size="11">New utterance: "Transfer £250 from C to D"</text>
+  <text x="370" y="375" text-anchor="middle" fill="#059669" font-size="12" font-weight="500">→ Resolved(transfer-funds, {amount=£250, source=C, target=D})</text>
+
+  <!-- Arrow from storage down to resolution -->
+  <path d="M607,190 L607,240 L510,240 L510,285" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrow-green)"/>
+  <text x="620" y="220" fill="#059669" font-size="10">feeds</text>
+</svg>
