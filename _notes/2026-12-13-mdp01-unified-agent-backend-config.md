@@ -86,9 +86,21 @@ Credentials still go through `AgentManifestProcessor` → `LlmCredentialStore`. 
 
 The `AgentConcurrencyGate` override also held: if the gate is active, `maxConcurrentSessions()` returns 0 regardless of what the manifest says. The manifest can suggest a concurrency limit; the gate can override it. That precedence is correct.
 
-## What's Still Open
+## Embedding Models — A Second Key
 
-The embedding model backends (`openAiEmbeddingModelBackend`, `geminiEmbeddingModelBackend`) were left with hardcoded model names. `OllamaBeans` reads the embedding model from the manifest; the other two don't. That inconsistency is filed as #1148 — a small follow-on that completes the picture.
+The embedding model backends were the last holdout. `openAiEmbeddingModelBackend` hardcoded `text-embedding-3-small`; `geminiEmbeddingModelBackend` hardcoded `text-embedding-004`. Neither consulted the manifest.
+
+The fix followed the same `manifestProps` + `resolveEmbeddingModel` pattern. One decision worth recording: the manifest key is `default-embedding-model`, not `default-model`. OpenAI and Gemini use fundamentally different models for chat and embedding — `gpt-4.1` and `text-embedding-3-small` are not interchangeable. Ollama gets away with `default-model` for both because the same model often serves both roles there.
+
+| Backend | Vendor key | Chat model key | Embedding model key |
+|---------|-----------|----------------|---------------------|
+| Claude CLI | `claude` | `default-model` | — |
+| Anthropic HTTP | `anthropic` | `default-model` | — |
+| OpenAI | `openai` | `default-model` | `default-embedding-model` |
+| Gemini | `gemini` | `default-model` | `default-embedding-model` |
+| Ollama | `ollama` | `default-model` | `default-model` |
+
+The full configuration surface is now manifest-driven across all providers.
 
 ## 31 Tests, Zero CDI Required
 
