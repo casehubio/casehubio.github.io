@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="system-ui, sans-serif" font-size="12">
+  <text x="180" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">Before</text>
+  <text x="580" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">After</text>
+
+  <!-- Divider -->
+  <line x1="380" y1="10" x2="380" y2="370" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="8,4"/>
+
+  <!-- BEFORE: connection-management -->
+  <rect x="30" y="45" width="300" height="70" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="180" y="68" text-anchor="middle" font-weight="600" fill="#991b1b">pages-connection-management</text>
+  <text x="180" y="86" text-anchor="middle" fill="#7f1d1d" font-size="11">OAuth connections + Passkeys</text>
+  <text x="180" y="102" text-anchor="middle" fill="#7f1d1d" font-size="11">+ admin setup panel (mixed)</text>
+
+  <!-- BEFORE: credential-vault -->
+  <rect x="30" y="130" width="300" height="60" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="180" y="153" text-anchor="middle" font-weight="600" fill="#991b1b">pages-credential-vault</text>
+  <text x="180" y="171" text-anchor="middle" fill="#7f1d1d" font-size="11">Platform-generated credentials (create/rotate/revoke)</text>
+
+  <!-- BEFORE: credential-paste -->
+  <rect x="30" y="205" width="300" height="50" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="180" y="228" text-anchor="middle" font-weight="600" fill="#991b1b">pages-credential-paste</text>
+  <text x="180" y="244" text-anchor="middle" fill="#7f1d1d" font-size="11">Standalone paste form</text>
+
+  <!-- BEFORE: identity-profile -->
+  <rect x="30" y="270" width="300" height="70" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="180" y="293" text-anchor="middle" font-weight="600" fill="#92400e">pages-identity-profile</text>
+  <text x="180" y="311" text-anchor="middle" fill="#78350f" font-size="11">Identity + Passkeys + Connections + API Keys</text>
+  <text x="180" y="327" text-anchor="middle" fill="#78350f" font-size="11">(duplicated data from above)</text>
+
+  <!-- AFTER: credential-management -->
+  <rect x="430" y="45" width="300" height="100" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="580" y="68" text-anchor="middle" font-weight="600" fill="#166534">pages-credential-management</text>
+  <line x1="450" y1="78" x2="710" y2="78" stroke="#86efac" stroke-width="0.8"/>
+  <text x="440" y="96" fill="#166534" font-size="11">Provider rows (OAuth + pasted, per provider)</text>
+  <text x="440" y="112" fill="#166534" font-size="11">Platform credentials section</text>
+  <text x="440" y="128" fill="#166534" font-size="11">Inline add panels (OAuth / paste method choice)</text>
+
+  <!-- AFTER: provider-admin -->
+  <rect x="430" y="160" width="300" height="60" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="580" y="183" text-anchor="middle" font-weight="600" fill="#1e40af">pages-provider-admin</text>
+  <text x="580" y="201" text-anchor="middle" fill="#1e3a8a" font-size="11">Admin-only: client ID, client secret, redirect URI</text>
+
+  <!-- AFTER: identity-profile (trimmed) -->
+  <rect x="430" y="235" width="300" height="60" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="580" y="258" text-anchor="middle" font-weight="600" fill="#166534">pages-identity-profile</text>
+  <text x="580" y="276" text-anchor="middle" fill="#166534" font-size="11">Identity + Passkeys only (trimmed)</text>
+
+  <!-- Labels -->
+  <text x="580" y="320" text-anchor="middle" fill="#64748b" font-size="11" font-style="italic">3 deleted components, 1 trimmed,</text>
+  <text x="580" y="336" text-anchor="middle" fill="#64748b" font-size="11" font-style="italic">2 new, clean user/admin separation</text>
+</svg>
