@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#222">Named OAuth Connection Flow</text>
+
+  <!-- UI Layer -->
+  <rect x="20" y="50" width="680" height="80" rx="6" fill="#f0f4ff" stroke="#b3c6ff" stroke-width="1"/>
+  <text x="30" y="68" font-size="11" fill="#4466aa" font-weight="600">UI (pages-auth)</text>
+
+  <rect x="40" y="78" width="140" height="38" rx="4" fill="#fff" stroke="#8899cc"/>
+  <text x="110" y="102" text-anchor="middle" font-size="12">provider-status-row</text>
+
+  <rect x="210" y="78" width="100" height="38" rx="4" fill="#fff" stroke="#8899cc"/>
+  <text x="260" y="102" text-anchor="middle" font-size="12">name prompt</text>
+
+  <rect x="340" y="78" width="120" height="38" rx="4" fill="#fff" stroke="#8899cc"/>
+  <text x="400" y="102" text-anchor="middle" font-size="12">auth-controller</text>
+
+  <rect x="490" y="78" width="120" height="38" rx="4" fill="#fff" stroke="#8899cc"/>
+  <text x="550" y="102" text-anchor="middle" font-size="12">credential-row</text>
+
+  <!-- Arrows in UI -->
+  <line x1="180" y1="97" x2="208" y2="97" stroke="#555" marker-end="url(#arrow)"/>
+  <line x1="310" y1="97" x2="338" y2="97" stroke="#555" marker-end="url(#arrow)"/>
+  <text x="295" y="90" text-anchor="middle" font-size="10" fill="#666">connectionName</text>
+
+  <!-- Backend Layer -->
+  <rect x="20" y="160" width="680" height="80" rx="6" fill="#f0fff4" stroke="#8cc8a0" stroke-width="1"/>
+  <text x="30" y="178" font-size="11" fill="#336644" font-weight="600">Backend (examples server)</text>
+
+  <rect x="40" y="188" width="150" height="38" rx="4" fill="#fff" stroke="#66aa77"/>
+  <text x="115" y="212" text-anchor="middle" font-size="12">SocialAuthResource</text>
+
+  <rect x="220" y="188" width="150" height="38" rx="4" fill="#fff" stroke="#66aa77"/>
+  <text x="295" y="212" text-anchor="middle" font-size="12">ConnectionResource</text>
+
+  <text x="295" y="230" text-anchor="middle" font-size="10" fill="#666">/disconnect/{provider}/{name}</text>
+
+  <!-- Platform Layer -->
+  <rect x="20" y="270" width="680" height="110" rx="6" fill="#fff8f0" stroke="#ccaa77" stroke-width="1"/>
+  <text x="30" y="288" font-size="11" fill="#886633" font-weight="600">Platform</text>
+
+  <rect x="40" y="298" width="200" height="38" rx="4" fill="#fff" stroke="#ccaa77"/>
+  <text x="140" y="322" text-anchor="middle" font-size="12">AbstractOAuthProvider</text>
+
+  <rect x="270" y="298" width="200" height="38" rx="4" fill="#fff" stroke="#ccaa77"/>
+  <text x="370" y="322" text-anchor="middle" font-size="12">ServiceConnectionProvider</text>
+
+  <rect x="500" y="298" width="180" height="38" rx="4" fill="#fff" stroke="#ccaa77"/>
+  <text x="590" y="322" text-anchor="middle" font-size="12">OAuthTokenStore</text>
+
+  <!-- data map label -->
+  <text x="140" y="350" text-anchor="middle" font-size="10" fill="#886633">data.get("connectionName")</text>
+
+  <!-- listConnections label -->
+  <text x="370" y="350" text-anchor="middle" font-size="10" fill="#886633">builds from records directly</text>
+
+  <!-- key label -->
+  <text x="590" y="350" text-anchor="middle" font-size="10" fill="#886633">key: actor|provider|tenancy|name</text>
+
+  <!-- Vertical arrows -->
+  <line x1="115" y1="116" x2="115" y2="186" stroke="#555" marker-end="url(#arrow)"/>
+  <text x="125" y="155" font-size="10" fill="#666">callback body</text>
+
+  <line x1="115" y1="226" x2="140" y2="296" stroke="#555" marker-end="url(#arrow)"/>
+  <text x="85" y="265" font-size="10" fill="#666">data map</text>
+
+  <line x1="370" y1="226" x2="370" y2="296" stroke="#555" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+
+  <!-- Store arrow -->
+  <line x1="240" y1="317" x2="498" y2="317" stroke="#555" marker-end="url(#arrow)"/>
+  <text x="380" y="310" text-anchor="middle" font-size="10" fill="#666">store(record with name)</text>
+
+  <!-- Legend -->
+  <rect x="20" y="395" width="680" height="22" rx="3" fill="#f8f8f8" stroke="#ddd"/>
+  <text x="30" y="411" font-size="11" fill="#555">New in this change: name prompt, connectionName in callback/data map, named disconnect, name on credential rows</text>
+</svg>
