@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="productive" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="cleanup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="noop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Gestation Convergence Profile — Darwin Biographical Engram</text>
+
+  <!-- Chart area -->
+  <g transform="translate(80, 50)">
+    <!-- Background zones -->
+    <rect x="0" y="0" width="300" height="230" fill="url(#productive)" rx="4"/>
+    <rect x="300" y="0" width="100" height="230" fill="url(#cleanup)" rx="4"/>
+    <rect x="400" y="0" width="200" height="230" fill="url(#noop)" rx="4"/>
+
+    <!-- Zone labels -->
+    <text x="150" y="-8" text-anchor="middle" font-size="11" fill="#2563eb" font-weight="500">PRODUCTIVE</text>
+    <text x="350" y="-8" text-anchor="middle" font-size="11" fill="#d97706" font-weight="500">CLEANUP</text>
+    <text x="500" y="-8" text-anchor="middle" font-size="11" fill="#94a3b8" font-weight="500">NO-OP</text>
+
+    <!-- Y axis -->
+    <line x1="0" y1="0" x2="0" y2="230" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="-10" y="5" text-anchor="end" font-size="9" fill="#64748b">7000</text>
+    <text x="-10" y="82" text-anchor="end" font-size="9" fill="#64748b">4667</text>
+    <text x="-10" y="159" text-anchor="end" font-size="9" fill="#64748b">2333</text>
+    <text x="-10" y="233" text-anchor="end" font-size="9" fill="#64748b">0</text>
+    <line x1="-4" y1="0" x2="0" y2="0" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="-4" y1="77" x2="600" y2="77" stroke="#e2e8f0" stroke-width="0.5" stroke-dasharray="4,4"/>
+    <line x1="-4" y1="154" x2="600" y2="154" stroke="#e2e8f0" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+    <!-- X axis -->
+    <line x1="0" y1="230" x2="600" y2="230" stroke="#cbd5e1" stroke-width="1"/>
+
+    <!-- Bars — structural mutations -->
+    <rect x="20" y="24" width="60" height="206" fill="#3b82f6" rx="3" opacity="0.85"/>
+    <text x="50" y="18" text-anchor="middle" font-size="9" fill="#1e40af" font-weight="600">6265</text>
+
+    <rect x="120" y="10" width="60" height="220" fill="#3b82f6" rx="3" opacity="0.85"/>
+    <text x="150" y="4" text-anchor="middle" font-size="9" fill="#1e40af" font-weight="600">6696</text>
+
+    <rect x="220" y="57" width="60" height="173" fill="#3b82f6" rx="3" opacity="0.75"/>
+    <text x="250" y="51" text-anchor="middle" font-size="9" fill="#1e40af" font-weight="600">5244</text>
+
+    <rect x="320" y="229" width="60" height="1" fill="#f59e0b" rx="1"/>
+    <text x="350" y="224" text-anchor="middle" font-size="9" fill="#b45309" font-weight="500">3</text>
+
+    <rect x="420" y="230" width="60" height="0" fill="#94a3b8"/>
+    <text x="450" y="224" text-anchor="middle" font-size="9" fill="#94a3b8">0</text>
+
+    <rect x="520" y="230" width="60" height="0" fill="#94a3b8"/>
+    <text x="550" y="224" text-anchor="middle" font-size="9" fill="#94a3b8">0</text>
+
+    <!-- Pass labels -->
+    <text x="50" y="250" text-anchor="middle" font-size="10" fill="#475569">Pass 0</text>
+    <text x="150" y="250" text-anchor="middle" font-size="10" fill="#475569">Pass 1</text>
+    <text x="250" y="250" text-anchor="middle" font-size="10" fill="#475569">Pass 2</text>
+    <text x="350" y="250" text-anchor="middle" font-size="10" fill="#475569">Pass 3</text>
+    <text x="450" y="250" text-anchor="middle" font-size="10" fill="#475569">Pass 4</text>
+    <text x="550" y="250" text-anchor="middle" font-size="10" fill="#475569">Pass 5+</text>
+
+    <!-- Annotations -->
+    <text x="50" y="268" text-anchor="middle" font-size="8" fill="#6b7280">50 nodes</text>
+    <text x="50" y="278" text-anchor="middle" font-size="8" fill="#6b7280">5746 edges</text>
+    <text x="150" y="268" text-anchor="middle" font-size="8" fill="#6b7280">50 nodes</text>
+    <text x="150" y="278" text-anchor="middle" font-size="8" fill="#6b7280">6086 edges</text>
+    <text x="250" y="268" text-anchor="middle" font-size="8" fill="#6b7280">42 nodes</text>
+    <text x="250" y="278" text-anchor="middle" font-size="8" fill="#6b7280">4831 edges</text>
+    <text x="350" y="268" text-anchor="middle" font-size="8" fill="#6b7280">3 merges</text>
+    <text x="350" y="278" text-anchor="middle" font-size="8" fill="#6b7280">only</text>
+  </g>
+</svg>
