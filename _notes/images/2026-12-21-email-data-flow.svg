@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <style>
+      .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 6; }
+      .box-new { fill: #ecfdf5; stroke: #6ee7b7; stroke-width: 2; rx: 6; }
+      .label { font-weight: 600; fill: #1e293b; font-size: 13px; }
+      .field { fill: #64748b; font-size: 11px; font-family: 'SF Mono', 'Fira Code', monospace; }
+      .field-new { fill: #059669; font-size: 11px; font-weight: 600; font-family: 'SF Mono', 'Fira Code', monospace; }
+      .arrow { stroke: #475569; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+      .arrow-new { stroke: #059669; stroke-width: 2; fill: none; marker-end: url(#arrow); stroke-dasharray: 6,3; }
+      .note { fill: #94a3b8; font-size: 10px; font-style: italic; }
+    </style>
+  </defs>
+
+  <!-- OAuthIdentity -->
+  <rect class="box" x="20" y="30" width="160" height="90"/>
+  <text class="label" x="100" y="52" text-anchor="middle">OAuthIdentity</text>
+  <text class="field" x="34" y="72">externalId</text>
+  <text class="field-new" x="34" y="88">email</text>
+  <text class="field" x="34" y="104">displayName</text>
+
+  <!-- Arrow: OAuthIdentity → verify() -->
+  <path class="arrow" d="M180,75 L220,75"/>
+
+  <!-- verify() box -->
+  <rect class="box" x="222" y="45" width="180" height="55"/>
+  <text class="label" x="312" y="68" text-anchor="middle">verify()</text>
+  <text class="field" x="236" y="86">extractIdentity(tokens)</text>
+
+  <!-- Arrow: verify() → OAuthTokenRecord -->
+  <path class="arrow-new" d="M312,100 L312,140"/>
+  <text class="note" x="320" y="128">identity.email()</text>
+
+  <!-- OAuthTokenRecord -->
+  <rect class="box-new" x="222" y="142" width="180" height="110"/>
+  <text class="label" x="312" y="164" text-anchor="middle">OAuthTokenRecord</text>
+  <text class="field" x="236" y="184">actorId, provider, ...</text>
+  <text class="field" x="236" y="200">name, isDefault</text>
+  <text class="field-new" x="236" y="218">email ← NEW</text>
+  <text class="note" x="236" y="240">platform-api (zero-dep)</text>
+
+  <!-- Arrow: OAuthTokenRecord → OAuthTokenEntity -->
+  <path class="arrow-new" d="M312,252 L312,280"/>
+
+  <!-- OAuthTokenEntity -->
+  <rect class="box-new" x="222" y="282" width="180" height="40"/>
+  <text class="label" x="312" y="306" text-anchor="middle">OAuthTokenEntity</text>
+  <text class="note" x="236" y="316">authn-social-jpa-common</text>
+
+  <!-- Arrow: OAuthTokenRecord → ServiceConnection -->
+  <path class="arrow-new" d="M402,195 L460,195"/>
+  <text class="note" x="410" y="188">record.email()</text>
+
+  <!-- ServiceConnection -->
+  <rect class="box-new" x="462" y="142" width="220" height="110"/>
+  <text class="label" x="572" y="164" text-anchor="middle">ServiceConnection</text>
+  <text class="field" x="476" y="184">status, grantedScopes, ...</text>
+  <text class="field" x="476" y="200">name, isDefault</text>
+  <text class="field-new" x="476" y="218">email ← NEW</text>
+  <text class="note" x="476" y="240">platform-api (zero-dep)</text>
+
+  <!-- Arrow: ServiceConnection → UI -->
+  <path class="arrow" d="M682,195 L710,195"/>
+  <rect class="box" x="540" y="270" width="140" height="40"/>
+  <text class="label" x="610" y="294" text-anchor="middle">UI / REST / GraphQL</text>
+
+  <!-- Arrow down to UI -->
+  <path class="arrow" d="M572,252 L572,270"/>
+
+  <!-- listConnections label -->
+  <rect class="box" x="462" y="45" width="220" height="55"/>
+  <text class="label" x="572" y="68" text-anchor="middle">ServiceConnectionProviderCore</text>
+  <text class="field" x="476" y="86">listConnections(), getConnection()</text>
+
+  <!-- Arrow: Provider → ServiceConnection -->
+  <path class="arrow" d="M572,100 L572,142"/>
+</svg>
