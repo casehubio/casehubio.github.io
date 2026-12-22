@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#374151" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <rect width="680" height="320" fill="#fafafa" rx="4"/>
+
+  <!-- Title -->
+  <text x="340" y="25" text-anchor="middle" font-weight="600" fill="#374151" font-size="14">extractIdentity() — two paths</text>
+
+  <!-- Token response -->
+  <rect x="240" y="45" width="200" height="45" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="340" y="62" text-anchor="middle" font-weight="600" fill="#312e81">OAuthTokenResponse</text>
+  <text x="340" y="78" text-anchor="middle" fill="#4338ca" font-size="11">accessToken, idToken, ...</text>
+
+  <!-- Decision diamond -->
+  <polygon points="340,120 410,155 340,190 270,155" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+  <text x="340" y="158" text-anchor="middle" fill="#374151" font-size="11">identityEndpoint?</text>
+
+  <!-- Arrow from token to decision -->
+  <line x1="340" y1="90" x2="340" y2="120" stroke="#374151" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Left path: userinfo endpoint -->
+  <text x="195" y="148" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="600">not null</text>
+  <line x1="270" y1="155" x2="160" y2="155" stroke="#374151" stroke-width="1.2"/>
+  <line x1="160" y1="155" x2="160" y2="210" stroke="#374151" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <rect x="50" y="212" width="220" height="50" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="160" y="233" text-anchor="middle" font-weight="600" fill="#14532d">fetchUserInfo()</text>
+  <text x="160" y="250" text-anchor="middle" fill="#166534" font-size="11">GitHub, Google, Microsoft, ...</text>
+
+  <!-- Right path: ID token -->
+  <text x="485" y="148" text-anchor="middle" fill="#d97706" font-size="11" font-weight="600">null</text>
+  <line x1="410" y1="155" x2="520" y2="155" stroke="#374151" stroke-width="1.2"/>
+  <line x1="520" y1="155" x2="520" y2="210" stroke="#374151" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <rect x="410" y="212" width="220" height="50" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="520" y="233" text-anchor="middle" font-weight="600" fill="#78350f">parsePayload(idToken)</text>
+  <text x="520" y="250" text-anchor="middle" fill="#92400e" font-size="11">Apple (claims in JWT)</text>
+
+  <!-- Converge to identity mapping -->
+  <line x1="160" y1="262" x2="160" y2="285" stroke="#374151" stroke-width="1.2"/>
+  <line x1="520" y1="262" x2="520" y2="285" stroke="#374151" stroke-width="1.2"/>
+  <line x1="160" y1="285" x2="520" y2="285" stroke="#374151" stroke-width="1.2"/>
+  <line x1="340" y1="285" x2="340" y2="298" stroke="#374151" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <text x="340" y="313" text-anchor="middle" fill="#374151" font-size="12">→ apply identityMapping → OAuthIdentity</text>
+</svg>
