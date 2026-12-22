@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" font-family="system-ui, -apple-system, sans-serif">
+  <rect x="0" y="0" width="720" height="170" fill="#ffffff"/>
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">34 pieces of four briefs, by what the engine does with each</text>
+
+  <!-- one sentence = 18.8 px -->
+  <g transform="translate(40, 48)">
+    <rect x="0" y="0" width="56.5" height="44" fill="#1d4ed8"/>
+    <rect x="56.5" y="0" width="150.6" height="44" fill="#60a5fa"/>
+    <rect x="207.1" y="0" width="112.9" height="44" fill="#f59e0b"/>
+    <rect x="320" y="0" width="263.5" height="44" fill="#94a3b8"/>
+    <rect x="583.5" y="0" width="56.5" height="44" fill="#dc2626"/>
+
+    <g font-size="17" font-weight="700" text-anchor="middle" fill="#ffffff">
+      <text x="28" y="28">3</text>
+      <text x="132" y="28" fill="#0f172a">8</text>
+      <text x="263.5" y="28" fill="#0f172a">6</text>
+      <text x="451.5" y="28" fill="#0f172a">14</text>
+      <text x="612" y="28">3</text>
+    </g>
+
+    <g font-size="12" font-weight="600" text-anchor="middle" fill="#1e293b">
+      <text x="28" y="64">said</text>
+      <text x="132" y="64">said as a number</text>
+      <text x="263.5" y="64">held, not said</text>
+      <text x="451.5" y="64">place, not filled</text>
+      <text x="612" y="64">no place</text>
+    </g>
+    <g font-size="10.5" text-anchor="middle" fill="#64748b">
+      <text x="28" y="80">in words</text>
+      <text x="132" y="80">a number or a fragment</text>
+      <text x="263.5" y="80">stored, never printed</text>
+      <text x="451.5" y="80">a construct, but no value in this test</text>
+      <text x="612" y="80">no construct</text>
+    </g>
+
+    <!-- brackets -->
+    <g stroke="#475569" stroke-width="1" fill="none">
+      <path d="M 0 98 v 6 h 320 v -6"/>
+      <path d="M 320 98 v 6 h 320 v -6"/>
+    </g>
+    <g font-size="11" text-anchor="middle" fill="#475569">
+      <text x="160" y="118">17 where the engine holds a value</text>
+      <text x="480" y="118">17 where it holds none</text>
+    </g>
+  </g>
+</svg>
