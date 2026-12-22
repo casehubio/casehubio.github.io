@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" font-family="system-ui, -apple-system, sans-serif">
+  <style>
+    .box { rx: 8; stroke-width: 1.5; }
+    .ui { fill: #1a1a2e; stroke: #53d8fb; }
+    .orch { fill: #1a1a2e; stroke: #e94560; }
+    .prov { fill: #1a1a2e; stroke: #0f3460; }
+    .store { fill: #1a1a2e; stroke: #6a5acd; }
+    .label { fill: #eee; font-size: 11px; font-weight: 500; }
+    .step { fill: #aaa; font-size: 10px; }
+    .arrow { stroke: #666; stroke-width: 1.2; fill: none; marker-end: url(#arrowhead); }
+    .note { fill: #888; font-size: 9px; font-style: italic; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#666"/>
+    </marker>
+  </defs>
+
+  <!-- Column labels -->
+  <text class="label" x="80" y="20" text-anchor="middle" fill="#53d8fb">UI</text>
+  <text class="label" x="270" y="20" text-anchor="middle" fill="#e94560">Orchestrator</text>
+  <text class="label" x="460" y="20" text-anchor="middle" fill="#0f3460">Provider</text>
+  <text class="label" x="620" y="20" text-anchor="middle" fill="#6a5acd">Stores</text>
+
+  <!-- Step 1: initiate -->
+  <rect class="box ui" x="20" y="40" width="120" height="30"/>
+  <text class="label" x="80" y="59" text-anchor="middle">initiate(ctx)</text>
+  <path class="arrow" d="M 140 55 L 190 55"/>
+
+  <rect class="box orch" x="190" y="40" width="160" height="30"/>
+  <text class="label" x="270" y="59" text-anchor="middle">generate flowId</text>
+  <path class="arrow" d="M 350 55 L 390 55"/>
+
+  <rect class="box prov" x="390" y="40" width="140" height="30"/>
+  <text class="label" x="460" y="59" text-anchor="middle">initiate(flowId)</text>
+  <path class="arrow" d="M 460 70 L 460 85 L 270 85 L 270 95"/>
+
+  <text class="step" x="310" y="82">DisplayChallenge</text>
+
+  <rect class="box orch" x="190" y="95" width="160" height="30"/>
+  <text class="label" x="270" y="114" text-anchor="middle">store FlowRecord</text>
+  <path class="arrow" d="M 350 110 L 560 110"/>
+
+  <rect class="box store" x="560" y="95" width="120" height="30"/>
+  <text class="label" x="620" y="114" text-anchor="middle">FlowStateStore</text>
+
+  <!-- Step 2: render QR -->
+  <rect class="box ui" x="20" y="145" width="120" height="30"/>
+  <text class="label" x="80" y="164" text-anchor="middle">render QR code</text>
+  <text class="note" x="80" y="192" text-anchor="middle">user scans with phone</text>
+
+  <!-- Step 3: advance (poll) -->
+  <rect class="box ui" x="20" y="205" width="120" height="30"/>
+  <text class="label" x="80" y="224" text-anchor="middle">advance(flowId)</text>
+  <path class="arrow" d="M 140 220 L 190 220"/>
+
+  <rect class="box orch" x="190" y="205" width="160" height="30"/>
+  <text class="label" x="270" y="224" text-anchor="middle">verify actor + tenant</text>
+  <path class="arrow" d="M 350 220 L 390 220"/>
+
+  <rect class="box prov" x="390" y="205" width="140" height="30"/>
+  <text class="label" x="460" y="224" text-anchor="middle">advance(flowId)</text>
+  <path class="arrow" d="M 460 235 L 460 255 L 270 255 L 270 265"/>
+
+  <text class="step" x="310" y="252">Complete(connectionData)</text>
+
+  <!-- Step 4: store connection -->
+  <rect class="box orch" x="190" y="265" width="160" height="30"/>
+  <text class="label" x="270" y="284" text-anchor="middle">store connection</text>
+  <path class="arrow" d="M 350 280 L 560 280"/>
+
+  <rect class="box store" x="560" y="265" width="120" height="30"/>
+  <text class="label" x="620" y="284" text-anchor="middle">ConnectionStore</text>
+
+  <!-- Step 5: cleanup -->
+  <rect class="box orch" x="190" y="305" width="160" height="30"/>
+  <text class="label" x="270" y="324" text-anchor="middle">complete(flowId)</text>
+  <path class="arrow" d="M 190 310 L 140 310 L 140 300"/>
+
+  <rect class="box ui" x="20" y="295" width="120" height="30"/>
+  <text class="label" x="80" y="314" text-anchor="middle">show success</text>
+</svg>
