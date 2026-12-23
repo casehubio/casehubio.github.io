@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- Browser layer -->
+  <rect x="20" y="20" width="680" height="80" rx="6" fill="#f0f4ff" stroke="#93a3c4" stroke-width="1.5"/>
+  <text x="40" y="45" font-weight="600" fill="#2c3e6b">Browser</text>
+  <rect x="40" y="55" width="120" height="35" rx="4" fill="#fff" stroke="#93a3c4"/>
+  <text x="60" y="78" fill="#333">Dashboard</text>
+  <rect x="180" y="55" width="180" height="35" rx="4" fill="#e8f5e9" stroke="#66bb6a"/>
+  <text x="195" y="78" fill="#2e7d32">pages-provider-status-row</text>
+  <rect x="380" y="55" width="160" height="35" rx="4" fill="#e8f5e9" stroke="#66bb6a"/>
+  <text x="400" y="78" fill="#2e7d32">pages-status-step-list</text>
+  <rect x="560" y="55" width="120" height="35" rx="4" fill="#fff" stroke="#93a3c4"/>
+  <text x="580" y="78" fill="#333">Data Panel</text>
+
+  <!-- Arrow browser → quarkus -->
+  <line x1="360" y1="100" x2="360" y2="140" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <text x="370" y="125" fill="#888" font-size="11">REST JSON</text>
+
+  <!-- Quarkus layer -->
+  <rect x="20" y="140" width="680" height="90" rx="6" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+  <text x="40" y="165" font-weight="600" fill="#e65100">Quarkus HTTP (port 8085)</text>
+  <rect x="40" y="175" width="140" height="40" rx="4" fill="#fff" stroke="#f9a825"/>
+  <text x="55" y="200" fill="#333">FixtureResource</text>
+  <rect x="200" y="175" width="170" height="40" rx="4" fill="#fff" stroke="#f9a825"/>
+  <text x="210" y="200" fill="#333">OAuthProviderBridge</text>
+  <rect x="390" y="175" width="140" height="40" rx="4" fill="#fff" stroke="#f9a825"/>
+  <text x="410" y="200" fill="#333">FixtureBeans</text>
+  <rect x="550" y="175" width="130" height="40" rx="4" fill="#fff3e0" stroke="#ff9800"/>
+  <text x="560" y="200" fill="#e65100">pages-bundle.js</text>
+
+  <!-- Arrow quarkus → lifecycle -->
+  <line x1="110" y1="230" x2="110" y2="270" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="285" y1="230" x2="285" y2="270" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+  <!-- Connector lifecycle layer -->
+  <rect x="20" y="270" width="460" height="60" rx="6" fill="#fce4ec" stroke="#e57373" stroke-width="1.5"/>
+  <text x="40" y="295" font-weight="600" fill="#c62828">connector-lifecycle (build-time CDI)</text>
+  <text x="40" y="315" fill="#555" font-size="11">ConnectorRegistry · ProviderCredentialFacade · GoalRegistry · GoalStateEvaluator</text>
+
+  <!-- Credential stores -->
+  <rect x="500" y="270" width="200" height="60" rx="6" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.5"/>
+  <text x="520" y="295" font-weight="600" fill="#283593">Credential Stores</text>
+  <text x="520" y="315" fill="#555" font-size="11">credentials.yaml · oauth-providers.json</text>
+
+  <!-- Arrow bridge → credential stores -->
+  <line x1="370" y1="215" x2="500" y2="290" stroke="#555" stroke-width="1" stroke-dasharray="4" marker-end="url(#arrowhead)"/>
+
+  <!-- Connector modules -->
+  <rect x="20" y="350" width="680" height="50" rx="6" fill="#f3e5f5" stroke="#ab47bc" stroke-width="1.5"/>
+  <text x="40" y="375" font-weight="600" fill="#6a1b9a">16 Connector Modules</text>
+  <text x="40" y="393" fill="#555" font-size="11">numbrrs · twilio · signal · telegram · discord · gmail · outlook · drive · calendar · contacts · github · jmap · ...</text>
+
+  <!-- Arrow lifecycle → connectors -->
+  <line x1="250" y1="330" x2="250" y2="350" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+</svg>
