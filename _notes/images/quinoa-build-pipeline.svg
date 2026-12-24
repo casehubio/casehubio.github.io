@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#222">Fixture Pages Bundle — Build Pipeline</text>
+
+  <!-- Before box -->
+  <rect x="20" y="55" width="320" height="90" rx="6" fill="#fff0f0" stroke="#d44" stroke-width="1.5"/>
+  <text x="180" y="75" text-anchor="middle" font-weight="600" fill="#b33" font-size="12">BEFORE — checked into git</text>
+  <text x="40" y="98" fill="#555" font-size="12">pages-bundle.js</text>
+  <text x="250" y="98" fill="#b33" font-size="12" font-weight="600">1.1 MB</text>
+  <text x="40" y="118" fill="#888" font-size="11">Hand-built from Pages repo workspace</text>
+  <text x="40" y="134" fill="#888" font-size="11">29,205 lines, unminified</text>
+
+  <!-- After box -->
+  <rect x="380" y="55" width="320" height="90" rx="6" fill="#f0fff0" stroke="#4a4" stroke-width="1.5"/>
+  <text x="540" y="75" text-anchor="middle" font-weight="600" fill="#3a3" font-size="12">AFTER — built by Quinoa</text>
+  <text x="400" y="98" fill="#555" font-size="12">pages-bundle.js</text>
+  <text x="610" y="98" fill="#3a3" font-size="12" font-weight="600">244 KB</text>
+  <text x="400" y="118" fill="#888" font-size="11">Generated during mvn package</text>
+  <text x="400" y="134" fill="#888" font-size="11">Minified, not in git</text>
+
+  <!-- Arrow between -->
+  <line x1="345" y1="100" x2="375" y2="100" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Pipeline stages -->
+  <rect x="20" y="175" width="140" height="65" rx="5" fill="#e8f0fe" stroke="#4285f4" stroke-width="1"/>
+  <text x="90" y="198" text-anchor="middle" font-weight="600" fill="#1a56db" font-size="11">maven-dependency</text>
+  <text x="90" y="215" text-anchor="middle" fill="#555" font-size="10">unpack pages-npm</text>
+  <text x="90" y="228" text-anchor="middle" fill="#888" font-size="9">phase: initialize</text>
+
+  <line x1="165" y1="207" x2="195" y2="207" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <rect x="200" y="175" width="140" height="65" rx="5" fill="#e8f0fe" stroke="#4285f4" stroke-width="1"/>
+  <text x="270" y="198" text-anchor="middle" font-weight="600" fill="#1a56db" font-size="11">strip-internal-deps</text>
+  <text x="270" y="215" text-anchor="middle" fill="#555" font-size="10">remove @casehubio/*</text>
+  <text x="270" y="228" text-anchor="middle" fill="#888" font-size="9">phase: generate-sources</text>
+
+  <line x1="345" y1="207" x2="375" y2="207" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <rect x="380" y="175" width="140" height="65" rx="5" fill="#e8f0fe" stroke="#4285f4" stroke-width="1"/>
+  <text x="450" y="198" text-anchor="middle" font-weight="600" fill="#1a56db" font-size="11">yarn install</text>
+  <text x="450" y="215" text-anchor="middle" fill="#555" font-size="10">+ link @casehubio</text>
+  <text x="450" y="228" text-anchor="middle" fill="#888" font-size="9">Quinoa install step</text>
+
+  <line x1="525" y1="207" x2="555" y2="207" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <rect x="560" y="175" width="140" height="65" rx="5" fill="#fef3e8" stroke="#f4a742" stroke-width="1"/>
+  <text x="630" y="198" text-anchor="middle" font-weight="600" fill="#b36b00" font-size="11">esbuild</text>
+  <text x="630" y="215" text-anchor="middle" fill="#555" font-size="10">bundle + minify</text>
+  <text x="630" y="228" text-anchor="middle" fill="#888" font-size="9">Quinoa build step</text>
+
+  <!-- Source packages -->
+  <rect x="20" y="270" width="680" height="55" rx="5" fill="#f8f8f8" stroke="#ccc" stroke-width="1"/>
+  <text x="40" y="292" font-weight="600" fill="#555" font-size="11">casehub-pages-npm Maven JAR →</text>
+  <text x="260" y="292" fill="#666" font-size="11">@casehubio/pages-auth</text>
+  <text x="420" y="292" fill="#666" font-size="11">@casehubio/pages-primitives</text>
+  <text x="610" y="292" fill="#666" font-size="11">@casehubio/pages-ui</text>
+  <text x="40" y="312" fill="#888" font-size="10">+ lit, zod, jsonata, @lit/reactive-element as npm dependencies</text>
+</svg>
