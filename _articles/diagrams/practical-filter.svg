@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" font-family="'Inter', 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <marker id="f-arrow" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 3.5 L 0 7 z" fill="#64748b"/>
+    </marker>
+    <marker id="f-arrow-green" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 3.5 L 0 7 z" fill="#16a34a"/>
+    </marker>
+    <marker id="f-arrow-amber" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 3.5 L 0 7 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="720" height="350" fill="#fafafa" rx="8"/>
+
+  <text x="360" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">The Practical Filter — Three Questions</text>
+
+  <!-- Input -->
+  <rect x="20" y="55" width="140" height="45" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="90" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a5f">Platform capability</text>
+  <text x="90" y="90" text-anchor="middle" font-size="10" fill="#3b82f6">from audit</text>
+
+  <!-- Q1 -->
+  <rect x="220" y="45" width="200" height="65" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="320" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Does it solve a problem</text>
+  <text x="320" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">we actually have?</text>
+  <text x="320" y="100" text-anchor="middle" font-size="10" fill="#94a3b8">not "could we use it?" but "do we need it?"</text>
+
+  <!-- Arrow in -->
+  <line x1="160" y1="77" x2="218" y2="77" stroke="#64748b" stroke-width="1.5" marker-end="url(#f-arrow)"/>
+
+  <!-- Q1 → No → Park -->
+  <rect x="500" y="45" width="180" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="590" y="65" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">Park — with unpark criteria</text>
+  <line x1="420" y1="60" x2="498" y2="60" stroke="#d97706" stroke-width="1.5" marker-end="url(#f-arrow-amber)"/>
+  <text x="460" y="54" text-anchor="middle" font-size="9" fill="#d97706">no</text>
+
+  <!-- Q2 -->
+  <rect x="220" y="145" width="200" height="65" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="320" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Do we have a hand-rolled</text>
+  <text x="320" y="180" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">version of this?</text>
+  <text x="320" y="200" text-anchor="middle" font-size="10" fill="#94a3b8">replace with platform, don't maintain both</text>
+
+  <!-- Q1 yes → Q2 -->
+  <line x1="320" y1="110" x2="320" y2="143" stroke="#16a34a" stroke-width="1.5" marker-end="url(#f-arrow-green)"/>
+  <text x="332" y="130" font-size="9" fill="#16a34a">yes</text>
+
+  <!-- Q3 -->
+  <rect x="220" y="245" width="200" height="65" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="320" y="266" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Would adoption require</text>
+  <text x="320" y="280" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">research to figure out?</text>
+  <text x="320" y="300" text-anchor="middle" font-size="10" fill="#94a3b8">if the integration path isn't obvious, it's not practical</text>
+
+  <!-- Q2 → Q3 -->
+  <line x1="320" y1="210" x2="320" y2="243" stroke="#64748b" stroke-width="1.5" marker-end="url(#f-arrow)"/>
+
+  <!-- Q3 → Yes → Park -->
+  <rect x="500" y="255" width="180" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="590" y="275" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">Park — needs concrete need first</text>
+  <line x1="420" y1="270" x2="498" y2="270" stroke="#d97706" stroke-width="1.5" marker-end="url(#f-arrow-amber)"/>
+  <text x="460" y="264" text-anchor="middle" font-size="9" fill="#d97706">yes</text>
+
+  <!-- Q3 → No → Epic -->
+  <rect x="500" y="305" width="180" height="30" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="590" y="325" text-anchor="middle" font-size="10" font-weight="600" fill="#14532d">Epic — wire it in, ship it</text>
+  <path d="M 320 310 Q 320 325 498 325" fill="none" stroke="#16a34a" stroke-width="1.5" marker-end="url(#f-arrow-green)"/>
+  <text x="400" y="332" text-anchor="middle" font-size="9" fill="#16a34a">no</text>
+
+  <!-- Q2 → Yes direct to Epic -->
+  <path d="M 420 177 Q 500 177 590 303" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#f-arrow-green)"/>
+  <text x="510" y="210" font-size="9" fill="#16a34a">yes → replace</text>
+</svg>

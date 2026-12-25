@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="'Inter', 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <marker id="dep-arrow" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 3.5 L 0 7 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect width="720" height="340" fill="#fafafa" rx="8"/>
+
+  <text x="360" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Epic Dependency Graph</text>
+
+  <!-- Epic 1: Foundation -->
+  <rect x="250" y="50" width="220" height="55" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="360" y="73" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">#298 Foundation Repair</text>
+  <text x="360" y="90" text-anchor="middle" font-size="10" fill="#a16207">ChatModel fix, RBAC, stale docs — S/Low</text>
+
+  <!-- Epic 2: Backend -->
+  <rect x="60" y="150" width="250" height="55" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text x="185" y="173" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a5f">#299 Declarative Review Intelligence</text>
+  <text x="185" y="190" text-anchor="middle" font-size="10" fill="#3b82f6">Approval gates, narratives, CBR — L/Med</text>
+
+  <!-- Epic 4: Operations (parallel) -->
+  <rect x="410" y="150" width="250" height="55" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="535" y="173" text-anchor="middle" font-size="12" font-weight="600" fill="#14532d">#301 Operations & Integration</text>
+  <text x="535" y="190" text-anchor="middle" font-size="10" fill="#16a34a">Confirmation, notifications, OAuth — M/Med</text>
+
+  <!-- Epic 3: UI -->
+  <rect x="60" y="250" width="250" height="55" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="185" y="273" text-anchor="middle" font-size="12" font-weight="600" fill="#312e81">#300 Review Intelligence UI</text>
+  <text x="185" y="290" text-anchor="middle" font-size="10" fill="#4f46e5">Mosaic, grid, push protocol — L/Med</text>
+
+  <!-- Epic 5: Contributor -->
+  <rect x="410" y="250" width="250" height="55" rx="6" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+  <text x="535" y="273" text-anchor="middle" font-size="12" font-weight="600" fill="#831843">#302 Contributor Visibility</text>
+  <text x="535" y="290" text-anchor="middle" font-size="10" fill="#db2777">Workbench, inbox, timeline — M/Low</text>
+
+  <!-- Dependency arrows -->
+  <!-- #298 → #299 -->
+  <path d="M 310 105 Q 250 128 230 150" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#dep-arrow)"/>
+  <!-- #298 → #301 -->
+  <path d="M 410 105 Q 470 128 490 150" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#dep-arrow)"/>
+  <!-- #299 → #300 -->
+  <line x1="185" y1="205" x2="185" y2="250" stroke="#2563eb" stroke-width="1.5" marker-end="url(#dep-arrow)"/>
+  <!-- #300 → #302 -->
+  <path d="M 310 277 Q 370 277 410 277" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#dep-arrow)"/>
+
+  <!-- Parallel annotation -->
+  <text x="360" y="143" text-anchor="middle" font-size="10" font-style="italic" fill="#94a3b8">parallel after #298</text>
+</svg>

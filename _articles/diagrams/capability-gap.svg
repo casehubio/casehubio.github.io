@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="'Inter', 'Segoe UI', system-ui, sans-serif">
+  <rect width="720" height="400" fill="#fafafa" rx="8"/>
+
+  <text x="360" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Platform Capability Gap — What DevTown Uses vs What Exists</text>
+
+  <!-- Legend -->
+  <rect x="500" y="45" width="12" height="12" rx="2" fill="#2563eb"/>
+  <text x="518" y="55" font-size="10" fill="#475569">In use (40 SPIs)</text>
+  <rect x="600" y="45" width="12" height="12" rx="2" fill="#e2e8f0"/>
+  <text x="618" y="55" font-size="10" fill="#475569">Available</text>
+
+  <!-- Capability rows -->
+  <!-- Engine -->
+  <text x="20" y="90" font-size="11" font-weight="600" fill="#1e293b">Engine</text>
+  <rect x="130" y="78" width="120" height="16" rx="3" fill="#2563eb"/>
+  <text x="140" y="90" font-size="9" fill="#fff">Case lifecycle, blackboard</text>
+  <rect x="255" y="78" width="80" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="262" y="90" font-size="9" fill="#64748b">coordination-api</text>
+  <rect x="340" y="78" width="70" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="347" y="90" font-size="9" fill="#64748b">RoutingSignal</text>
+  <rect x="415" y="78" width="70" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="422" y="90" font-size="9" fill="#64748b">WorkerCreds</text>
+
+  <!-- Agency -->
+  <text x="20" y="120" font-size="11" font-weight="600" fill="#1e293b">Agency</text>
+  <rect x="130" y="108" width="90" height="16" rx="3" fill="#2563eb"/>
+  <text x="137" y="120" font-size="9" fill="#fff">Routing, invocation</text>
+  <rect x="225" y="108" width="80" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="232" y="120" font-size="9" fill="#64748b">JudgmentProj</text>
+  <rect x="310" y="108" width="80" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="317" y="120" font-size="9" fill="#64748b">ConversationP</text>
+  <rect x="395" y="108" width="80" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="402" y="120" font-size="9" fill="#64748b">DecisionNarr</text>
+  <rect x="480" y="108" width="75" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="487" y="120" font-size="9" fill="#64748b">PatternModel</text>
+  <rect x="560" y="108" width="75" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="567" y="120" font-size="9" fill="#64748b">NormConflict</text>
+
+  <!-- Platform -->
+  <text x="20" y="150" font-size="11" font-weight="600" fill="#1e293b">Platform</text>
+  <rect x="130" y="138" width="110" height="16" rx="3" fill="#2563eb"/>
+  <text x="137" y="150" font-size="9" fill="#fff">Identity, prefs, path</text>
+  <rect x="245" y="138" width="70" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="252" y="150" font-size="9" fill="#64748b">Confirm gate</text>
+  <rect x="320" y="138" width="70" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="327" y="150" font-size="9" fill="#64748b">Notifications</text>
+  <rect x="395" y="138" width="70" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="402" y="150" font-size="9" fill="#64748b">IntentNorm</text>
+  <rect x="470" y="138" width="70" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="477" y="150" font-size="9" fill="#64748b">ServiceConn</text>
+  <rect x="545" y="138" width="40" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="550" y="150" font-size="9" fill="#64748b">ACL</text>
+  <rect x="590" y="138" width="55" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="597" y="150" font-size="9" fill="#64748b">Secrets</text>
+
+  <!-- Neocortex -->
+  <text x="20" y="180" font-size="11" font-weight="600" fill="#1e293b">Neocortex</text>
+  <rect x="130" y="168" width="80" height="16" rx="3" fill="#2563eb"/>
+  <text x="137" y="180" font-size="9" fill="#fff">Memory, CBR</text>
+  <rect x="215" y="168" width="80" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="222" y="180" font-size="9" fill="#64748b">Typed features</text>
+  <rect x="300" y="168" width="70" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="307" y="180" font-size="9" fill="#64748b">PlanAdapter</text>
+  <rect x="375" y="168" width="45" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="380" y="180" font-size="9" fill="#64748b">RAG</text>
+  <rect x="425" y="168" width="60" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="432" y="180" font-size="9" fill="#64748b">MindMap</text>
+
+  <!-- Eidos -->
+  <text x="20" y="210" font-size="11" font-weight="600" fill="#1e293b">Eidos</text>
+  <rect x="130" y="198" width="100" height="16" rx="3" fill="#2563eb"/>
+  <text x="137" y="210" font-size="9" fill="#fff">Registry, capability</text>
+  <rect x="235" y="198" width="80" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="242" y="210" font-size="9" fill="#64748b">BehavioralSig</text>
+  <rect x="320" y="198" width="80" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="327" y="210" font-size="9" fill="#64748b">CapSpecialize</text>
+
+  <!-- Mosaic -->
+  <text x="20" y="240" font-size="11" font-weight="600" fill="#1e293b">Mosaic</text>
+  <rect x="130" y="228" width="40" height="16" rx="3" fill="#2563eb"/>
+  <text x="137" y="240" font-size="9" fill="#fff">~3</text>
+  <rect x="175" y="228" width="200" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="182" y="240" font-size="9" fill="#64748b">21 components relevant to PR review</text>
+
+  <!-- Pages -->
+  <text x="20" y="270" font-size="11" font-weight="600" fill="#1e293b">Pages</text>
+  <rect x="130" y="258" width="60" height="16" rx="3" fill="#2563eb"/>
+  <text x="137" y="270" font-size="9" fill="#fff">npm pkgs</text>
+  <rect x="195" y="258" width="200" height="16" rx="3" fill="#e2e8f0"/>
+  <text x="202" y="270" font-size="9" fill="#64748b">Grid, auth, diff, push, editors, federation</text>
+
+  <!-- Summary bar -->
+  <rect x="20" y="300" width="680" height="40" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="360" y="318" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">DevTown uses ~40% of available platform capabilities</text>
+  <text x="360" y="334" text-anchor="middle" font-size="10" fill="#64748b">The gap isn't ignorance — it's that capabilities outpace adoption. The question is which ones actually matter.</text>
+
+  <!-- Divider between used and available -->
+  <line x1="128" y1="70" x2="128" y2="285" stroke="#94a3b8" stroke-width="0.5" stroke-dasharray="4,3"/>
+</svg>
