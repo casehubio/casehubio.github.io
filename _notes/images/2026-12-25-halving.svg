@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<rect width="760" height="350" fill="#fff"/>
+<rect x="10" y="320" width="60" height="25" fill="#ddd" stroke="#888"/>
+<path d="M346.5 320.0 A276.5 276.5 0 0 0 70.0 43.5" fill="none" stroke="#b5482f" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="70" y1="320" x2="350.8" y2="158.0" stroke="#bbb"/>
+<g fill="#222"><text x="76" y="340">patch corner</text><text x="76" y="36" fill="#b5482f">1024 from the corner</text></g>
+<circle cx="210.4" cy="239.0" r="5" fill="#b5482f"/>
+<text x="206.4" y="229.0" fill="#222" font-weight="bold">1</text>
+<circle cx="350.8" cy="158.0" r="5" fill="#4a6fa5"/>
+<text x="346.8" y="148.0" fill="#222" font-weight="bold">2</text>
+<circle cx="280.6" cy="198.5" r="5" fill="#b5482f"/>
+<text x="276.6" y="188.5" fill="#222" font-weight="bold">3</text>
+<circle cx="315.7" cy="178.2" r="5" fill="#4a6fa5"/>
+<text x="311.7" y="168.2" fill="#222" font-weight="bold">4</text>
+<circle cx="298.1" cy="188.5" r="5" fill="#b5482f"/>
+<text x="294.1" y="178.5" fill="#222" font-weight="bold">5</text>
+<g fill="#222">
+<text x="400" y="90">1  the step ends too near: 520, 300</text>
+<text x="400" y="118">2  double it, now it is far enough: 1040, 600</text>
+<text x="400" y="146">3  halfway: 780, 450, too near</text>
+<text x="400" y="174">4  halfway: 910, 525, far enough</text>
+<text x="400" y="202">5  halfway: 845, 487, too near</text>
+<text x="400" y="230">...  halve again until nothing changes</text>
+<text x="400" y="258" font-weight="bold">the last place outside: 888, 511</text>
+</g></svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#334155" stroke-width="1.2"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#dc2626" stroke-width="1.2"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#16a34a" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <style>
+    .title { font-size: 15px; font-weight: 600; fill: #1e293b; }
+    .label { font-size: 12px; fill: #475569; }
+    .label-bold { font-size: 12px; fill: #1e293b; font-weight: 600; }
+    .code { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 11px; fill: #334155; }
+    .box { rx: 6; }
+    .strike { text-decoration: line-through; fill: #94a3b8; }
+  </style>
+
+  <text x="310" y="24" text-anchor="middle" class="title">Reroute Target Selection: What Gets Used vs What Gets Computed</text>
+
+  <!-- evaluateArrival box -->
+  <rect x="20" y="45" width="260" height="130" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" class="box"/>
+  <text x="150" y="66" text-anchor="middle" class="label-bold">evaluateArrival()</text>
+  <text x="35" y="88" class="code">Sort: emptyDock</text>
+  <text x="35" y="104" class="code">    &gt; notRecentlyMined</text>
+  <text x="35" y="120" class="code">    &gt; wholeDistance</text>
+  <text x="35" y="136" class="code">    &gt; mapScanOrder</text>
+  <text x="35" y="158" class="label">Returns: leave=true, target=p3</text>
+
+  <!-- Arrow from evaluateArrival -->
+  <line x1="280" y1="85" x2="340" y2="85" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <text x="310" y="78" text-anchor="middle" class="label" fill="#16a34a">leave?</text>
+
+  <!-- decision diamond -->
+  <polygon points="360,70 395,85 360,100 325,85" fill="#fefce8" stroke="#facc15" stroke-width="1.5"/>
+  <text x="360" y="89" text-anchor="middle" class="code" font-size="10">✓</text>
+
+  <!-- target discarded -->
+  <line x1="280" y1="145" x2="340" y2="145" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="310" y="138" text-anchor="middle" class="label strike">target?</text>
+  <text x="370" y="145" class="label" fill="#dc2626">✗ discarded</text>
+
+  <!-- ad-hoc nearest box -->
+  <rect x="340" y="110" width="260" height="85" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" class="box"/>
+  <text x="470" y="131" text-anchor="middle" class="label-bold" fill="#dc2626">Ad-hoc nearest-distance</text>
+  <text x="355" y="153" class="code">for (patch : all)</text>
+  <text x="355" y="169" class="code">  pick min(worker→patch dist)</text>
+  <text x="355" y="185" class="label" fill="#dc2626">Ignores: occupancy, RM, workers</text>
+
+  <!-- Arrow down from decision to nearest -->
+  <line x1="395" y1="85" x2="470" y2="115" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr-red)"/>
+
+  <!-- Result boxes -->
+  <rect x="20" y="210" width="280" height="110" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" class="box"/>
+  <text x="160" y="232" text-anchor="middle" class="label-bold">Result: pinball rerouting</text>
+  <text x="35" y="254" class="label">290 reroutes (36% switch rate)</text>
+  <text x="35" y="272" class="label">p-2 accumulates 3 workers (black hole)</text>
+  <text x="35" y="290" class="label">Walk: 2.98u vs SC2 3.40u (−12.4%)</text>
+  <text x="35" y="308" class="label">Distribution: [2,2,3,1,2,2,2,2]</text>
+
+  <rect x="340" y="210" width="260" height="110" fill="#f0fdf4" stroke="#86efac" stroke-width="1" class="box"/>
+  <text x="470" y="232" text-anchor="middle" class="label-bold">SC2 actual</text>
+  <text x="355" y="254" class="label">12% switch rate</text>
+  <text x="355" y="272" class="label">Walk: 3.40u (like-for-like baseline)</text>
+  <text x="355" y="290" class="label">Workers spread across all patches</text>
+  <text x="355" y="308" class="label">recentlyMined drives spreading</text>
+</svg>

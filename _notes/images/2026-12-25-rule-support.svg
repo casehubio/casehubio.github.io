@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<rect width="760" height="380" fill="#fff"/>
+<text x="20" y="28" font-weight="bold" fill="#222">Exact walks that go wrong when one rule is switched off (of 4735)</text>
+<text x="335" y="67" text-anchor="end" fill="#222">Drop a point nearer than the last step</text>
+<rect x="345" y="52" width="330.0" height="20" fill="#4a6fa5"/>
+<text x="682.0" y="67" fill="#222">480</text>
+<text x="335" y="98" text-anchor="end" fill="#222">First the edge crossed first (way out)</text>
+<rect x="345" y="83" width="26.8" height="20" fill="#4a6fa5"/>
+<text x="378.8" y="98" fill="#222">39</text>
+<text x="335" y="129" text-anchor="end" fill="#222">Diagonal points</text>
+<rect x="345" y="114" width="11.7" height="20" fill="#4a6fa5"/>
+<text x="363.7" y="129" fill="#222">17</text>
+<text x="335" y="160" text-anchor="end" fill="#222">Let go of the last point early (way out)</text>
+<rect x="345" y="145" width="6.2" height="20" fill="#b5482f"/>
+<text x="358.2" y="160" fill="#222">9</text>
+<text x="335" y="191" text-anchor="end" fill="#222">One more point round the same corner</text>
+<rect x="345" y="176" width="2.8" height="20" fill="#b5482f"/>
+<text x="354.8" y="191" fill="#222">4</text>
+<text x="335" y="222" text-anchor="end" fill="#222">Which way one square is cut</text>
+<rect x="345" y="207" width="2.8" height="20" fill="#b5482f"/>
+<text x="354.8" y="222" fill="#222">4</text>
+<text x="335" y="253" text-anchor="end" fill="#222">Look along the line again while walking</text>
+<rect x="345" y="238" width="2.1" height="20" fill="#b5482f"/>
+<text x="354.1" y="253" fill="#222">3</text>
+<text x="335" y="284" text-anchor="end" fill="#222">Straight home when the line is clear</text>
+<rect x="345" y="269" width="1.0" height="20" fill="#b5482f"/>
+<text x="352.7" y="284" fill="#222">1</text>
+<text x="335" y="315" text-anchor="end" fill="#222">No second point if its edge ends at the target</text>
+<text x="352.0" y="315" fill="#222">0</text>
+<text x="335" y="346" text-anchor="end" fill="#222">Skip a point within 395 from rest</text>
+<text x="352.0" y="346" fill="#222">0</text>
+</svg>

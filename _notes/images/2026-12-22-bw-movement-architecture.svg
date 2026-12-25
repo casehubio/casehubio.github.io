@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#334155" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">BW/SC2 Movement Architecture (from OpenBW)</text>
+
+  <!-- Direction computation (computed once) -->
+  <rect x="30" y="50" width="200" height="90" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="130" y="72" text-anchor="middle" font-weight="600" fill="#1e40af">Direction (once)</text>
+  <text x="130" y="92" text-anchor="middle" fill="#374151" font-size="12">atan2(dy, dx) →</text>
+  <text x="130" y="108" text-anchor="middle" fill="#374151" font-size="12">direction_table[index]</text>
+  <text x="130" y="128" text-anchor="middle" fill="#6b7280" font-size="10">BW: 256 entries, fp8</text>
+
+  <!-- Speed update (per loop) -->
+  <rect x="260" y="50" width="200" height="90" rx="8" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+  <text x="360" y="72" text-anchor="middle" font-weight="600" fill="#854d0e">Speed (per loop)</text>
+  <text x="360" y="92" text-anchor="middle" fill="#374151" font-size="12">speed += accel</text>
+  <text x="360" y="108" text-anchor="middle" fill="#374151" font-size="12">or speed -= accel</text>
+  <text x="360" y="128" text-anchor="middle" fill="#6b7280" font-size="10">SC2: accel = 40 fp/loop</text>
+
+  <!-- Decel check -->
+  <rect x="490" y="50" width="200" height="90" rx="8" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="1.5"/>
+  <text x="590" y="72" text-anchor="middle" font-weight="600" fill="#9d174d">Decel Check</text>
+  <text x="590" y="92" text-anchor="middle" fill="#374151" font-size="12">remaining ≤ halt_dist?</text>
+  <text x="590" y="108" text-anchor="middle" fill="#374151" font-size="12">halt = Σ decel speeds</text>
+  <text x="590" y="128" text-anchor="middle" fill="#6b7280" font-size="10">BW: xy_length distance</text>
+
+  <!-- Arrows -->
+  <line x1="230" y1="95" x2="257" y2="95" stroke="#334155" marker-end="url(#arr2)"/>
+  <line x1="460" y1="95" x2="487" y2="95" stroke="#334155" marker-end="url(#arr2)"/>
+
+  <!-- Velocity computation -->
+  <rect x="160" y="180" width="400" height="60" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+  <text x="360" y="202" text-anchor="middle" font-weight="700" fill="#166534" font-size="14">velocity = dir × speed</text>
+  <text x="360" y="224" text-anchor="middle" fill="#374151" font-size="12">BW: (dir.raw × speed.raw) &gt;&gt; 8 — SC2: mul(dir, speed) with Q19.12</text>
+
+  <line x1="130" y1="140" x2="280" y2="178" stroke="#334155" marker-end="url(#arr2)"/>
+  <line x1="360" y1="140" x2="360" y2="178" stroke="#334155" marker-end="url(#arr2)"/>
+
+  <!-- Position accumulation -->
+  <rect x="160" y="280" width="400" height="60" rx="8" fill="#faf5ff" stroke="#c084fc" stroke-width="2"/>
+  <text x="360" y="302" text-anchor="middle" font-weight="700" fill="#6b21a8" font-size="14">exact_position += velocity</text>
+  <text x="360" y="324" text-anchor="middle" fill="#374151" font-size="12">DDA accumulator — sub-unit precision carried between loops</text>
+
+  <line x1="360" y1="240" x2="360" y2="278" stroke="#334155" marker-end="url(#arr2)"/>
+
+  <!-- Position extraction -->
+  <rect x="200" y="370" width="320" height="40" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="360" y="395" text-anchor="middle" fill="#374151" font-size="12">visible_pos = integer_part(exact_pos) — BW: &gt;&gt; 8, SC2: &gt;&gt; 12?</text>
+
+  <line x1="360" y1="340" x2="360" y2="368" stroke="#334155" marker-end="url(#arr2)"/>
+
+  <!-- Snap check -->
+  <rect x="590" y="280" width="110" height="60" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="645" y="305" text-anchor="middle" font-weight="600" fill="#9a3412" font-size="12">Snap?</text>
+  <text x="645" y="322" text-anchor="middle" fill="#374151" font-size="11">speed ≥ remaining</text>
+
+  <line x1="560" y1="310" x2="588" y2="310" stroke="#334155" marker-end="url(#arr2)"/>
+</svg>

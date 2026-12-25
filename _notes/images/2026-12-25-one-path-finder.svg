@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="28" font-weight="bold" font-size="14" fill="#222">One way of finding a path, the same going out and coming home</text>
+<g fill="#e9eff7" stroke="#4a6fa5" stroke-width="1.5">
+<rect x="20" y="60" width="160" height="80" rx="6"/><rect x="210" y="60" width="160" height="80" rx="6"/><rect x="400" y="60" width="160" height="80" rx="6"/><rect x="590" y="60" width="150" height="80" rx="6"/>
+</g>
+<g text-anchor="middle" fill="#222">
+<text x="100" y="90" font-weight="bold">Mesh</text><text x="100" y="110">triangles between the</text><text x="100" y="126">footprint corners</text>
+<text x="290" y="90" font-weight="bold">Funnel</text><text x="290" y="110">pull the path tight</text><text x="290" y="126">round the corners</text>
+<text x="480" y="90" font-weight="bold">Smoothing</text><text x="480" y="110">drop a point when its</text><text x="480" y="126" font-size="12">neighbours see each other</text>
+<text x="665" y="90" font-weight="bold">Walk</text><text x="665" y="110">one step at a time</text><text x="665" y="126">to the next point</text>
+</g>
+<g stroke="#222" stroke-width="1.5" fill="none"><path d="M180 100H204"/><path d="M370 100H394"/><path d="M560 100H584"/><path d="M665 140V205H100V146"/></g>
+<g fill="#222"><path d="M210 100l-8 -4v8z"/><path d="M400 100l-8 -4v8z"/><path d="M590 100l-8 -4v8z"/><path d="M100 140l-4 8h8z"/></g>
+<text x="382" y="198" text-anchor="middle" fill="#b5482f">the leg is blocked, or the last point is nearer than 1024: search again</text>
+<text x="20" y="245" fill="#222">What used to be separate rules and now simply happens:</text>
+<text x="20" y="268" fill="#555">the diagonal points, letting go early on the way out only, one more point round a corner but never two,</text>
+<text x="20" y="286" fill="#555">no second point when its edge ends at the target, looking along the line again while walking</text>
+</svg>

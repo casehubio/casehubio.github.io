@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<rect width="760" height="330" fill="#ffffff"/>
+<g fill="#222"><text x="190" y="28" text-anchor="middle" font-weight="bold">Today: two copies</text><text x="570" y="28" text-anchor="middle" font-weight="bold">Next: one</text></g>
+<line x1="380" y1="15" x2="380" y2="315" stroke="#ccc"/>
+<g fill="#eef3fb" stroke="#4a6fa5"><rect x="25" y="50" width="150" height="46" rx="6"/><rect x="205" y="50" width="150" height="46" rx="6"/><rect x="405" y="50" width="150" height="46" rx="6"/><rect x="585" y="50" width="150" height="46" rx="6"/></g>
+<g fill="#222" text-anchor="middle"><text x="100" y="78">Tests</text><text x="280" y="78">Real game</text><text x="480" y="78">Tests</text><text x="660" y="78">Real game</text></g>
+<g stroke="#555" stroke-width="1.5" fill="none"><path d="M100 96V140"/><path d="M280 96V140"/><path d="M480 96L545 140"/><path d="M660 96L595 140"/><path d="M100 212V250"/><path d="M280 212V250"/><path d="M570 212V250"/></g>
+<g stroke="#3c8d5a" fill="#eaf6ee"><rect x="20" y="140" width="160" height="72" rx="6"/><rect x="480" y="140" width="180" height="72" rx="6"/></g>
+<rect x="200" y="140" width="160" height="72" rx="6" stroke="#b5482f" fill="#fbeeea"/>
+<g fill="#222" text-anchor="middle"><text x="100" y="164" font-weight="bold">SimulatedWorker</text><text x="100" y="184">steers for the centre</text><text x="100" y="202">stops at the outline</text><text x="280" y="164" font-weight="bold">PhysicsEngine</text><text x="280" y="184">steers for the centre</text><text x="280" y="202">knows no outline</text><text x="570" y="164" font-weight="bold">One walking rule</text><text x="570" y="184">centre and outline</text><text x="570" y="202">for every caller</text>
+<text x="100" y="272" font-size="18" fill="#3c8d5a">3573 of 3573</text><text x="280" y="272" font-size="18" fill="#b5482f">1 of 3573</text><text x="570" y="272" font-size="18" fill="#3c8d5a">3573 of 3573</text><text x="100" y="294">loops exact</text><text x="280" y="294">loops exact</text><text x="570" y="294">is the target</text></g>
+</svg>

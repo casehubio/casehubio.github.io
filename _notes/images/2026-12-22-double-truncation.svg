@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#334155" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Double Truncation: Why mul(895, 182) = 39, Not 40</text>
+
+  <!-- Left: two-step path -->
+  <rect x="30" y="55" width="300" height="230" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="180" y="78" text-anchor="middle" font-weight="600" fill="#991b1b" font-size="14">Two Truncations (Old EM)</text>
+
+  <rect x="55" y="96" width="250" height="36" rx="5" fill="white" stroke="#e5e7eb"/>
+  <text x="180" y="118" text-anchor="middle" fill="#374151">accel = 4.9 u/s²</text>
+
+  <line x1="180" y1="132" x2="180" y2="148" stroke="#334155" marker-end="url(#arr)"/>
+  <text x="290" y="145" text-anchor="end" fill="#6b7280" font-size="11">÷ 22.4 → 895.76</text>
+
+  <rect x="55" y="150" width="250" height="36" rx="5" fill="white" stroke="#e5e7eb"/>
+  <text x="180" y="172" text-anchor="middle" fill="#374151">ACCEL_STEP = <tspan font-weight="700" fill="#dc2626">floor(895.76) = 895</tspan></text>
+
+  <line x1="180" y1="186" x2="180" y2="202" stroke="#334155" marker-end="url(#arr)"/>
+  <text x="290" y="199" text-anchor="end" fill="#6b7280" font-size="11">× 182 / 4096 → 39.77</text>
+
+  <rect x="55" y="204" width="250" height="36" rx="5" fill="white" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="180" y="226" text-anchor="middle" fill="#374151">per-loop = <tspan font-weight="700" fill="#dc2626">floor(39.77) = 39</tspan></text>
+
+  <text x="180" y="264" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="600">Cumulative error: 0.77 fp × 25 steps ≈ 20 fp</text>
+
+  <!-- Right: direct path -->
+  <rect x="390" y="55" width="300" height="230" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="540" y="78" text-anchor="middle" font-weight="600" fill="#166534" font-size="14">Single Computation (SC2)</text>
+
+  <rect x="415" y="96" width="250" height="36" rx="5" fill="white" stroke="#e5e7eb"/>
+  <text x="540" y="118" text-anchor="middle" fill="#374151">accel = 4.9 u/s²</text>
+
+  <line x1="540" y1="132" x2="540" y2="148" stroke="#334155" marker-end="url(#arr)"/>
+  <text x="650" y="145" text-anchor="end" fill="#6b7280" font-size="11">÷ 22.4² = ÷ 501.76</text>
+
+  <rect x="415" y="150" width="250" height="36" rx="5" fill="white" stroke="#e5e7eb"/>
+  <text x="540" y="172" text-anchor="middle" fill="#374151">= 0.009765625 u/loop²</text>
+
+  <line x1="540" y1="186" x2="540" y2="202" stroke="#334155" marker-end="url(#arr)"/>
+  <text x="650" y="199" text-anchor="end" fill="#6b7280" font-size="11">× 4096 = 40.000 exact</text>
+
+  <rect x="415" y="204" width="250" height="36" rx="5" fill="white" stroke="#86efac" stroke-width="1.5"/>
+  <text x="540" y="226" text-anchor="middle" fill="#374151">per-loop = <tspan font-weight="700" fill="#166534">40 (exact, no loss)</tspan></text>
+
+  <text x="540" y="264" text-anchor="middle" fill="#166534" font-size="12" font-weight="600">Confirmed: SC2 Math blog "±40 fp/tick"</text>
+
+  <!-- Bottom caption -->
+  <text x="360" y="308" text-anchor="middle" fill="#64748b" font-size="11">Q19.12 fixed-point: 1 unit = 1/4096. Each floor() loses up to 0.9999 of the fractional part.</text>
+</svg>

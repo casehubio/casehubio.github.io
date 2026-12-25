@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<rect width="760" height="300" fill="#ffffff"/>
+<line x1="380" y1="15" x2="380" y2="285" stroke="#ccc"/>
+<g fill="#222" font-weight="bold" text-anchor="middle"><text x="190" y="28">What I assumed</text><text x="570" y="28">What the recordings show</text></g>
+<g fill="#cfe0f5" stroke="#4a6fa5"><rect x="180" y="60" width="160" height="80"/><rect x="560" y="60" width="160" height="80"/></g>
+<g fill="#222" text-anchor="middle"><text x="260" y="105">patch</text><text x="640" y="105">patch</text></g>
+<line x1="180" y1="140" x2="110" y2="140" stroke="#888" stroke-dasharray="4 4"/><circle cx="110" cy="140" r="6" fill="#b5482f"/>
+<text x="100" y="128" text-anchor="end" fill="#b5482f">exactly beside</text>
+<line x1="560" y1="140" x2="410" y2="165" stroke="#3c8d5a" stroke-width="2"/><circle cx="491" cy="151.500" r="6" fill="#3c8d5a"/>
+<text x="490" y="128" text-anchor="end" fill="#3c8d5a">on the edge</text><text x="500" y="176" fill="#3c8d5a">edge to the nexus</text>
+<path d="M60 270L110 140L170 40" stroke="#999" stroke-width="1.5" fill="none"/><path d="M440 270L491 151.500L550 40" stroke="#555" stroke-width="1.5" fill="none"/>
+<text x="190" y="285" text-anchor="middle" fill="#555">nearly right, so it looks like rounding</text><text x="570" y="285" text-anchor="middle" fill="#555">0.3125 tiles from the corner, along the edge</text>
+</svg>
