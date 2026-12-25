@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">Provider Configuration — Before and After</text>
+
+  <!-- BEFORE column -->
+  <text x="180" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#94a3b8">BEFORE</text>
+
+  <rect x="30" y="75" width="130" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="95" y="97" text-anchor="middle" font-size="10" fill="#92400e">oauth-providers.json</text>
+
+  <rect x="200" y="75" width="130" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="265" y="97" text-anchor="middle" font-size="10" fill="#92400e">FixtureResource</text>
+
+  <rect x="30" y="135" width="130" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="95" y="157" text-anchor="middle" font-size="10" fill="#92400e">CredentialFormEndpoint</text>
+
+  <line x1="95" y1="111" x2="180" y2="200" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4"/>
+  <line x1="265" y1="111" x2="180" y2="200" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4"/>
+  <line x1="95" y1="171" x2="180" y2="200" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4"/>
+
+  <rect x="115" y="190" width="130" height="36" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="180" y="206" text-anchor="middle" font-size="9" fill="#475569">ProviderCredential</text>
+  <text x="180" y="218" text-anchor="middle" font-size="9" fill="#475569">Facade</text>
+
+  <text x="180" y="260" text-anchor="middle" font-size="10" fill="#dc2626" font-style="italic">3 write paths, no validation</text>
+
+  <!-- Arrow between columns -->
+  <line x1="350" y1="150" x2="380" y2="150" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- AFTER column -->
+  <text x="540" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#94a3b8">AFTER</text>
+
+  <rect x="405" y="75" width="130" height="36" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="470" y="91" text-anchor="middle" font-size="10" fill="#1e40af">MCP Tools</text>
+  <text x="470" y="103" text-anchor="middle" font-size="8" fill="#3b82f6">providerDiscover/Configure</text>
+
+  <rect x="560" y="75" width="130" height="36" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="625" y="91" text-anchor="middle" font-size="10" fill="#1e40af">Admin UI</text>
+  <text x="625" y="103" text-anchor="middle" font-size="8" fill="#3b82f6">PagesProviderAdmin</text>
+
+  <line x1="470" y1="111" x2="540" y2="155" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="625" y1="111" x2="540" y2="155" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="475" y="145" width="130" height="44" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="540" y="163" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">ProviderConfig</text>
+  <text x="540" y="177" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">Operations</text>
+
+  <line x1="540" y1="189" x2="540" y2="220" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="475" y="225" width="130" height="36" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="540" y="241" text-anchor="middle" font-size="9" fill="#475569">ProviderCredential</text>
+  <text x="540" y="253" text-anchor="middle" font-size="9" fill="#475569">Facade</text>
+
+  <line x1="540" y1="261" x2="540" y2="285" stroke="#94a3b8" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <rect x="475" y="290" width="130" height="30" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1"/>
+  <text x="540" y="309" text-anchor="middle" font-size="9" fill="#166534">ConnectorRegistry</text>
+
+  <!-- Features list -->
+  <text x="540" y="345" text-anchor="middle" font-size="10" fill="#166534" font-style="italic">Atomic writes, validation,</text>
+  <text x="540" y="360" text-anchor="middle" font-size="10" fill="#166534" font-style="italic">3-state status, ACL-ready</text>
+
+  <!-- Deleted labels -->
+  <line x1="30" y1="75" x2="160" y2="111" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="200" y1="75" x2="330" y2="111" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="95" y="128" text-anchor="middle" font-size="8" fill="#dc2626">deleted</text>
+  <text x="265" y="128" text-anchor="middle" font-size="8" fill="#dc2626">endpoints removed</text>
+</svg>
