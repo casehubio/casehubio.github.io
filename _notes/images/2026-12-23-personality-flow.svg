@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; fill: #1a1a2e; }
+    .label { font-size: 11px; fill: #666; }
+    .box { fill: #f0f4ff; stroke: #4a6fa5; stroke-width: 1.5; rx: 6; }
+    .arrow { fill: none; stroke: #4a6fa5; stroke-width: 1.5; marker-end: url(#arrowhead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#4a6fa5"/>
+    </marker>
+  </defs>
+  <rect class="box" x="10" y="60" width="120" height="80"/>
+  <text x="70" y="90" text-anchor="middle" font-weight="bold">@personality</text>
+  <text x="70" y="108" text-anchor="middle" class="label">BioML block</text>
+  <text x="70" y="122" text-anchor="middle" class="label">disposition + facets</text>
+
+  <line class="arrow" x1="130" y1="100" x2="168" y2="100"/>
+
+  <rect class="box" x="170" y="60" width="130" height="80"/>
+  <text x="235" y="90" text-anchor="middle" font-weight="bold">BiomlCompiler</text>
+  <text x="235" y="108" text-anchor="middle" class="label">compilePersonality()</text>
+  <text x="235" y="122" text-anchor="middle" class="label">normalise 0-100 → [0,1]</text>
+
+  <line class="arrow" x1="300" y1="100" x2="338" y2="100"/>
+
+  <rect class="box" x="340" y="60" width="130" height="80"/>
+  <text x="405" y="90" text-anchor="middle" font-weight="bold">DerivationEngine</text>
+  <text x="405" y="108" text-anchor="middle" class="label">DescriptorView →</text>
+  <text x="405" y="122" text-anchor="middle" class="label">CognitiveDefaults</text>
+
+  <line class="arrow" x1="470" y1="100" x2="508" y2="100"/>
+
+  <rect class="box" x="510" y="60" width="130" height="80"/>
+  <text x="575" y="90" text-anchor="middle" font-weight="bold">Registry</text>
+  <text x="575" y="108" text-anchor="middle" class="label">register(defaults)</text>
+  <text x="575" y="122" text-anchor="middle" class="label">→ CAPS init</text>
+
+  <text x="360" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a2e">Personality Compilation Flow</text>
+</svg>

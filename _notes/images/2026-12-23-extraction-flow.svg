@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; fill: #1a1a2e; }
+    .label { font-size: 10px; fill: #666; }
+    .box { fill: #f0f4ff; stroke: #4a6fa5; stroke-width: 1.5; rx: 6; }
+    .new { fill: #e8f5e9; stroke: #2e7d32; stroke-width: 1.5; rx: 6; }
+    .arrow { fill: none; stroke: #4a6fa5; stroke-width: 1.5; marker-end: url(#ah); }
+    .newarrow { fill: none; stroke: #2e7d32; stroke-width: 1.5; marker-end: url(#ahg); }
+    .loop { fill: none; stroke: #999; stroke-width: 1; stroke-dasharray: 4,3; }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#4a6fa5"/>
+    </marker>
+    <marker id="ahg" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#2e7d32"/>
+    </marker>
+  </defs>
+
+  <text x="360" y="22" text-anchor="middle" font-size="14" font-weight="bold">Per-Passage Extraction Pipeline</text>
+
+  <!-- Loop indicator -->
+  <rect class="loop" x="30" y="35" width="660" height="175" rx="10"/>
+  <text x="50" y="52" class="label" font-style="italic">for each passage (26 total)</text>
+
+  <!-- Step 1: parseStructure -->
+  <rect class="box" x="50" y="70" width="140" height="65"/>
+  <text x="120" y="92" text-anchor="middle" font-weight="bold">parseStructure()</text>
+  <text x="120" y="108" text-anchor="middle" class="label">entities + baseline edges</text>
+  <text x="120" y="122" text-anchor="middle" class="label">GOAL type added</text>
+
+  <line class="arrow" x1="190" y1="100" x2="228" y2="100"/>
+
+  <!-- Step 2: parseEdges (NEW) -->
+  <rect class="new" x="230" y="70" width="140" height="65"/>
+  <text x="300" y="92" text-anchor="middle" font-weight="bold" fill="#2e7d32">parseEdges()</text>
+  <text x="300" y="108" text-anchor="middle" class="label">dedicated edge prompt</text>
+  <text x="300" y="122" text-anchor="middle" class="label">accumulated entities</text>
+
+  <line class="arrow" x1="370" y1="100" x2="408" y2="100"/>
+
+  <!-- Step 3: parseEnrichment -->
+  <rect class="box" x="410" y="70" width="140" height="65"/>
+  <text x="480" y="92" text-anchor="middle" font-weight="bold">parseEnrichment()</text>
+  <text x="480" y="108" text-anchor="middle" class="label">properties, PAD affect</text>
+  <text x="480" y="122" text-anchor="middle" class="label">cognitive entities</text>
+
+  <line class="arrow" x1="550" y1="100" x2="588" y2="100"/>
+
+  <!-- Memory -->
+  <rect class="box" x="590" y="70" width="85" height="65"/>
+  <text x="632" y="92" text-anchor="middle" font-weight="bold">store</text>
+  <text x="632" y="108" text-anchor="middle" class="label">memory</text>
+
+  <!-- Post-loop: parseSynthesis -->
+  <rect class="box" x="230" y="230" width="260" height="45"/>
+  <text x="360" y="255" text-anchor="middle" font-weight="bold">parseSynthesis()</text>
+  <text x="470" y="255" text-anchor="middle" class="label">cross-passage edges</text>
+
+  <line class="arrow" x1="360" y1="210" x2="360" y2="228"/>
+  <text x="380" y="222" class="label">after all passages</text>
+</svg>
