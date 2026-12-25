@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, sans-serif" font-size="13">
+  <!-- Before -->
+  <text x="180" y="24" font-size="15" font-weight="bold" text-anchor="middle" fill="#333">Before</text>
+  <rect x="20" y="40" width="320" height="170" rx="8" fill="#f8f0f0" stroke="#c44" stroke-width="1.5"/>
+
+  <rect x="40" y="60" width="120" height="30" rx="4" fill="#fff" stroke="#888"/>
+  <text x="100" y="80" text-anchor="middle" fill="#333">AgentProvider</text>
+
+  <rect x="40" y="110" width="120" height="30" rx="4" fill="#fff" stroke="#888"/>
+  <text x="100" y="130" text-anchor="middle" fill="#333">AgentBackend</text>
+
+  <rect x="200" y="60" width="120" height="30" rx="4" fill="#fff" stroke="#888"/>
+  <text x="260" y="80" text-anchor="middle" fill="#333">RoutingChatModel</text>
+
+  <rect x="200" y="110" width="120" height="30" rx="4" fill="#fff" stroke="#888"/>
+  <text x="260" y="130" text-anchor="middle" fill="#333">ChatModelBackend</text>
+
+  <text x="180" y="168" text-anchor="middle" font-size="11" fill="#c44">Two parallel routing systems</text>
+
+  <rect x="40" y="220" width="68" height="26" rx="3" fill="#fdd" stroke="#c44"/>
+  <text x="74" y="238" text-anchor="middle" font-size="10" fill="#333">Claude</text>
+  <rect x="114" y="220" width="68" height="26" rx="3" fill="#fdd" stroke="#c44"/>
+  <text x="148" y="238" text-anchor="middle" font-size="10" fill="#333">OpenAI</text>
+  <rect x="188" y="220" width="68" height="26" rx="3" fill="#fdd" stroke="#c44"/>
+  <text x="222" y="238" text-anchor="middle" font-size="10" fill="#333">Gemini</text>
+  <rect x="262" y="220" width="68" height="26" rx="3" fill="#fdd" stroke="#c44"/>
+  <text x="296" y="238" text-anchor="middle" font-size="10" fill="#333">Ollama</text>
+
+  <text x="180" y="270" text-anchor="middle" font-size="11" fill="#c44">~3,300 lines of vendor SDK wrapping</text>
+
+  <!-- After -->
+  <text x="540" y="24" font-size="15" font-weight="bold" text-anchor="middle" fill="#333">After</text>
+  <rect x="380" y="40" width="320" height="170" rx="8" fill="#f0f8f0" stroke="#4a4" stroke-width="1.5"/>
+
+  <rect x="420" y="60" width="260" height="30" rx="4" fill="#fff" stroke="#888"/>
+  <text x="550" y="80" text-anchor="middle" fill="#333">RoutingChatModel → ChatModel</text>
+
+  <rect x="420" y="110" width="260" height="30" rx="4" fill="#fff" stroke="#888"/>
+  <text x="550" y="130" text-anchor="middle" fill="#333">SessionPipeline → ChatMemorySession</text>
+
+  <text x="540" y="168" text-anchor="middle" font-size="11" fill="#4a4">One routing system, standard LangChain4j API</text>
+
+  <rect x="420" y="220" width="260" height="26" rx="3" fill="#dfd" stroke="#4a4"/>
+  <text x="550" y="238" text-anchor="middle" font-size="10" fill="#333">vendor→builder mapping (~100 lines)</text>
+
+  <text x="540" y="270" text-anchor="middle" font-size="11" fill="#4a4">LangChain4j handles caching, thinking, streaming</text>
+
+  <!-- Benchmark -->
+  <rect x="20" y="300" width="680" height="100" rx="8" fill="#f5f5ff" stroke="#66a" stroke-width="1.5"/>
+  <text x="360" y="324" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">Benchmark: 50 concurrent counting agents</text>
+  <text x="200" y="354" text-anchor="middle" font-size="12" fill="#c44">CLI sticky: 40.6s wall, 6919ms avg</text>
+  <text x="520" y="354" text-anchor="middle" font-size="12" fill="#4a4">ChatModel + cache: 3.2s wall, 590ms avg</text>
+  <text x="360" y="384" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">4.5× faster — scales linearly with zero saturation</text>
+</svg>

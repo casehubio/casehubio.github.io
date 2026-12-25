@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a1a">Synthetic System Tenant — DataStore Tenant Isolation</text>
+
+  <!-- DataStore layer -->
+  <rect x="40" y="50" width="640" height="140" rx="8" fill="#f0f4ff" stroke="#8da4d4" stroke-width="1.5"/>
+  <text x="60" y="72" font-weight="bold" fill="#4a5a7a">DataStore (single DataContext: "__engine__")</text>
+
+  <!-- case_instances collection -->
+  <rect x="60" y="85" width="290" height="90" rx="5" fill="white" stroke="#b0b8c8"/>
+  <text x="75" y="105" font-weight="600" fill="#2a3a5a">case_instances</text>
+  <text x="75" y="124" fill="#555" font-size="11">doc_id: uuid | tenancyId: "acme"</text>
+  <text x="75" y="140" fill="#555" font-size="11">doc_id: uuid | tenancyId: "acme"</text>
+  <text x="75" y="156" fill="#555" font-size="11">doc_id: uuid | tenancyId: "globex"</text>
+
+  <!-- event_logs collection -->
+  <rect x="370" y="85" width="290" height="90" rx="5" fill="white" stroke="#b0b8c8"/>
+  <text x="385" y="105" font-weight="600" fill="#2a3a5a">event_logs</text>
+  <text x="385" y="124" fill="#555" font-size="11">id: 1 | tenancyId: "acme"</text>
+  <text x="385" y="140" fill="#555" font-size="11">id: 2 | tenancyId: "globex"</text>
+  <text x="385" y="156" fill="#555" font-size="11">id: 3 | tenancyId: "acme"</text>
+
+  <!-- Repository layer -->
+  <rect x="40" y="210" width="640" height="80" rx="8" fill="#fff8f0" stroke="#d4a86a" stroke-width="1.5"/>
+  <text x="60" y="232" font-weight="bold" fill="#7a5a2a">DataStoreCaseInstanceRepository</text>
+
+  <!-- Tenant-scoped -->
+  <rect x="60" y="242" width="290" height="36" rx="4" fill="#e8f5e9" stroke="#66bb6a"/>
+  <text x="75" y="264" fill="#2e7d32" font-size="12">findAll("acme") → Filter(tenancyId=acme)</text>
+
+  <!-- Cross-tenant -->
+  <rect x="370" y="242" width="290" height="36" rx="4" fill="#fce4ec" stroke="#ef5350"/>
+  <text x="385" y="264" fill="#c62828" font-size="12">findNonTerminal(100) → no tenancyId filter</text>
+
+  <!-- Arrows -->
+  <line x1="205" y1="242" x2="205" y2="180" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="515" y1="242" x2="515" y2="180" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Labels -->
+  <text x="140" y="208" fill="#888" font-size="11">SYSTEM_CTX</text>
+  <text x="456" y="208" fill="#888" font-size="11">SYSTEM_CTX</text>
+
+  <!-- Key insight box -->
+  <rect x="40" y="310" width="640" height="90" rx="8" fill="#f5f0ff" stroke="#9575cd" stroke-width="1.5"/>
+  <text x="60" y="335" font-weight="bold" fill="#4a148c">Key insight</text>
+  <text x="60" y="355" fill="#4a148c" font-size="12">All data lives under one synthetic tenant. Real tenant isolation is a data-level</text>
+  <text x="60" y="373" fill="#4a148c" font-size="12">filter — add Filter("tenancyId", EQ, id) for scoped queries, omit it for cross-tenant.</text>
+  <text x="60" y="391" fill="#4a148c" font-size="12">No DataStore SPI changes needed. Mirrors InMemoryCaseInstanceRepository semantics.</text>
+</svg>

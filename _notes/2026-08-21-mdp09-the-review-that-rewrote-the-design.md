@@ -1,5 +1,4 @@
----layout: post
-
+---
 title: The Review That Rewrote the Design
 date: 2026-08-21
 author: Mark Proctor
@@ -7,6 +6,9 @@ series: casehub-fsitrading
 entry: mdp09
 tags: [design-review, protocols, platform-coherence, spi, overnight-ops]
 publish: false
+entry_type: note
+subtype: diary
+projects: [casehubio/fsitrading]
 ---
 
 # The Review That Rewrote the Design

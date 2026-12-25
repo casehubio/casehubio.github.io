@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="system-ui, -apple-system, sans-serif" font-size="14">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="10" markerHeight="7" orient="auto-start-auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">ChatModel Decorator Chain</text>
+
+  <!-- App component box -->
+  <rect x="20" y="60" width="140" height="60" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="90" y="85" text-anchor="middle" font-weight="600" fill="#0284c7" font-size="12">App Component</text>
+  <text x="90" y="103" text-anchor="middle" fill="#475569" font-size="11">@ChatTimeout("PT30S")</text>
+
+  <!-- Arrow -->
+  <line x1="160" y1="90" x2="195" y2="90" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="178" y="82" text-anchor="middle" fill="#64748b" font-size="10">.chat()</text>
+
+  <!-- TimeoutChatModel -->
+  <rect x="200" y="55" width="150" height="70" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="275" y="80" text-anchor="middle" font-weight="600" fill="#92400e" font-size="13">TimeoutChatModel</text>
+  <text x="275" y="97" text-anchor="middle" fill="#78350f" font-size="11">deadline = PT30S</text>
+  <text x="275" y="112" text-anchor="middle" fill="#78350f" font-size="11">virtual thread + Future</text>
+
+  <!-- Arrow -->
+  <line x1="350" y1="90" x2="385" y2="90" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ObservingChatModel -->
+  <rect x="390" y="55" width="150" height="70" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="465" y="80" text-anchor="middle" font-weight="600" fill="#166534" font-size="13">ObservingChatModel</text>
+  <text x="465" y="97" text-anchor="middle" fill="#14532d" font-size="11">timing + token</text>
+  <text x="465" y="112" text-anchor="middle" fill="#14532d" font-size="11">enrichment</text>
+
+  <!-- Arrow -->
+  <line x1="540" y1="90" x2="575" y2="90" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- RoutingChatModel -->
+  <rect x="580" y="55" width="120" height="70" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="640" y="80" text-anchor="middle" font-weight="600" fill="#581c87" font-size="13">RoutingChatModel</text>
+  <text x="640" y="97" text-anchor="middle" fill="#581c87" font-size="11">model → backend</text>
+  <text x="640" y="112" text-anchor="middle" fill="#581c87" font-size="11">dispatch</text>
+
+  <!-- Timeout fire path -->
+  <rect x="200" y="175" width="340" height="120" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1" stroke-dasharray="6,3"/>
+  <text x="370" y="198" text-anchor="middle" font-weight="600" fill="#9f1239" font-size="12">On Timeout</text>
+
+  <text x="220" y="220" fill="#881337" font-size="12">1. Future.cancel(true) → interrupts virtual thread</text>
+  <text x="220" y="240" fill="#881337" font-size="12">2. HTTP client socket closed by interruption</text>
+  <text x="220" y="260" fill="#881337" font-size="12">3. executor.close() returns promptly</text>
+  <text x="220" y="280" fill="#881337" font-size="12">4. RuntimeException(TimeoutException) thrown</text>
+
+  <!-- Dashed arrow from TimeoutChatModel to timeout box -->
+  <line x1="275" y1="125" x2="275" y2="170" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="290" y="150" fill="#e11d48" font-size="10">deadline exceeded</text>
+</svg>
