@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#475569" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="340" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Defense in Depth: Two Confirmation Layers</text>
+
+  <!-- Layer 1: Case/Worker level -->
+  <rect x="40" y="50" width="600" height="100" rx="8" fill="#f0f9ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="60" y="72" font-weight="600" fill="#1e40af" font-size="12">LAYER 1 — Case / Worker Level</text>
+  <text x="60" y="92" fill="#475569" font-size="12">FsiActionRiskClassifier evaluates planned actions</text>
+
+  <rect x="80" y="108" width="150" height="30" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="155" y="128" text-anchor="middle" fill="#1e40af" font-size="11">counterparty-close</text>
+
+  <rect x="250" y="108" width="130" height="30" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="315" y="128" text-anchor="middle" fill="#1e40af" font-size="11">full-liquidation</text>
+
+  <rect x="400" y="108" width="130" height="30" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="465" y="128" text-anchor="middle" fill="#1e40af" font-size="11">portfolio &gt; 25%</text>
+
+  <text x="560" y="128" fill="#475569" font-size="11">→ WorkItem</text>
+
+  <!-- Arrow between layers -->
+  <line x1="340" y1="150" x2="340" y2="175" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="355" y="167" fill="#94a3b8" font-size="10" font-style="italic">if autonomous</text>
+
+  <!-- Layer 2: SPI boundary -->
+  <rect x="40" y="180" width="600" height="100" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="60" y="202" font-weight="600" fill="#166534" font-size="12">LAYER 2 — SPI Boundary</text>
+  <text x="60" y="222" fill="#475569" font-size="12">@RequiresConfirmation on OrderExecutionService.submit()</text>
+
+  <rect x="80" y="238" width="220" height="30" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="190" y="258" text-anchor="middle" fill="#166534" font-size="11">Generated Decorator gates ALL trades</text>
+
+  <text x="320" y="258" fill="#475569" font-size="11">→</text>
+
+  <rect x="340" y="238" width="200" height="30" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="440" y="258" text-anchor="middle" fill="#166534" font-size="11">FsiConfirmationProvider</text>
+
+  <text x="560" y="258" fill="#475569" font-size="11">→ REST callback</text>
+
+  <!-- Footer -->
+  <text x="340" y="308" text-anchor="middle" fill="#94a3b8" font-size="11">Layer 1 catches high-risk actions. Layer 2 catches everything else. No trade executes without human approval.</text>
+</svg>
