@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#333">template-registry extraction</text>
+
+  <!-- BEFORE side -->
+  <text x="180" y="58" text-anchor="middle" font-size="12" fill="#888" font-weight="500">BEFORE</text>
+
+  <!-- template-registry (monolith) -->
+  <rect x="40" y="72" width="280" height="200" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+  <text x="180" y="94" text-anchor="middle" font-weight="600" fill="#e65100">template-registry</text>
+  <line x1="60" y1="104" x2="300" y2="104" stroke="#e65100" stroke-width="0.5" stroke-dasharray="3,3"/>
+
+  <!-- Core classes -->
+  <rect x="60" y="114" width="240" height="24" rx="4" fill="#fff8e1"/>
+  <text x="180" y="131" text-anchor="middle" font-size="11" fill="#555">NlpTemplateRegistry</text>
+  <rect x="60" y="144" width="240" height="24" rx="4" fill="#fff8e1"/>
+  <text x="180" y="161" text-anchor="middle" font-size="11" fill="#555">CompositeNlpTokenizerFactory</text>
+  <rect x="60" y="174" width="240" height="24" rx="4" fill="#fff8e1"/>
+  <text x="180" y="191" text-anchor="middle" font-size="11" fill="#555">TemplateSchemaEndpoint</text>
+
+  <!-- CDI classes -->
+  <rect x="60" y="210" width="240" height="24" rx="4" fill="#ffccbc"/>
+  <text x="180" y="227" text-anchor="middle" font-size="11" fill="#bf360c">TemplateRegistryBeans (CDI)</text>
+  <rect x="60" y="240" width="240" height="24" rx="4" fill="#ffccbc"/>
+  <text x="180" y="257" text-anchor="middle" font-size="11" fill="#bf360c">CorpusRegistrar (CDI)</text>
+
+  <!-- quarkus-arc dep -->
+  <text x="180" y="285" text-anchor="middle" font-size="10" fill="#c62828">⚠ requires quarkus-arc</text>
+
+  <!-- Arrow -->
+  <line x1="345" y1="172" x2="385" y2="172" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- AFTER side -->
+  <text x="550" y="58" text-anchor="middle" font-size="12" fill="#888" font-weight="500">AFTER</text>
+
+  <!-- template-registry-core -->
+  <rect x="400" y="72" width="280" height="130" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="540" y="94" text-anchor="middle" font-weight="600" fill="#2e7d32">template-registry-core</text>
+  <line x1="420" y1="104" x2="660" y2="104" stroke="#2e7d32" stroke-width="0.5" stroke-dasharray="3,3"/>
+  <rect x="420" y="114" width="240" height="24" rx="4" fill="#c8e6c9"/>
+  <text x="540" y="131" text-anchor="middle" font-size="11" fill="#1b5e20">NlpTemplateRegistry</text>
+  <rect x="420" y="144" width="240" height="24" rx="4" fill="#c8e6c9"/>
+  <text x="540" y="161" text-anchor="middle" font-size="11" fill="#1b5e20">CompositeNlpTokenizerFactory</text>
+  <rect x="420" y="174" width="240" height="24" rx="4" fill="#c8e6c9"/>
+  <text x="540" y="191" text-anchor="middle" font-size="11" fill="#1b5e20">TemplateSchemaEndpoint</text>
+
+  <!-- No CDI label -->
+  <text x="540" y="215" text-anchor="middle" font-size="10" fill="#2e7d32">✓ pure Java — no CDI, no Spring</text>
+
+  <!-- template-registry (slim) -->
+  <rect x="400" y="230" width="280" height="90" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+  <text x="540" y="252" text-anchor="middle" font-weight="600" fill="#e65100">template-registry</text>
+  <line x1="420" y1="262" x2="660" y2="262" stroke="#e65100" stroke-width="0.5" stroke-dasharray="3,3"/>
+  <rect x="420" y="272" width="115" height="20" rx="4" fill="#ffccbc"/>
+  <text x="477" y="286" text-anchor="middle" font-size="10" fill="#bf360c">Beans (CDI)</text>
+  <rect x="545" y="272" width="115" height="20" rx="4" fill="#ffccbc"/>
+  <text x="602" y="286" text-anchor="middle" font-size="10" fill="#bf360c">Registrar (CDI)</text>
+  <text x="540" y="312" text-anchor="middle" font-size="10" fill="#e65100">depends on -core</text>
+</svg>
