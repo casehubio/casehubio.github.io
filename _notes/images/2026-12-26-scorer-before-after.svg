@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340">
+  <style>
+    text { font-family: -apple-system, 'Segoe UI', sans-serif; }
+    .title { font-size: 13px; font-weight: 600; fill: #1a1a2e; }
+    .label { font-size: 11px; fill: #4a4a6a; }
+    .code { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 10px; fill: #2d2d4a; }
+    .dim { fill: #9999aa; font-size: 10px; }
+    .accent { fill: #c0392b; }
+    .good { fill: #27ae60; }
+    .box { rx: 4; ry: 4; }
+  </style>
+
+  <!-- Before -->
+  <rect x="10" y="10" width="340" height="320" fill="#fdf2f2" class="box" stroke="#e8c8c8"/>
+  <text x="180" y="35" text-anchor="middle" class="title">Before — LLM Confidence</text>
+
+  <rect x="30" y="55" width="140" height="40" fill="#fff" class="box" stroke="#ddd"/>
+  <text x="100" y="72" text-anchor="middle" class="label">memory.confidence()</text>
+  <text x="100" y="85" text-anchor="middle" class="dim">LLM self-calibration</text>
+
+  <rect x="190" y="55" width="140" height="40" fill="#fff" class="box" stroke="#ddd"/>
+  <text x="260" y="72" text-anchor="middle" class="label">corroboration n</text>
+  <text x="260" y="85" text-anchor="middle" class="dim">cluster size</text>
+
+  <line x1="100" y1="95" x2="180" y2="130" stroke="#999" stroke-width="1"/>
+  <line x1="260" y1="95" x2="180" y2="130" stroke="#999" stroke-width="1"/>
+
+  <rect x="110" y="120" width="140" height="45" fill="#fff" class="box" stroke="#c0392b"/>
+  <text x="180" y="140" text-anchor="middle" class="code accent">c = confidence.value()</text>
+  <text x="180" y="155" text-anchor="middle" class="code">1-(1-c)·0.75ⁿ</text>
+
+  <line x1="180" y1="165" x2="180" y2="190" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <rect x="90" y="190" width="180" height="35" fill="#fff" class="box" stroke="#ddd"/>
+  <text x="180" y="213" text-anchor="middle" class="code">× (0.5 + 0.5·rc)</text>
+
+  <text x="180" y="260" text-anchor="middle" class="label accent">⚠ STATED=0.9 might be hallucinated</text>
+  <text x="180" y="278" text-anchor="middle" class="label accent">⚠ SPECULATED=0.3 might be correct</text>
+  <text x="180" y="300" text-anchor="middle" class="dim">LLMs cannot self-calibrate certainty</text>
+
+  <!-- After -->
+  <rect x="370" y="10" width="340" height="320" fill="#f0f7f0" class="box" stroke="#c8e8c8"/>
+  <text x="540" y="35" text-anchor="middle" class="title">After — Structural Evidence</text>
+
+  <rect x="390" y="55" width="140" height="40" fill="#fff" class="box" stroke="#ddd"/>
+  <text x="460" y="72" text-anchor="middle" class="label">mentionCount</text>
+  <text x="460" y="85" text-anchor="middle" class="dim">corpus breadth</text>
+
+  <rect x="550" y="55" width="140" height="40" fill="#fff" class="box" stroke="#ddd"/>
+  <text x="620" y="72" text-anchor="middle" class="label">relationshipCount</text>
+  <text x="620" y="85" text-anchor="middle" class="dim">graph connectivity</text>
+
+  <line x1="460" y1="95" x2="540" y2="130" stroke="#999" stroke-width="1"/>
+  <line x1="620" y1="95" x2="540" y2="130" stroke="#999" stroke-width="1"/>
+
+  <rect x="470" y="120" width="140" height="45" fill="#fff" class="box" stroke="#27ae60"/>
+  <text x="540" y="140" text-anchor="middle" class="code good">e = w·edges + w·mentions</text>
+  <text x="540" y="155" text-anchor="middle" class="code">1-(1-e)·0.75ⁿ</text>
+
+  <line x1="540" y1="165" x2="540" y2="190" stroke="#999" stroke-width="1"/>
+
+  <rect x="450" y="190" width="180" height="35" fill="#fff" class="box" stroke="#ddd"/>
+  <text x="540" y="213" text-anchor="middle" class="code">× (0.5 + 0.5·rc)</text>
+
+  <text x="540" y="260" text-anchor="middle" class="label good">✓ Computable from the graph</text>
+  <text x="540" y="278" text-anchor="middle" class="label good">✓ No LLM self-report needed</text>
+  <text x="540" y="300" text-anchor="middle" class="dim">Mention breadth + graph edges = real evidence</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#999"/>
+    </marker>
+  </defs>
+</svg>
