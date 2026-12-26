@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#555"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#222">Push Protocol Migration — Before and After</text>
+
+  <!-- BEFORE -->
+  <text x="180" y="58" text-anchor="middle" font-size="14" font-weight="600" fill="#dc2626">Before</text>
+
+  <!-- CDI Events box -->
+  <rect x="30" y="70" width="120" height="40" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="90" y="95" text-anchor="middle" fill="#991b1b" font-size="11">CDI Events (9)</text>
+
+  <!-- GovernanceEventBridge -->
+  <rect x="30" y="140" width="120" height="50" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="90" y="162" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="600">Governance</text>
+  <text x="90" y="178" text-anchor="middle" fill="#991b1b" font-size="11">EventBridge</text>
+
+  <line x1="90" y1="110" x2="90" y2="140" stroke="#dc2626" stroke-width="1.2" marker-end="url(#arr-red)"/>
+
+  <!-- WebSocket -->
+  <rect x="200" y="140" width="130" height="50" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="265" y="162" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="600">WebSocket</text>
+  <text x="265" y="178" text-anchor="middle" fill="#991b1b" font-size="11">/governance/events</text>
+
+  <line x1="150" y1="165" x2="200" y2="165" stroke="#dc2626" stroke-width="1.2" marker-end="url(#arr-red)"/>
+
+  <!-- datasets.ts -->
+  <rect x="80" y="220" width="130" height="50" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="145" y="242" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="600">datasets.ts</text>
+  <text x="145" y="258" text-anchor="middle" fill="#991b1b" font-size="11">triggerUrl + filter</text>
+
+  <line x1="265" y1="190" x2="145" y2="220" stroke="#dc2626" stroke-width="1.2" marker-end="url(#arr-red)"/>
+
+  <!-- No replay label -->
+  <text x="180" y="300" text-anchor="middle" fill="#991b1b" font-size="11" font-style="italic">No replay. No persistence. No wildcards.</text>
+
+  <!-- Divider -->
+  <line x1="370" y1="50" x2="370" y2="340" stroke="#d1d5db" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- AFTER -->
+  <text x="545" y="58" text-anchor="middle" font-size="14" font-weight="600" fill="#16a34a">After</text>
+
+  <!-- CDI Events box -->
+  <rect x="400" y="70" width="120" height="40" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="460" y="95" text-anchor="middle" fill="#166534" font-size="11">CDI Events (9)</text>
+
+  <!-- PushBroadcastObserver -->
+  <rect x="400" y="140" width="120" height="50" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="460" y="162" text-anchor="middle" fill="#166534" font-size="11" font-weight="600">PushBroadcast</text>
+  <text x="460" y="178" text-anchor="middle" fill="#166534" font-size="11">Observer</text>
+
+  <line x1="460" y1="110" x2="460" y2="140" stroke="#16a34a" stroke-width="1.2" marker-end="url(#arr-green)"/>
+
+  <!-- EventBroadcaster + JDBC -->
+  <rect x="560" y="130" width="140" height="70" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="630" y="152" text-anchor="middle" fill="#166534" font-size="11" font-weight="600">EventBroadcaster</text>
+  <text x="630" y="170" text-anchor="middle" fill="#166534" font-size="11">+ TopicRegistry</text>
+  <text x="630" y="188" text-anchor="middle" fill="#166534" font-size="11">+ JDBC EventStore</text>
+
+  <line x1="520" y1="165" x2="560" y2="165" stroke="#16a34a" stroke-width="1.2" marker-end="url(#arr-green)"/>
+
+  <!-- Push WebSocket -->
+  <rect x="560" y="225" width="140" height="40" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="630" y="250" text-anchor="middle" fill="#166534" font-size="11">/api/push/events (WS)</text>
+
+  <line x1="630" y1="200" x2="630" y2="225" stroke="#16a34a" stroke-width="1.2" marker-end="url(#arr-green)"/>
+
+  <!-- Mosaic components -->
+  <rect x="400" y="225" width="130" height="50" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="465" y="245" text-anchor="middle" fill="#166534" font-size="11" font-weight="600">Mosaic Components</text>
+  <text x="465" y="261" text-anchor="middle" fill="#166534" font-size="11">EventStreamController</text>
+
+  <line x1="560" y1="245" x2="530" y2="245" stroke="#16a34a" stroke-width="1.2" marker-end="url(#arr-green)"/>
+
+  <!-- Benefits label -->
+  <text x="545" y="305" text-anchor="middle" fill="#166534" font-size="11" font-style="italic">Replay on subscribe. Wildcard topics. JDBC persistence.</text>
+  <text x="545" y="325" text-anchor="middle" fill="#166534" font-size="11" font-style="italic">Per-dataset atomic migration. No dual-broadcast.</text>
+</svg>

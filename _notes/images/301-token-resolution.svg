@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <marker id="arr-g" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <text x="300" y="22" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">GitHub Token Resolution — Layered Fallback</text>
+
+  <!-- OAuth tier -->
+  <rect x="30" y="44" width="540" height="52" rx="8" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="50" y="68" font-weight="600" fill="#5b21b6">1</text>
+  <text x="70" y="68" fill="#5b21b6">ServiceConnectionProvider → OAuth token</text>
+  <text x="490" y="68" font-size="11" fill="#7c3aed" font-style="italic">CONNECTED?</text>
+  <text x="70" y="84" font-size="11" fill="#6d28d9">CurrentPrincipal provides actorId + tenancyId per request</text>
+
+  <!-- Fall-through arrow -->
+  <text x="540" y="112" font-size="11" fill="#94a3b8">null →</text>
+
+  <!-- App tier -->
+  <rect x="30" y="120" width="540" height="44" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+  <text x="50" y="148" font-weight="600" fill="#c2410c">2</text>
+  <text x="70" y="148" fill="#c2410c">AppTokenProvider → GitHub App JWT installation token</text>
+
+  <!-- Fall-through arrow -->
+  <text x="540" y="180" font-size="11" fill="#94a3b8">null →</text>
+
+  <!-- PAT tier -->
+  <rect x="30" y="188" width="540" height="44" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="50" y="216" font-weight="600" fill="#075985">3</text>
+  <text x="70" y="216" fill="#075985">PatTokenProvider → static personal access token</text>
+
+  <!-- Green check on left -->
+  <line x1="15" y1="70" x2="15" y2="210" stroke="#059669" stroke-dasharray="4,3"/>
+  <text x="10" y="246" font-size="11" fill="#059669" font-style="italic">first non-null wins</text>
+</svg>

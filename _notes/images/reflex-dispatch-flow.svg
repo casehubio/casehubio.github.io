@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,3.5 L0,7" fill="#374151"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,3.5 L0,7" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,3.5 L0,7" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">Reflex Dispatch: Two Paths Through a PR Comment</text>
+
+  <!-- PR Comment box -->
+  <rect x="20" y="50" width="160" height="50" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="100" y="72" text-anchor="middle" font-weight="500" fill="#1e40af">PR Comment</text>
+  <text x="100" y="88" text-anchor="middle" font-size="11" fill="#3b82f6">"LGTM, ship it"</text>
+
+  <!-- IntentNormaliser -->
+  <rect x="230" y="50" width="170" height="50" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="315" y="72" text-anchor="middle" font-weight="500" fill="#92400e">IntentNormaliser</text>
+  <text x="315" y="88" text-anchor="middle" font-size="11" fill="#b45309">template matching</text>
+
+  <!-- Arrow: comment → normaliser -->
+  <line x1="180" y1="75" x2="228" y2="75" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Diamond: matched? -->
+  <polygon points="490,75 530,50 570,75 530,100" fill="#f3f4f6" stroke="#374151" stroke-width="1.5"/>
+  <text x="530" y="79" text-anchor="middle" font-size="12" fill="#374151">match?</text>
+
+  <!-- Arrow: normaliser → diamond -->
+  <line x1="400" y1="75" x2="488" y2="75" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- FAST PATH (green) -->
+  <rect x="580" y="130" width="120" height="44" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="640" y="149" text-anchor="middle" font-weight="600" fill="#065f46">Case Context</text>
+  <text x="640" y="165" text-anchor="middle" font-size="11" fill="#059669">write directly</text>
+
+  <!-- Arrow: diamond → fast path -->
+  <line x1="550" y1="100" x2="610" y2="128" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="560" y="118" font-size="11" font-weight="500" fill="#059669">yes</text>
+
+  <!-- Cost label: fast path -->
+  <rect x="596" y="180" width="90" height="22" rx="4" fill="#ecfdf5"/>
+  <text x="641" y="195" text-anchor="middle" font-size="11" font-weight="600" fill="#059669">$0 / ~1ms</text>
+
+  <!-- SLOW PATH (amber) -->
+  <rect x="410" y="190" width="120" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="470" y="209" text-anchor="middle" font-weight="600" fill="#92400e">LLM Agent</text>
+  <text x="470" y="225" text-anchor="middle" font-size="11" fill="#b45309">interpret intent</text>
+
+  <!-- Arrow: diamond → slow path -->
+  <line x1="530" y1="100" x2="490" y2="188" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+  <text x="496" y="148" font-size="11" font-weight="500" fill="#d97706">no</text>
+
+  <!-- Cost label: slow path -->
+  <rect x="425" y="240" width="90" height="22" rx="4" fill="#fffbeb"/>
+  <text x="470" y="255" text-anchor="middle" font-size="11" font-weight="600" fill="#d97706">$0.01+ / ~2s</text>
+
+  <!-- Case Context from slow path -->
+  <rect x="250" y="260" width="120" height="44" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="310" y="279" text-anchor="middle" font-weight="500" fill="#065f46">Case Context</text>
+  <text x="310" y="295" text-anchor="middle" font-size="11" fill="#059669">write result</text>
+
+  <!-- Arrow: LLM → case context -->
+  <line x1="410" y1="230" x2="372" y2="262" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Legend -->
+  <rect x="20" y="260" width="12" height="12" rx="2" fill="#d1fae5" stroke="#059669"/>
+  <text x="38" y="271" font-size="11" fill="#374151">Reflex path (new)</text>
+  <rect x="20" y="280" width="12" height="12" rx="2" fill="#fef3c7" stroke="#d97706"/>
+  <text x="38" y="291" font-size="11" fill="#374151">LLM path (existing)</text>
+</svg>

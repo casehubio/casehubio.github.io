@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif">
+  <style>
+    text { font-size: 11px; fill: #374151; }
+    .title { font-size: 12px; font-weight: 600; }
+    .label { font-size: 10px; fill: #6b7280; }
+    .box { rx: 6; ry: 6; stroke-width: 1.5; }
+    .arrow { stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <!-- CDI Events layer -->
+  <rect x="20" y="20" width="160" height="60" class="box" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="100" y="45" text-anchor="middle" class="title">CDI Events</text>
+  <text x="100" y="60" text-anchor="middle" class="label">9 @ObservesAsync</text>
+
+  <!-- PushBroadcastObserver -->
+  <rect x="240" y="20" width="200" height="60" class="box" fill="#f0fdf4" stroke="#22c55e"/>
+  <text x="340" y="45" text-anchor="middle" class="title">PushBroadcastObserver</text>
+  <text x="340" y="60" text-anchor="middle" class="label">broadcastJson(topic, payload)</text>
+  <path d="M180,50 L240,50" class="arrow" stroke="#6b7280"/>
+
+  <!-- EventBroadcaster -->
+  <rect x="500" y="20" width="200" height="60" class="box" fill="#fefce8" stroke="#eab308"/>
+  <text x="600" y="45" text-anchor="middle" class="title">EventBroadcaster</text>
+  <text x="600" y="60" text-anchor="middle" class="label">InMemoryEventStore</text>
+  <path d="M440,50 L500,50" class="arrow" stroke="#6b7280"/>
+
+  <!-- Push WebSocket -->
+  <rect x="500" y="120" width="200" height="60" class="box" fill="#fef2f2" stroke="#ef4444"/>
+  <text x="600" y="145" text-anchor="middle" class="title">/ws/push</text>
+  <text x="600" y="160" text-anchor="middle" class="label">listen / event / replay</text>
+  <path d="M600,80 L600,120" class="arrow" stroke="#6b7280"/>
+
+  <!-- Topics -->
+  <rect x="240" y="120" width="200" height="60" class="box" fill="#f5f3ff" stroke="#8b5cf6"/>
+  <text x="340" y="140" text-anchor="middle" class="title">Push Topics (: separator)</text>
+  <text x="340" y="157" text-anchor="middle" class="label">governance:queue</text>
+  <text x="340" y="170" text-anchor="middle" class="label">reviews:{caseId}:status</text>
+  <path d="M340,80 L340,120" class="arrow" stroke="#6b7280"/>
+
+  <!-- PushTriggerPool -->
+  <rect x="20" y="220" width="200" height="60" class="box" fill="#fff7ed" stroke="#f97316"/>
+  <text x="120" y="245" text-anchor="middle" class="title">PushTriggerPool</text>
+  <text x="120" y="260" text-anchor="middle" class="label">listen → filter → re-fetch</text>
+
+  <!-- datasets.ts -->
+  <rect x="20" y="120" width="160" height="60" class="box" fill="#fdf2f8" stroke="#ec4899"/>
+  <text x="100" y="145" text-anchor="middle" class="title">datasets.ts</text>
+  <text x="100" y="160" text-anchor="middle" class="label">4 trigger-based datasets</text>
+  <path d="M100,180 L100,220" class="arrow" stroke="#6b7280"/>
+  <path d="M220,250 L500,150" class="arrow" stroke="#6b7280"/>
+
+  <!-- Mosaic Components -->
+  <rect x="280" y="250" width="200" height="60" class="box" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="380" y="270" text-anchor="middle" class="title">Mosaic Components</text>
+  <text x="380" y="287" text-anchor="middle" class="label">approval-gate · routing-rationale</text>
+  <text x="380" y="300" text-anchor="middle" class="label">trust-score-panel · kpi-metric-row</text>
+
+  <!-- intelligence-pane -->
+  <rect x="530" y="250" width="170" height="60" class="box" fill="#f0f9ff" stroke="#0ea5e9"/>
+  <text x="615" y="270" text-anchor="middle" class="title">intelligence-pane.ts</text>
+  <text x="615" y="287" text-anchor="middle" class="label">thin dispatcher</text>
+  <path d="M480,280 L530,280" class="arrow" stroke="#6b7280"/>
+</svg>
