@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <!-- Before -->
+  <text x="180" y="24" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a2e">Before</text>
+  <rect x="20" y="40" width="140" height="50" rx="6" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+  <text x="90" y="70" text-anchor="middle" fill="#1a1a2e">CDI Event</text>
+  <line x1="160" y1="65" x2="200" y2="65" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="200" y="40" width="140" height="50" rx="6" fill="#fce8e6" stroke="#ea4335" stroke-width="1.5"/>
+  <text x="270" y="62" text-anchor="middle" fill="#1a1a2e" font-size="12">FsiIncident</text>
+  <text x="270" y="76" text-anchor="middle" fill="#1a1a2e" font-size="12">Notifier</text>
+  <line x1="270" y1="90" x2="270" y2="130" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="200" y="130" width="140" height="50" rx="6" fill="#fff3cd" stroke="#ffc107" stroke-width="1.5"/>
+  <text x="270" y="152" text-anchor="middle" fill="#1a1a2e" font-size="12">EventBroadcaster</text>
+  <text x="270" y="168" text-anchor="middle" fill="#888" font-size="11">WebSocket only</text>
+  <line x1="270" y1="180" x2="270" y2="220" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="200" y="220" width="140" height="50" rx="6" fill="#f8d7da" stroke="#dc3545" stroke-width="1.5"/>
+  <text x="270" y="242" text-anchor="middle" fill="#1a1a2e" font-size="12">Browser</text>
+  <text x="270" y="258" text-anchor="middle" fill="#dc3545" font-size="11">Lost if disconnected</text>
+
+  <!-- After -->
+  <text x="540" y="24" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a2e">After</text>
+  <rect x="380" y="40" width="140" height="50" rx="6" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+  <text x="450" y="70" text-anchor="middle" fill="#1a1a2e">CDI Event</text>
+  <line x1="520" y1="65" x2="560" y2="65" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="560" y="40" width="140" height="50" rx="6" fill="#d4edda" stroke="#28a745" stroke-width="1.5"/>
+  <text x="630" y="62" text-anchor="middle" fill="#1a1a2e" font-size="12">FsiNotification</text>
+  <text x="630" y="76" text-anchor="middle" fill="#1a1a2e" font-size="12">Observer</text>
+  <line x1="630" y1="90" x2="630" y2="130" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="560" y="130" width="140" height="50" rx="6" fill="#d4edda" stroke="#28a745" stroke-width="1.5"/>
+  <text x="630" y="152" text-anchor="middle" fill="#1a1a2e" font-size="12">NotificationStore</text>
+  <text x="630" y="168" text-anchor="middle" fill="#28a745" font-size="11">JPA-backed</text>
+  <line x1="630" y1="180" x2="560" y2="220" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="630" y1="180" x2="700" y2="220" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="490" y="220" width="130" height="50" rx="6" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+  <text x="555" y="242" text-anchor="middle" fill="#1a1a2e" font-size="12">notification-inbox</text>
+  <text x="555" y="258" text-anchor="middle" fill="#4285f4" font-size="11">Persistent</text>
+  <rect x="630" y="220" width="80" height="50" rx="6" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+  <text x="670" y="242" text-anchor="middle" fill="#1a1a2e" font-size="12">Push</text>
+  <text x="670" y="258" text-anchor="middle" fill="#4285f4" font-size="11">Real-time</text>
+
+  <!-- Arrow marker -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#666"/>
+    </marker>
+  </defs>
+</svg>
