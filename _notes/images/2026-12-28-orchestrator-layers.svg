@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#3b82f6"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="480" fill="#fafaf9" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#1e293b">Orchestrated Seed Generation</text>
+
+  <!-- L0 Layer -->
+  <rect x="40" y="50" width="640" height="110" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="60" y="72" font-weight="600" fill="#1e40af" font-size="14">L0: Events</text>
+  <text x="640" y="72" text-anchor="end" font-size="11" fill="#64748b">per-period</text>
+
+  <rect x="60" y="82" width="140" height="34" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="130" y="103" text-anchor="middle" fill="#1e40af" font-size="12">Discovery (JSON)</text>
+
+  <line x1="210" y1="99" x2="240" y2="99" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="250" y="82" width="120" height="34" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="310" y="103" text-anchor="middle" fill="#1e40af" font-size="12">Parse skeletons</text>
+
+  <line x1="380" y1="99" x2="410" y2="99" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="420" y="82" width="120" height="34" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+  <text x="480" y="103" text-anchor="middle" fill="#1e40af" font-size="12">N prose calls</text>
+
+  <line x1="550" y1="99" x2="580" y2="99" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="590" y="82" width="70" height="34" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="625" y="103" text-anchor="middle" fill="#1e40af" font-size="12">Condense</text>
+
+  <text x="480" y="145" text-anchor="middle" font-size="11" fill="#64748b">analytical mode | narrative mode | code</text>
+
+  <!-- Arrow L0 → L1 -->
+  <line x1="360" y1="160" x2="360" y2="180" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <text x="380" y="175" font-size="10" fill="#3b82f6">condensed events</text>
+
+  <!-- L1 Layer -->
+  <rect x="40" y="185" width="640" height="110" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="60" y="207" font-weight="600" fill="#166534" font-size="14">L1: Inner States</text>
+  <text x="640" y="207" text-anchor="end" font-size="11" fill="#64748b">per-subject</text>
+
+  <rect x="60" y="217" width="140" height="34" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="130" y="238" text-anchor="middle" fill="#166534" font-size="12">Discovery (JSON)</text>
+
+  <line x1="210" y1="234" x2="240" y2="234" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="250" y="217" width="120" height="34" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="310" y="238" text-anchor="middle" fill="#166534" font-size="12">Parse skeletons</text>
+
+  <line x1="380" y1="234" x2="410" y2="234" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="420" y="217" width="120" height="34" rx="4" fill="#bbf7d0" stroke="#22c55e"/>
+  <text x="480" y="238" text-anchor="middle" fill="#166534" font-size="12">N prose calls</text>
+
+  <line x1="550" y1="234" x2="580" y2="234" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="590" y="217" width="70" height="34" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="625" y="238" text-anchor="middle" fill="#166534" font-size="12">Condense</text>
+
+  <text x="130" y="268" font-size="11" fill="#64748b">goals, beliefs, fears</text>
+
+  <!-- Arrow L1 → L2 -->
+  <line x1="360" y1="295" x2="360" y2="315" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <text x="380" y="310" font-size="10" fill="#3b82f6">+ condensed inner states</text>
+
+  <!-- L2 Layer -->
+  <rect x="40" y="320" width="640" height="100" rx="6" fill="#fef3c7" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="60" y="342" font-weight="600" fill="#92400e" font-size="14">L2: Patterns</text>
+  <text x="640" y="342" text-anchor="end" font-size="11" fill="#64748b">per-subject</text>
+
+  <rect x="60" y="352" width="140" height="34" rx="4" fill="#fef9c3" stroke="#fbbf24"/>
+  <text x="130" y="373" text-anchor="middle" fill="#92400e" font-size="12">2 discovery calls</text>
+
+  <line x1="210" y1="369" x2="240" y2="369" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="250" y="352" width="120" height="34" rx="4" fill="#fef9c3" stroke="#fbbf24"/>
+  <text x="310" y="373" text-anchor="middle" fill="#92400e" font-size="12">Parse skeletons</text>
+
+  <line x1="380" y1="369" x2="410" y2="369" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="420" y="352" width="120" height="34" rx="4" fill="#fde68a" stroke="#f59e0b"/>
+  <text x="480" y="373" text-anchor="middle" fill="#92400e" font-size="12">N prose calls</text>
+
+  <text x="130" y="400" font-size="11" fill="#64748b">reflections + relationships</text>
+
+  <!-- Merge -->
+  <line x1="360" y1="420" x2="360" y2="440" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="240" y="440" width="240" height="30" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="360" y="460" text-anchor="middle" font-weight="600" fill="#334155" font-size="13">Merge → valid BioML document</text>
+
+  <!-- Mode labels on right side -->
+  <rect x="560" y="352" width="100" height="34" rx="4" fill="none" stroke="#94a3b8" stroke-dasharray="3,3"/>
+  <text x="610" y="366" text-anchor="middle" font-size="10" fill="#64748b">reflections</text>
+  <text x="610" y="380" text-anchor="middle" font-size="10" fill="#64748b">relationships</text>
+</svg>
