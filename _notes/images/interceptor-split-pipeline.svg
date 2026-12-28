@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="420" fill="#fafaf9" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">Split Interceptor Pipeline — Resolution → Risk → Execution</text>
+
+  <!-- User input -->
+  <rect x="20" y="60" width="120" height="40" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="80" y="84" text-anchor="middle" font-size="12" fill="#3730a3">"halt orders"</text>
+
+  <!-- Arrow to Resolution -->
+  <line x1="140" y1="80" x2="175" y2="80" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Resolution Interceptor (100) -->
+  <rect x="180" y="55" width="150" height="50" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="255" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">Resolution</text>
+  <text x="255" y="92" text-anchor="middle" font-size="10" fill="#3b82f6">priority 100</text>
+
+  <!-- Metadata enrichment label -->
+  <rect x="185" y="115" width="140" height="28" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="255" y="133" text-anchor="middle" font-size="9" fill="#166534">resolvedIntent = halt-orders</text>
+
+  <!-- Arrow from metadata to below -->
+  <line x1="255" y1="105" x2="255" y2="115" stroke="#86efac" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- Arrow to Risk -->
+  <line x1="330" y1="80" x2="365" y2="80" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="348" y="72" text-anchor="middle" font-size="9" fill="#64748b">PassThrough</text>
+
+  <!-- Risk Interceptor (150) -->
+  <rect x="370" y="55" width="150" height="50" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="445" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">Domain Risk</text>
+  <text x="445" y="92" text-anchor="middle" font-size="10" fill="#d97706">priority 150</text>
+
+  <!-- Gate branch (downward) -->
+  <line x1="445" y1="105" x2="445" y2="175" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+  <text x="460" y="140" font-size="9" fill="#92400e">MEDIUM</text>
+
+  <!-- Gate box -->
+  <rect x="380" y="180" width="130" height="40" rx="6" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
+  <text x="445" y="200" text-anchor="middle" font-size="11" font-weight="500" fill="#854d0e">Gate: CONFIRM</text>
+  <text x="445" y="214" text-anchor="middle" font-size="9" fill="#a16207">"Confirm to proceed"</text>
+
+  <!-- PassThrough arrow to Execution (when LOW risk) -->
+  <line x1="520" y1="80" x2="555" y2="80" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="538" y="72" text-anchor="middle" font-size="9" fill="#64748b">LOW</text>
+
+  <!-- Execution Interceptor (200) -->
+  <rect x="560" y="55" width="140" height="50" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="630" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">Execution</text>
+  <text x="630" y="92" text-anchor="middle" font-size="10" fill="#22c55e">priority 200</text>
+
+  <!-- Execute result -->
+  <line x1="630" y1="105" x2="630" y2="145" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <rect x="570" y="150" width="120" height="30" rx="6" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
+  <text x="630" y="169" text-anchor="middle" font-size="11" fill="#166534">Execute</text>
+
+  <!-- Confirmation sub-turn -->
+  <text x="360" y="260" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Confirmation Sub-Turn</text>
+
+  <!-- User says yes -->
+  <rect x="20" y="280" width="100" height="36" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="70" y="302" text-anchor="middle" font-size="11" fill="#3730a3">"yes"</text>
+
+  <!-- Arrow -->
+  <line x1="120" y1="298" x2="155" y2="298" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Re-evaluate with gateConfirmed -->
+  <rect x="160" y="275" width="180" height="46" rx="6" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="250" y="295" text-anchor="middle" font-size="10" font-weight="500" fill="#6d28d9">Re-evaluate chain with</text>
+  <text x="250" y="310" text-anchor="middle" font-size="10" fill="#7c3aed">gateConfirmed = true</text>
+
+  <!-- Arrow to resolution -->
+  <line x1="340" y1="298" x2="375" y2="298" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Resolution (again) -->
+  <rect x="380" y="280" width="80" height="36" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
+  <text x="420" y="302" text-anchor="middle" font-size="10" fill="#1e40af">Resolve</text>
+
+  <!-- Arrow -->
+  <line x1="460" y1="298" x2="478" y2="298" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Risk (bypassed) -->
+  <rect x="483" y="280" width="80" height="36" rx="6" fill="#fef9c3" stroke="#eab308" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="523" y="296" text-anchor="middle" font-size="10" fill="#92400e">Risk</text>
+  <text x="523" y="310" text-anchor="middle" font-size="9" fill="#a16207">bypassed</text>
+
+  <!-- Arrow -->
+  <line x1="563" y1="298" x2="581" y2="298" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Execute (fires) -->
+  <rect x="586" y="280" width="80" height="36" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="626" y="302" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">Execute</text>
+
+  <!-- Legend -->
+  <rect x="20" y="350" width="680" height="55" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="40" cy="375" r="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
+  <text x="52" y="379" font-size="10" fill="#475569">Resolution — text → intent</text>
+  <circle cx="230" cy="375" r="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="242" y="379" font-size="10" fill="#475569">Domain risk — gate if needed</text>
+  <circle cx="435" cy="375" r="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1"/>
+  <text x="447" y="379" font-size="10" fill="#475569">Execution — apply confidence band</text>
+  <rect x="600" y="369" width="12" height="12" rx="2" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1"/>
+  <text x="618" y="379" font-size="10" fill="#475569">Confirm flow</text>
+</svg>
