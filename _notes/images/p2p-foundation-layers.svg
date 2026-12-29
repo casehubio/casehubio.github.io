@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="api" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f4fd"/>
+      <stop offset="100%" stop-color="#d0e8f8"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f8e8"/>
+      <stop offset="100%" stop-color="#c8e8c8"/>
+    </linearGradient>
+    <linearGradient id="transport" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff3e0"/>
+      <stop offset="100%" stop-color="#ffe0b2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">P2P Foundation — Module Layers</text>
+
+  <!-- p2p-api layer -->
+  <rect x="40" y="50" width="640" height="80" rx="8" fill="url(#api)" stroke="#78a5c8" stroke-width="1.5"/>
+  <text x="60" y="75" font-size="14" font-weight="bold" fill="#2a5a8a">p2p-api</text>
+  <text x="60" y="95" font-size="11" fill="#555">TransportProvider · DiscoveryProvider · ConsistencyPolicy</text>
+  <text x="60" y="112" font-size="11" fill="#555">PeerIdentityProvider · PeerInfo · TransportMessage</text>
+
+  <!-- p2p-core layer -->
+  <rect x="40" y="150" width="640" height="230" rx="8" fill="url(#core)" stroke="#6a9e6a" stroke-width="1.5"/>
+  <text x="60" y="175" font-size="14" font-weight="bold" fill="#2a6a2a">p2p-core</text>
+
+  <!-- Core sub-boxes -->
+  <rect x="60" y="190" width="145" height="70" rx="6" fill="#fff" stroke="#8ab88a" stroke-width="1"/>
+  <text x="132" y="210" text-anchor="middle" font-size="11" font-weight="600" fill="#2a6a2a">Clocks</text>
+  <text x="132" y="228" text-anchor="middle" font-size="10" fill="#555">VectorClock</text>
+  <text x="132" y="243" text-anchor="middle" font-size="10" fill="#555">HybridLogicalClock</text>
+
+  <rect x="220" y="190" width="145" height="70" rx="6" fill="#fff" stroke="#8ab88a" stroke-width="1"/>
+  <text x="292" y="210" text-anchor="middle" font-size="11" font-weight="600" fill="#2a6a2a">CRDTs</text>
+  <text x="292" y="228" text-anchor="middle" font-size="10" fill="#555">GSet · LwwRegister</text>
+  <text x="292" y="243" text-anchor="middle" font-size="10" fill="#555">PnCounter · OrSet</text>
+
+  <rect x="380" y="190" width="145" height="70" rx="6" fill="#fff" stroke="#8ab88a" stroke-width="1"/>
+  <text x="452" y="210" text-anchor="middle" font-size="11" font-weight="600" fill="#2a6a2a">Event Log</text>
+  <text x="452" y="228" text-anchor="middle" font-size="10" fill="#555">EventLog · Entry</text>
+  <text x="452" y="243" text-anchor="middle" font-size="10" fill="#555">Projection · Ed25519</text>
+
+  <rect x="540" y="190" width="125" height="70" rx="6" fill="#fff" stroke="#8ab88a" stroke-width="1"/>
+  <text x="602" y="210" text-anchor="middle" font-size="11" font-weight="600" fill="#2a6a2a">Merkle</text>
+  <text x="602" y="228" text-anchor="middle" font-size="10" fill="#555">MerkleHash</text>
+  <text x="602" y="243" text-anchor="middle" font-size="10" fill="#555">MerkleTree</text>
+
+  <rect x="60" y="275" width="145" height="55" rx="6" fill="#fff" stroke="#8ab88a" stroke-width="1"/>
+  <text x="132" y="295" text-anchor="middle" font-size="11" font-weight="600" fill="#2a6a2a">Sync</text>
+  <text x="132" y="313" text-anchor="middle" font-size="10" fill="#555">ChunkedSyncProtocol</text>
+
+  <rect x="220" y="275" width="145" height="55" rx="6" fill="#fff" stroke="#8ab88a" stroke-width="1"/>
+  <text x="292" y="295" text-anchor="middle" font-size="11" font-weight="600" fill="#2a6a2a">Mesh</text>
+  <text x="292" y="313" text-anchor="middle" font-size="10" fill="#555">ChannelRegistry</text>
+
+  <rect x="380" y="275" width="145" height="55" rx="6" fill="#fff" stroke="#8ab88a" stroke-width="1"/>
+  <text x="452" y="295" text-anchor="middle" font-size="11" font-weight="600" fill="#2a6a2a">Commitments</text>
+  <text x="452" y="313" text-anchor="middle" font-size="10" fill="#555">ConflictResolver</text>
+
+  <rect x="540" y="275" width="125" height="55" rx="6" fill="#fff" stroke="#8ab88a" stroke-width="1"/>
+  <text x="602" y="295" text-anchor="middle" font-size="11" font-weight="600" fill="#2a6a2a">Peer</text>
+  <text x="602" y="313" text-anchor="middle" font-size="10" fill="#555">PeerLifecycle</text>
+
+  <text x="60" y="360" font-size="10" fill="#6a9e6a" font-style="italic">Zero framework dependencies · 101 tests (21 jqwik property-based)</text>
+
+  <!-- p2p-jgroups layer -->
+  <rect x="40" y="400" width="640" height="80" rx="8" fill="url(#transport)" stroke="#c89050" stroke-width="1.5"/>
+  <text x="60" y="425" font-size="14" font-weight="bold" fill="#8a5a1a">p2p-jgroups</text>
+  <text x="60" y="445" font-size="11" fill="#555">JGroupsTransport · JGroupsDiscovery · GossipAdapter · AntiEntropyProtocol</text>
+  <text x="60" y="462" font-size="11" fill="#555">UDP/TCP protocol stacks · 14 tests (inc. 2-node LAN mesh e2e)</text>
+
+  <!-- Dependency arrows -->
+  <line x1="360" y1="130" x2="360" y2="150" stroke="#888" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="360" y1="380" x2="360" y2="400" stroke="#888" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Test count badge -->
+  <rect x="560" y="490" width="120" height="24" rx="12" fill="#2a6a2a"/>
+  <text x="620" y="507" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">115 tests ✓</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#888"/>
+    </marker>
+  </defs>
+</svg>
