@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 200" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <style>
+    .box { rx: 6; stroke-width: 1.5; }
+    .bioml { fill: #e3f2fd; stroke: #1565c0; }
+    .compiler { fill: #f3e5f5; stroke: #6a1b9a; }
+    .graph { fill: #e8f5e9; stroke: #2e7d32; }
+    .detect { fill: #fff3e0; stroke: #e65100; }
+    .prompt { fill: #fce4ec; stroke: #c62828; }
+    .label { font-size: 11px; fill: #333; text-anchor: middle; font-weight: 500; }
+    .detail { font-size: 9px; fill: #666; text-anchor: middle; }
+    .arrow { stroke: #666; stroke-width: 1.5; fill: none; marker-end: url(#arr); }
+    .arrow-label { font-size: 9px; fill: #888; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto"><path d="M0,0 L10,3.5 L0,7 z" fill="#666"/></marker>
+  </defs>
+
+  <!-- BioML -->
+  <rect x="10" y="55" width="110" height="65" class="box bioml"/>
+  <text x="65" y="78" class="label">BioML</text>
+  <text x="65" y="93" class="detail">@tension block</text>
+  <text x="65" y="106" class="detail">approach / avoidance</text>
+
+  <path d="M120,87 L150,87" class="arrow"/>
+
+  <!-- Parser -->
+  <rect x="150" y="55" width="110" height="65" class="box compiler"/>
+  <text x="205" y="78" class="label">BiomlParser</text>
+  <text x="205" y="93" class="detail">AmbivalentTension</text>
+  <text x="205" y="106" class="detail">record</text>
+
+  <path d="M260,87 L290,87" class="arrow"/>
+
+  <!-- Compiler -->
+  <rect x="290" y="55" width="110" height="65" class="box compiler"/>
+  <text x="345" y="78" class="label">BiomlCompiler</text>
+  <text x="345" y="93" class="detail">stance nodes +</text>
+  <text x="345" y="106" class="detail">evaluates edges</text>
+
+  <path d="M400,87 L430,87" class="arrow"/>
+
+  <!-- Graph -->
+  <rect x="430" y="55" width="110" height="65" class="box graph"/>
+  <text x="485" y="78" class="label">MindMap</text>
+  <text x="485" y="93" class="detail">stance nodes in</text>
+  <text x="485" y="106" class="detail">cognitive subgraph</text>
+
+  <path d="M540,87 L570,87" class="arrow"/>
+
+  <!-- Detection -->
+  <rect x="430" y="145" width="110" height="45" class="box detect"/>
+  <text x="485" y="165" class="label">Detection</text>
+  <text x="485" y="178" class="detail">TensionSnapshots</text>
+
+  <path d="M485,120 L485,145" class="arrow"/>
+
+  <!-- Prompt -->
+  <rect x="570" y="55" width="120" height="65" class="box prompt"/>
+  <text x="630" y="78" class="label">Prompt Section</text>
+  <text x="630" y="93" class="detail">"You feel torn</text>
+  <text x="630" y="106" class="detail">about publishing..."</text>
+
+  <path d="M540,167 L575,110" class="arrow"/>
+
+  <!-- Title -->
+  <text x="350" y="22" font-size="14" font-weight="600" text-anchor="middle" fill="#1a1a2e">Ambivalence Pipeline: BioML → Graph → Prompt</text>
+</svg>

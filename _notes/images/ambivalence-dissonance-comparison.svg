@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <style>
+    .header { font-size: 14px; font-weight: 600; fill: #1a1a2e; text-anchor: middle; }
+    .col-header { font-size: 12px; font-weight: 600; fill: #fff; text-anchor: middle; }
+    .cell { font-size: 11px; fill: #333; text-anchor: middle; }
+    .row-label { font-size: 11px; fill: #333; font-weight: 500; }
+  </style>
+
+  <text x="340" y="22" class="header">Two Types of Internal Conflict</text>
+
+  <!-- Column headers -->
+  <rect x="160" y="38" width="240" height="28" rx="4" fill="#1565c0"/>
+  <text x="280" y="57" class="col-header">Dissonance (existing)</text>
+  <rect x="410" y="38" width="240" height="28" rx="4" fill="#c62828"/>
+  <text x="530" y="57" class="col-header">Ambivalence (new)</text>
+
+  <!-- Row backgrounds -->
+  <rect x="10" y="70" width="640" height="30" fill="#f5f5f5"/>
+  <rect x="10" y="100" width="640" height="30" fill="#fff"/>
+  <rect x="10" y="130" width="640" height="30" fill="#f5f5f5"/>
+  <rect x="10" y="160" width="640" height="30" fill="#fff"/>
+  <rect x="10" y="190" width="640" height="30" fill="#f5f5f5"/>
+
+  <!-- Row labels -->
+  <text x="20" y="90" class="row-label">What</text>
+  <text x="20" y="120" class="row-label">Between</text>
+  <text x="20" y="150" class="row-label">Detection</text>
+  <text x="20" y="180" class="row-label">Example</text>
+  <text x="20" y="210" class="row-label">Rendering</text>
+
+  <!-- Dissonance column -->
+  <text x="280" y="90" class="cell">Contradictions</text>
+  <text x="280" y="120" class="cell">Two different nodes</text>
+  <text x="280" y="150" class="cell">LLM-based</text>
+  <text x="280" y="180" class="cell">Slavery belief vs FitzRoy loyalty</text>
+  <text x="280" y="210" class="cell">"Belief X pulls against belief Y"</text>
+
+  <!-- Ambivalence column -->
+  <text x="530" y="90" class="cell">Competing evaluations</text>
+  <text x="530" y="120" class="cell">Same entity, two stances</text>
+  <text x="530" y="150" class="cell">Mechanical (PAD-based)</text>
+  <text x="530" y="180" class="cell">Approach vs avoidance of publishing</text>
+  <text x="530" y="210" class="cell">"You feel torn about X"</text>
+
+  <!-- Grid lines -->
+  <line x1="150" y1="38" x2="150" y2="220" stroke="#ddd" stroke-width="1"/>
+  <line x1="400" y1="38" x2="400" y2="220" stroke="#ddd" stroke-width="1"/>
+  <line x1="650" y1="38" x2="650" y2="220" stroke="#ddd" stroke-width="1"/>
+</svg>

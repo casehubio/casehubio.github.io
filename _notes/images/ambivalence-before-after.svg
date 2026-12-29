@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <style>
+    .title { font-size: 15px; font-weight: 600; fill: #1a1a2e; }
+    .subtitle { font-size: 11px; fill: #666; }
+    .node { fill: #f0f4f8; stroke: #4a6fa5; stroke-width: 1.5; rx: 8; }
+    .stance-approach { fill: #e8f5e9; stroke: #2e7d32; stroke-width: 1.5; rx: 8; }
+    .stance-avoidance { fill: #fce4ec; stroke: #c62828; stroke-width: 1.5; rx: 8; }
+    .edge { stroke: #999; stroke-width: 1; fill: none; marker-end: url(#arrow); }
+    .edge-eval { stroke: #4a6fa5; stroke-width: 1.5; stroke-dasharray: 6,3; fill: none; marker-end: url(#arrow-blue); }
+    .label { font-size: 11px; fill: #333; text-anchor: middle; }
+    .pad { font-size: 10px; fill: #666; font-family: monospace; text-anchor: middle; }
+    .cross { stroke: #c62828; stroke-width: 2; }
+    .divider { stroke: #ddd; stroke-width: 1; stroke-dasharray: 4,4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto"><path d="M0,0 L10,3.5 L0,7 z" fill="#999"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto"><path d="M0,0 L10,3.5 L0,7 z" fill="#4a6fa5"/></marker>
+  </defs>
+
+  <!-- Before -->
+  <text x="180" y="25" class="title" text-anchor="middle">Before</text>
+  <text x="180" y="42" class="subtitle" text-anchor="middle">Single PAD per node — tension lost</text>
+
+  <rect x="100" y="60" width="160" height="55" class="node"/>
+  <text x="180" y="80" class="label">Publishing</text>
+  <text x="180" y="97" class="pad">P: 0.2  A: 0.7  D: 0.2</text>
+  <text x="180" y="110" class="subtitle" text-anchor="middle">← averaged, flat</text>
+
+  <!-- OR -->
+  <text x="180" y="145" class="subtitle" text-anchor="middle">— OR —</text>
+
+  <rect x="30" y="160" width="140" height="45" class="node"/>
+  <text x="100" y="183" class="label">Scientific Ambition</text>
+  <text x="100" y="198" class="pad">P: 0.7  A: 0.8  D: 0.5</text>
+
+  <rect x="210" y="160" width="140" height="45" class="node"/>
+  <text x="280" y="183" class="label">Social Dread</text>
+  <text x="280" y="198" class="pad">P:-0.3  A: 0.6  D:-0.2</text>
+
+  <text x="180" y="230" class="subtitle" text-anchor="middle">← split, connection lost</text>
+
+  <!-- Divider -->
+  <line x1="370" y1="10" x2="370" y2="330" class="divider"/>
+
+  <!-- After -->
+  <text x="545" y="25" class="title" text-anchor="middle">After</text>
+  <text x="545" y="42" class="subtitle" text-anchor="middle">Stance nodes — ambivalence preserved</text>
+
+  <rect x="475" y="60" width="140" height="45" class="node"/>
+  <text x="545" y="80" class="label">Publishing</text>
+  <text x="545" y="97" class="pad">PAD unchanged</text>
+
+  <rect x="395" y="165" width="140" height="55" class="stance-approach"/>
+  <text x="465" y="185" class="label">Approach Stance</text>
+  <text x="465" y="200" class="pad">P: 0.7  A: 0.8  D: 0.5</text>
+  <text x="465" y="215" class="subtitle" text-anchor="middle">Scientific ambition</text>
+
+  <rect x="560" y="165" width="140" height="55" class="stance-avoidance"/>
+  <text x="630" y="185" class="label">Avoidance Stance</text>
+  <text x="630" y="200" class="pad">P:-0.3  A: 0.6  D:-0.2</text>
+  <text x="630" y="215" class="subtitle" text-anchor="middle">Social dread</text>
+
+  <!-- Edges -->
+  <path d="M465,165 L510,105" class="edge-eval"/>
+  <text x="470" y="140" class="subtitle">evaluates</text>
+
+  <path d="M630,165 L580,105" class="edge-eval"/>
+  <text x="620" y="140" class="subtitle">evaluates</text>
+
+  <!-- Griffin formula -->
+  <rect x="430" y="270" width="230" height="40" rx="6" fill="#fff3e0" stroke="#e65100" stroke-width="1"/>
+  <text x="545" y="287" class="label" style="fill:#e65100;">Griffin ambivalence: 0.70</text>
+  <text x="545" y="302" class="subtitle" text-anchor="middle" style="fill:#e65100;">strong — both poles active</text>
+</svg>
