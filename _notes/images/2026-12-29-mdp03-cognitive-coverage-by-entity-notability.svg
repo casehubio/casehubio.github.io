@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380">
+  <style>
+    text { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+    .title { font-size: 14px; font-weight: 600; fill: #1a1a2e; }
+    .label { font-size: 11px; fill: #4a4a6a; }
+    .value { font-size: 12px; font-weight: 600; fill: #1a1a2e; }
+    .axis-label { font-size: 10px; fill: #6a6a8a; }
+    .bar-well { fill: #3b82f6; }
+    .bar-lesser { fill: #94a3b8; }
+    .legend-text { font-size: 11px; fill: #4a4a6a; }
+    .divider { stroke: #e2e8f0; stroke-width: 1; }
+    .threshold { stroke: #ef4444; stroke-width: 1.5; stroke-dasharray: 6 3; }
+    .threshold-label { font-size: 10px; fill: #ef4444; font-weight: 500; }
+    .annotation { font-size: 10px; fill: #64748b; font-style: italic; }
+  </style>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" class="title">Cognitive Connections by Entity Notability</text>
+  <text x="360" y="46" text-anchor="middle" class="annotation">Darwin connectome-9 — 346 unique entity nodes</text>
+
+  <!-- Legend -->
+  <rect x="230" y="58" width="12" height="12" rx="2" class="bar-well"/>
+  <text x="248" y="69" class="legend-text">Well-known (≥ 3 refs)</text>
+  <rect x="390" y="58" width="12" height="12" rx="2" class="bar-lesser"/>
+  <text x="408" y="69" class="legend-text">Lesser-known (&lt; 3 refs)</text>
+
+  <!-- Left panel: Average cognitive connections -->
+  <text x="180" y="100" text-anchor="middle" class="label" font-weight="600">Avg cognitive connections</text>
+
+  <!-- Well-known bar -->
+  <text x="60" y="145" text-anchor="end" class="label">Well-known</text>
+  <text x="60" y="159" text-anchor="end" class="axis-label">(n=153)</text>
+  <rect x="70" y="134" width="222" height="24" rx="3" class="bar-well" opacity="0.85"/>
+  <text x="298" y="151" class="value">14.8</text>
+
+  <!-- Lesser-known bar -->
+  <text x="60" y="200" text-anchor="end" class="label">Lesser-known</text>
+  <text x="60" y="214" text-anchor="end" class="axis-label">(n=193)</text>
+  <rect x="70" y="189" width="6" height="24" rx="3" class="bar-lesser" opacity="0.85"/>
+  <text x="82" y="206" class="value">0.4</text>
+
+  <!-- 37x label -->
+  <text x="180" y="248" text-anchor="middle" class="value" font-size="13" fill="#3b82f6">37× gap</text>
+
+  <!-- Divider -->
+  <line x1="360" y1="90" x2="360" y2="350" class="divider"/>
+
+  <!-- Right panel: % with zero cognitive connections -->
+  <text x="540" y="100" text-anchor="middle" class="label" font-weight="600">% with zero cognitive connections</text>
+
+  <!-- Ref count 0 -->
+  <text x="410" y="140" text-anchor="end" class="label">0 refs</text>
+  <text x="410" y="153" text-anchor="end" class="axis-label">(n=167)</text>
+  <rect x="420" y="130" width="252" height="22" rx="3" class="bar-lesser" opacity="0.85"/>
+  <text x="678" y="146" class="value">93.4%</text>
+
+  <!-- Ref count 1 -->
+  <text x="410" y="185" text-anchor="end" class="label">1 ref</text>
+  <text x="410" y="198" text-anchor="end" class="axis-label">(n=18)</text>
+  <rect x="420" y="175" width="165" height="22" rx="3" class="bar-lesser" opacity="0.7"/>
+  <text x="591" y="191" class="value">61.1%</text>
+
+  <!-- Ref count 2 -->
+  <text x="410" y="230" text-anchor="end" class="label">2 refs</text>
+  <text x="410" y="243" text-anchor="end" class="axis-label">(n=8)</text>
+  <rect x="420" y="220" width="68" height="22" rx="3" class="bar-lesser" opacity="0.55"/>
+  <text x="494" y="236" class="value">25.0%</text>
+
+  <!-- Ref count ≥3 -->
+  <text x="410" y="275" text-anchor="end" class="label">≥ 3 refs</text>
+  <text x="410" y="288" text-anchor="end" class="axis-label">(n=153)</text>
+  <rect x="420" y="265" width="44" height="22" rx="3" class="bar-well" opacity="0.85"/>
+  <text x="470" y="281" class="value">16.3%</text>
+
+  <!-- 30% threshold line -->
+  <line x1="501" y1="118" x2="501" y2="300" class="threshold"/>
+  <text x="503" y="314" class="threshold-label">30% fail threshold</text>
+
+  <!-- Bottom annotation -->
+  <text x="360" y="355" text-anchor="middle" class="annotation">F1 verdict: FAIL — 87.6% of lesser-known entities have zero cognitive connections</text>
+</svg>
