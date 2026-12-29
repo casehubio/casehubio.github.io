@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="760" height="330" fill="#fff"/>
+<text x="20" y="28" font-weight="bold" font-size="14" fill="#222">12 November: stamped first, then main was rebuilt from the evening before</text>
+<text x="20" y="84" fill="#222" font-weight="bold">main at 02:14</text>
+<g stroke="#4a6fa5" stroke-width="2"><path d="M150 80H620"/></g>
+<g fill="#4a6fa5"><circle cx="170" cy="80" r="7"/><circle cx="230" cy="80" r="7"/><circle cx="290" cy="80" r="7"/><circle cx="350" cy="80" r="7"/></g>
+<g fill="#b5482f"><circle cx="440" cy="80" r="7"/><circle cx="500" cy="80" r="7"/><circle cx="560" cy="80" r="7"/><circle cx="620" cy="80" r="7"/></g>
+<text x="260" y="112" text-anchor="middle" fill="#555">5 to 11 November</text>
+<text x="530" y="112" text-anchor="middle" fill="#b5482f">00:11 to 02:14, stamped "landed"</text>
+<path d="M395 56V262" stroke="#999" stroke-dasharray="5 4"/>
+<text x="395" y="50" text-anchor="middle" fill="#555">evening of 11 November</text>
+<path d="M260 128V166" stroke="#222" stroke-width="1.5"/><path d="M260 174l-4 -9h8z" fill="#222"/>
+<text x="272" y="154" fill="#222">03:27, written again with new ids</text>
+<text x="20" y="204" fill="#222" font-weight="bold">main at 03:27</text>
+<g stroke="#4a6fa5" stroke-width="2"><path d="M150 200H350"/></g>
+<g fill="#fff" stroke="#4a6fa5" stroke-width="3"><circle cx="170" cy="200" r="6"/><circle cx="230" cy="200" r="6"/><circle cx="290" cy="200" r="6"/><circle cx="350" cy="200" r="6"/></g>
+<g fill="none" stroke="#b5482f" stroke-width="1.5" stroke-dasharray="3 3"><circle cx="440" cy="200" r="7"/><circle cx="500" cy="200" r="7"/><circle cx="560" cy="200" r="7"/><circle cx="620" cy="200" r="7"/></g>
+<text x="530" y="232" text-anchor="middle" fill="#b5482f">not there, but the stamps still say "landed"</text>
+<text x="20" y="286" fill="#222">Asking for the commit id: every commit on the left looks lost too, because its id changed.</text>
+<text x="20" y="308" fill="#222">Asking for the content: only the ones on the right are missing.</text>
+</svg>

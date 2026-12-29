@@ -35,7 +35,7 @@ It is also still a script beside the game. The emulator itself keeps the ten rul
 
 ## An order for a different ability
 
-Another problem had nothing to do with walking. Our bot could decide to research an upgrade, and in the real game nothing was ever sent. With that wired up, Claude checked the ability ids against the table the installed game writes out, and Smart Servos didn't match.
+Another problem had nothing to do with walking. A research order for the real game was dropped on the way, without being sent. With that wired up, Claude checked the ability ids against the table the installed game writes out, and Smart Servos didn't match.
 
 Blizzard has renumbered some abilities over the years. The Java library we use, ocraft, knows about it, but only corrects its ids if you tell it which build you are running:
 
