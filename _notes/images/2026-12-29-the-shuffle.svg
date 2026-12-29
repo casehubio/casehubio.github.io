@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Helvetica, Arial, sans-serif" font-size="14"><rect width="760" height="250" fill="#fff"/>
+<text x="20" y="28" font-weight="bold" fill="#222">Some go to the front, one after another. The rest keep their order</text>
+<text x="20" y="80" font-size="13" fill="#222">this loop</text>
+<text x="20" y="190" font-size="13" fill="#222">next loop</text>
+<path d="M175 95L455 165" stroke="#b8bfc9" stroke-width="1.5"/>
+<path d="M245 95L385 165" stroke="#b5482f" stroke-width="2"/>
+<path d="M315 95L315 165" stroke="#b5482f" stroke-width="2"/>
+<path d="M385 95L525 165" stroke="#b8bfc9" stroke-width="1.5"/>
+<path d="M455 95L595 165" stroke="#b8bfc9" stroke-width="1.5"/>
+<path d="M525 95L245 165" stroke="#b5482f" stroke-width="2"/>
+<path d="M595 95L665 165" stroke="#b8bfc9" stroke-width="1.5"/>
+<path d="M665 95L175 165" stroke="#b5482f" stroke-width="2"/>
+<rect x="150" y="55" width="50" height="40" fill="#4a6fa5"/><text x="175" y="80" text-anchor="middle" fill="#fff">A</text>
+<rect x="220" y="55" width="50" height="40" fill="#b5482f"/><text x="245" y="80" text-anchor="middle" fill="#fff">B</text>
+<rect x="290" y="55" width="50" height="40" fill="#b5482f"/><text x="315" y="80" text-anchor="middle" fill="#fff">C</text>
+<rect x="360" y="55" width="50" height="40" fill="#4a6fa5"/><text x="385" y="80" text-anchor="middle" fill="#fff">D</text>
+<rect x="430" y="55" width="50" height="40" fill="#4a6fa5"/><text x="455" y="80" text-anchor="middle" fill="#fff">E</text>
+<rect x="500" y="55" width="50" height="40" fill="#b5482f"/><text x="525" y="80" text-anchor="middle" fill="#fff">F</text>
+<rect x="570" y="55" width="50" height="40" fill="#4a6fa5"/><text x="595" y="80" text-anchor="middle" fill="#fff">G</text>
+<rect x="640" y="55" width="50" height="40" fill="#b5482f"/><text x="665" y="80" text-anchor="middle" fill="#fff">H</text>
+<rect x="150" y="165" width="50" height="40" fill="#b5482f"/><text x="175" y="190" text-anchor="middle" fill="#fff">H</text>
+<rect x="220" y="165" width="50" height="40" fill="#b5482f"/><text x="245" y="190" text-anchor="middle" fill="#fff">F</text>
+<rect x="290" y="165" width="50" height="40" fill="#b5482f"/><text x="315" y="190" text-anchor="middle" fill="#fff">C</text>
+<rect x="360" y="165" width="50" height="40" fill="#b5482f"/><text x="385" y="190" text-anchor="middle" fill="#fff">B</text>
+<rect x="430" y="165" width="50" height="40" fill="#4a6fa5"/><text x="455" y="190" text-anchor="middle" fill="#fff">A</text>
+<rect x="500" y="165" width="50" height="40" fill="#4a6fa5"/><text x="525" y="190" text-anchor="middle" fill="#fff">D</text>
+<rect x="570" y="165" width="50" height="40" fill="#4a6fa5"/><text x="595" y="190" text-anchor="middle" fill="#fff">E</text>
+<rect x="640" y="165" width="50" height="40" fill="#4a6fa5"/><text x="665" y="190" text-anchor="middle" fill="#fff">G</text>
+<text x="20" y="236" font-size="13" fill="#555">Red: the coin said "to the front". The last one moved, H, ends up first.</text></svg>
