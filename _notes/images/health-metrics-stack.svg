@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300">
+  <style>
+    text { font-family: -apple-system, system-ui, sans-serif; }
+    .title { font-size: 14px; font-weight: 600; fill: #1a1a1a; }
+    .label { font-size: 11px; fill: #374151; }
+    .small { font-size: 10px; fill: #6b7280; }
+    .mono { font-size: 10px; fill: #9333ea; font-family: monospace; }
+  </style>
+
+  <text x="250" y="25" text-anchor="middle" class="title">P2P Health &amp; Metrics Stack</text>
+
+  <!-- Health checks -->
+  <rect x="30" y="50" width="200" height="110" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="130" y="72" text-anchor="middle" class="label" font-weight="600">Health Checks (@Readiness)</text>
+
+  <rect x="45" y="82" width="170" height="28" rx="3" fill="white" stroke="#d1d5db"/>
+  <text x="130" y="100" text-anchor="middle" class="small">P2PTransportHealth</text>
+
+  <rect x="45" y="118" width="170" height="28" rx="3" fill="white" stroke="#d1d5db"/>
+  <text x="130" y="136" text-anchor="middle" class="small">P2PMeshHealth</text>
+
+  <!-- Metrics -->
+  <rect x="270" y="50" width="200" height="150" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="370" y="72" text-anchor="middle" class="label" font-weight="600">Metrics (Micrometer)</text>
+
+  <rect x="285" y="82" width="170" height="22" rx="3" fill="white" stroke="#d1d5db"/>
+  <text x="370" y="97" text-anchor="middle" class="mono">qhorus.p2p.peer.active</text>
+
+  <rect x="285" y="110" width="170" height="22" rx="3" fill="white" stroke="#d1d5db"/>
+  <text x="370" y="125" text-anchor="middle" class="mono">qhorus.p2p.peers.active</text>
+
+  <rect x="285" y="138" width="170" height="22" rx="3" fill="white" stroke="#d1d5db"/>
+  <text x="370" y="153" text-anchor="middle" class="mono">qhorus.p2p.channels</text>
+
+  <rect x="285" y="166" width="170" height="22" rx="3" fill="white" stroke="#d1d5db"/>
+  <text x="370" y="181" text-anchor="middle" class="mono">qhorus.p2p.dispatches</text>
+
+  <!-- Data sources -->
+  <rect x="100" y="225" width="130" height="35" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="165" y="247" text-anchor="middle" class="label">QhorusPeer</text>
+
+  <rect x="280" y="225" width="130" height="35" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="345" y="247" text-anchor="middle" class="label">DiscoveryProvider</text>
+
+  <text x="250" y="285" text-anchor="middle" class="small">Both health checks and metrics read from the same two beans — peer state and discovery</text>
+</svg>

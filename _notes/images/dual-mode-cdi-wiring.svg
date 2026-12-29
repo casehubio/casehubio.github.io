@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: -apple-system, system-ui, sans-serif; }
+    .title { font-size: 14px; font-weight: 600; fill: #1a1a1a; }
+    .label { font-size: 11px; fill: #374151; }
+    .small { font-size: 10px; fill: #6b7280; }
+    .annotation { font-size: 10px; fill: #2563eb; font-style: italic; }
+  </style>
+
+  <!-- Title -->
+  <text x="360" y="25" text-anchor="middle" class="title">CDI Wiring: Server-Only vs Dual-Mode</text>
+
+  <!-- Left: Server-only -->
+  <text x="180" y="55" text-anchor="middle" class="label" font-weight="600">Server-Only (no p2p-quarkus)</text>
+
+  <rect x="60" y="70" width="240" height="35" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="180" y="92" text-anchor="middle" class="label">ChannelCore (runtime)</text>
+
+  <line x1="180" y1="105" x2="180" y2="130" stroke="#555" marker-end="url(#arrow)"/>
+  <text x="250" y="122" class="small">injects @Default</text>
+
+  <rect x="60" y="135" width="240" height="35" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="180" y="157" text-anchor="middle" class="label">DefaultBean Forwarder</text>
+
+  <line x1="180" y1="170" x2="180" y2="195" stroke="#555" marker-end="url(#arrow)"/>
+  <text x="250" y="187" class="small">delegates to @ServerMode</text>
+
+  <rect x="60" y="200" width="240" height="35" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="180" y="222" text-anchor="middle" class="label">ServerChannelLifecycleService</text>
+  <text x="180" y="250" text-anchor="middle" class="small">@DefaultBean @ServerMode</text>
+
+  <!-- Right: Dual-mode -->
+  <text x="540" y="55" text-anchor="middle" class="label" font-weight="600">Dual-Mode (p2p-quarkus on classpath)</text>
+
+  <rect x="420" y="70" width="240" height="35" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="540" y="92" text-anchor="middle" class="label">ChannelCore (runtime)</text>
+
+  <line x1="540" y1="105" x2="540" y2="130" stroke="#2563eb" marker-end="url(#arrow-blue)"/>
+  <text x="620" y="122" class="annotation">@Alternative wins</text>
+
+  <rect x="420" y="135" width="240" height="35" rx="4" fill="#ede9fe" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="540" y="157" text-anchor="middle" class="label">RoutingChannelLifecycleService</text>
+  <text x="540" y="183" text-anchor="middle" class="small">@Alternative @Priority(1)</text>
+
+  <line x1="490" y1="195" x2="460" y2="230" stroke="#555" marker-end="url(#arrow)"/>
+  <text x="430" y="218" class="small">SERVER</text>
+
+  <line x1="590" y1="195" x2="620" y2="230" stroke="#555" marker-end="url(#arrow)"/>
+  <text x="635" y="218" class="small">P2P</text>
+
+  <rect x="390" y="235" width="150" height="35" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="465" y="257" text-anchor="middle" class="label">Server Impl</text>
+  <text x="465" y="278" text-anchor="middle" class="small">@ServerMode</text>
+
+  <rect x="560" y="235" width="150" height="35" rx="4" fill="#fce7f3" stroke="#f9a8d4" stroke-width="1.5"/>
+  <text x="635" y="257" text-anchor="middle" class="label">P2P Impl</text>
+  <text x="635" y="278" text-anchor="middle" class="small">@P2PMode</text>
+
+  <!-- Legend -->
+  <rect x="60" y="310" width="600" height="90" rx="6" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="80" y="330" class="label" font-weight="600">The key insight</text>
+  <text x="80" y="348" class="small">Without p2p-quarkus: DefaultBean forwarder delegates to ServerMode impl. Everything works as before.</text>
+  <text x="80" y="366" class="small">With p2p-quarkus: @Alternative @Priority(1) routing wrapper replaces the forwarder.</text>
+  <text x="80" y="384" class="small">ChannelCore's injection point never changes — CDI resolves the right bean by classpath presence.</text>
+</svg>

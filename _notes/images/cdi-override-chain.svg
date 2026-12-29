@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="680" height="280" fill="#fafaf9" rx="8"/>
+  <text x="340" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">CDI Override Chain — Zero-Config Activation</text>
+
+  <!-- Server only mode -->
+  <rect x="20" y="50" width="200" height="200" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="120" y="75" text-anchor="middle" font-weight="600" fill="#166534">Server Only</text>
+  <text x="120" y="95" text-anchor="middle" font-size="11" fill="#64748b">(no p2p-quarkus on classpath)</text>
+
+  <rect x="35" y="115" width="170" height="28" rx="4" fill="white" stroke="#86efac"/>
+  <text x="120" y="134" text-anchor="middle" font-size="11" fill="#166534">ServerDispatch @DefaultBean</text>
+
+  <rect x="35" y="153" width="170" height="28" rx="4" fill="white" stroke="#86efac"/>
+  <text x="120" y="172" text-anchor="middle" font-size="11" fill="#166534">ServerLifecycle @DefaultBean</text>
+
+  <rect x="35" y="191" width="170" height="28" rx="4" fill="white" stroke="#86efac"/>
+  <text x="120" y="210" text-anchor="middle" font-size="11" fill="#166534">ServerQuery @DefaultBean</text>
+
+  <!-- Arrow -->
+  <line x1="220" y1="150" x2="250" y2="150" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="235" y="140" text-anchor="middle" font-size="10" fill="#64748b">add</text>
+  <text x="235" y="165" text-anchor="middle" font-size="10" fill="#64748b">dep</text>
+
+  <!-- Dual mode -->
+  <rect x="250" y="50" width="410" height="200" rx="6" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
+  <text x="455" y="75" text-anchor="middle" font-weight="600" fill="#854d0e">Dual Mode</text>
+  <text x="455" y="95" text-anchor="middle" font-size="11" fill="#64748b">(p2p-quarkus on classpath → @Alternative wins)</text>
+
+  <!-- Left column: still present -->
+  <rect x="265" y="115" width="170" height="28" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-dasharray="4"/>
+  <text x="350" y="134" text-anchor="middle" font-size="11" fill="#94a3b8">ServerDispatch @DefaultBean</text>
+
+  <rect x="265" y="153" width="170" height="28" rx="4" fill="#faf5ff" stroke="#c084fc" stroke-dasharray="4"/>
+  <text x="350" y="172" text-anchor="middle" font-size="11" fill="#94a3b8">P2PDispatch @P2PMode</text>
+
+  <!-- Right column: routing wins -->
+  <rect x="470" y="115" width="175" height="28" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="558" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">RoutingDispatch @Alt(1)</text>
+
+  <rect x="470" y="153" width="175" height="28" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="558" y="172" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">RoutingLifecycle @Alt(1)</text>
+
+  <rect x="470" y="191" width="175" height="28" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="558" y="210" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">RoutingQuery @Alt(1)</text>
+
+  <!-- Inject arrows -->
+  <line x1="470" y1="129" x2="440" y2="129" stroke="#475569" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="470" y1="167" x2="440" y2="167" stroke="#475569" stroke-width="1" marker-end="url(#arr)"/>
+
+  <text x="340" y="265" text-anchor="middle" font-size="12" font-style="italic" fill="#94a3b8">Routing wrappers @Inject both @ServerMode and @P2PMode — delegate by topology</text>
+</svg>

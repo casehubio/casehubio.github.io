@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <rect width="600" height="320" fill="#f8fafc" rx="8"/>
+
+  <!-- Quarkus app boundary -->
+  <rect x="30" y="20" width="540" height="280" rx="8" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="50" y="42" font-size="12" fill="#475569" font-weight="600">Quarkus Application (single JVM)</text>
+
+  <!-- Two column headers -->
+  <text x="185" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a5f">SERVER channels</text>
+  <text x="425" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#831843">P2P channels</text>
+
+  <!-- Divider -->
+  <line x1="300" y1="60" x2="300" y2="290" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Server stack -->
+  <rect x="80" y="85" width="210" height="30" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="185" y="105" text-anchor="middle" font-size="11" fill="#1e3a5f">DispatchGate</text>
+
+  <rect x="80" y="125" width="210" height="30" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="185" y="145" text-anchor="middle" font-size="11" fill="#1e3a5f">MessageService + CommitmentService</text>
+
+  <rect x="80" y="165" width="210" height="30" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="185" y="185" text-anchor="middle" font-size="11" fill="#1e3a5f">ChannelGateway + Observers</text>
+
+  <rect x="80" y="205" width="210" height="30" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="185" y="225" text-anchor="middle" font-size="11" fill="#1e3a5f">JPA / Hibernate ORM</text>
+
+  <rect x="110" y="250" width="150" height="30" rx="4" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="185" y="270" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a5f">PostgreSQL</text>
+
+  <!-- P2P stack -->
+  <rect x="320" y="85" width="210" height="30" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.2"/>
+  <text x="425" y="105" text-anchor="middle" font-size="11" fill="#831843">P2PProtocolEnforcer</text>
+
+  <rect x="320" y="125" width="210" height="30" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.2"/>
+  <text x="425" y="145" text-anchor="middle" font-size="11" fill="#831843">P2PChannel + CommitmentProjection</text>
+
+  <rect x="320" y="165" width="210" height="30" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.2"/>
+  <text x="425" y="185" text-anchor="middle" font-size="11" fill="#831843">EventLog + Listeners</text>
+
+  <rect x="320" y="205" width="210" height="30" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.2"/>
+  <text x="425" y="225" text-anchor="middle" font-size="11" fill="#831843">Vector Clocks + Merkle Chains</text>
+
+  <rect x="350" y="250" width="150" height="30" rx="4" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>
+  <text x="425" y="270" text-anchor="middle" font-size="12" font-weight="600" fill="#831843">JGroups Gossip</text>
+</svg>

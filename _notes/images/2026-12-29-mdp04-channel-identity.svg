@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 280" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#334155" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <rect width="620" height="280" fill="#f8fafc" rx="8"/>
+
+  <!-- Input -->
+  <rect x="20" y="30" width="140" height="40" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="90" y="55" text-anchor="middle" font-weight="600" fill="#312e81">UUID channelId</text>
+
+  <!-- Arrow to registry -->
+  <line x1="160" y1="50" x2="210" y2="50" stroke="#334155" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+  <!-- Registry -->
+  <rect x="215" y="15" width="190" height="70" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="310" y="38" text-anchor="middle" font-weight="600" fill="#166534">ChannelTopologyRegistry</text>
+  <text x="310" y="55" text-anchor="middle" font-size="11" fill="#166534">UUID → topology</text>
+  <text x="310" y="72" text-anchor="middle" font-size="11" fill="#166534">UUID → channelName</text>
+
+  <!-- Arrow to decision -->
+  <line x1="405" y1="50" x2="445" y2="50" stroke="#334155" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+  <!-- Decision diamond -->
+  <polygon points="510,20 575,50 510,80 445,50" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="510" y="54" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">topology?</text>
+
+  <!-- SERVER path -->
+  <line x1="510" y1="80" x2="510" y2="120" stroke="#334155" stroke-width="1.2"/>
+  <line x1="510" y1="120" x2="310" y2="120" stroke="#334155" stroke-width="1.2" marker-end="url(#arr2)"/>
+  <text x="420" y="115" text-anchor="middle" font-size="11" fill="#2563eb">SERVER</text>
+
+  <!-- Server box -->
+  <rect x="180" y="105" width="130" height="35" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="245" y="127" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a5f">Use UUID directly</text>
+
+  <line x1="245" y1="140" x2="245" y2="175" stroke="#334155" stroke-width="1.2" marker-end="url(#arr2)"/>
+
+  <rect x="170" y="180" width="150" height="35" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="245" y="202" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a5f">MessageService</text>
+
+  <!-- P2P path -->
+  <line x1="575" y1="50" x2="590" y2="50" stroke="#334155" stroke-width="1.2"/>
+  <line x1="590" y1="50" x2="590" y2="120" stroke="#334155" stroke-width="1.2"/>
+  <line x1="590" y1="120" x2="490" y2="120" stroke="#334155" stroke-width="1.2" marker-end="url(#arr2)"/>
+  <text x="555" y="115" text-anchor="middle" font-size="11" fill="#db2777">P2P</text>
+
+  <!-- P2P name lookup -->
+  <rect x="360" y="105" width="130" height="35" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.2"/>
+  <text x="425" y="127" text-anchor="middle" font-size="11" font-weight="600" fill="#831843">Map to name</text>
+
+  <line x1="425" y1="140" x2="425" y2="175" stroke="#334155" stroke-width="1.2" marker-end="url(#arr2)"/>
+
+  <rect x="350" y="180" width="150" height="35" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.2"/>
+  <text x="425" y="202" text-anchor="middle" font-size="12" font-weight="600" fill="#831843">QhorusPeer</text>
+
+  <!-- Bottom note -->
+  <text x="310" y="250" text-anchor="middle" font-size="11" fill="#64748b" font-style="italic">Server uses UUID natively. P2P needs UUID→name translation via the registry.</text>
+  <text x="310" y="268" text-anchor="middle" font-size="11" fill="#64748b" font-style="italic">ChannelCreatedEvent gains a UUID field to make this work.</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="420" fill="#fafaf9" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Dual-Mode Dispatch — Routing by Channel Topology</text>
+
+  <!-- Consumer layer -->
+  <rect x="240" y="50" width="240" height="40" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="360" y="75" text-anchor="middle" font-weight="500" fill="#1e40af">MCP Tools / REST API</text>
+
+  <!-- Arrow down -->
+  <line x1="360" y1="90" x2="360" y2="120" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Routing wrappers -->
+  <rect x="140" y="120" width="440" height="50" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="360" y="140" text-anchor="middle" font-weight="600" fill="#92400e">Routing Wrappers</text>
+  <text x="360" y="157" text-anchor="middle" font-size="11" fill="#92400e">@Alternative @Priority(1) — delegates by ChannelTopologyRegistry</text>
+
+  <!-- Two arrows down -->
+  <line x1="260" y1="170" x2="180" y2="210" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="460" y1="170" x2="540" y2="210" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Labels on arrows -->
+  <text x="200" y="195" text-anchor="middle" font-size="11" fill="#64748b">topology=SERVER</text>
+  <text x="520" y="195" text-anchor="middle" font-size="11" fill="#64748b">topology=P2P</text>
+
+  <!-- Server side -->
+  <rect x="40" y="210" width="280" height="180" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="180" y="235" text-anchor="middle" font-weight="600" fill="#166534">Server Mode (@DefaultBean)</text>
+
+  <rect x="60" y="250" width="240" height="30" rx="4" fill="white" stroke="#86efac"/>
+  <text x="180" y="270" text-anchor="middle" font-size="12" fill="#166534">ServerChannelDispatchService</text>
+
+  <rect x="60" y="290" width="240" height="30" rx="4" fill="white" stroke="#86efac"/>
+  <text x="180" y="310" text-anchor="middle" font-size="12" fill="#166534">ServerChannelLifecycleService</text>
+
+  <rect x="60" y="330" width="240" height="30" rx="4" fill="white" stroke="#86efac"/>
+  <text x="180" y="350" text-anchor="middle" font-size="12" fill="#166534">ServerChannelQueryService</text>
+
+  <text x="180" y="380" text-anchor="middle" font-size="11" fill="#64748b">→ MessageService, ChannelGateway, JPA</text>
+
+  <!-- P2P side -->
+  <rect x="400" y="210" width="280" height="180" rx="6" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="540" y="235" text-anchor="middle" font-weight="600" fill="#6b21a8">P2P Mode (@P2PMode)</text>
+
+  <rect x="420" y="250" width="240" height="30" rx="4" fill="white" stroke="#c084fc"/>
+  <text x="540" y="270" text-anchor="middle" font-size="12" fill="#6b21a8">P2PChannelDispatchService</text>
+
+  <rect x="420" y="290" width="240" height="30" rx="4" fill="white" stroke="#c084fc"/>
+  <text x="540" y="310" text-anchor="middle" font-size="12" fill="#6b21a8">P2PChannelLifecycleService</text>
+
+  <rect x="420" y="330" width="240" height="30" rx="4" fill="white" stroke="#c084fc"/>
+  <text x="540" y="350" text-anchor="middle" font-size="12" fill="#6b21a8">P2PChannelQueryService</text>
+
+  <text x="540" y="380" text-anchor="middle" font-size="11" fill="#64748b">→ QhorusPeer, P2PChannel, EventLog</text>
+
+  <!-- Bottom label -->
+  <text x="360" y="412" text-anchor="middle" font-size="12" font-style="italic" fill="#94a3b8">Same SPI contract — different storage, different transport, same consumer API</text>
+</svg>
