@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" font-family="system-ui, -apple-system, sans-serif">
+  <style>
+    .box { fill: #f8f9fa; stroke: #343a40; stroke-width: 1.5; rx: 6; }
+    .box-active { fill: #e8f4f8; stroke: #2b6cb0; stroke-width: 2; rx: 6; }
+    .box-new { fill: #f0fff4; stroke: #276749; stroke-width: 2; rx: 6; }
+    .label { font-size: 11px; fill: #495057; font-weight: 600; }
+    .sublabel { font-size: 9px; fill: #868e96; }
+    .arrow { stroke: #868e96; stroke-width: 1.2; fill: none; marker-end: url(#arrowhead); }
+    .arrow-new { stroke: #276749; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead-new); }
+    .title { font-size: 14px; fill: #212529; font-weight: 700; }
+    .phase { font-size: 10px; fill: #fff; font-weight: 600; }
+    .badge-done { fill: #276749; rx: 3; }
+    .badge-next { fill: #c05621; rx: 3; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#868e96"/>
+    </marker>
+    <marker id="arrowhead-new" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#276749"/>
+    </marker>
+  </defs>
+
+  <text x="360" y="28" text-anchor="middle" class="title">QhorusPeer Composition Graph</text>
+
+  <!-- QhorusPeer (top) -->
+  <rect x="250" y="45" width="220" height="36" class="box-new"/>
+  <text x="360" y="68" text-anchor="middle" class="label">QhorusPeer.builder()</text>
+  <rect x="472" y="49" width="60" height="16" class="badge-next"/>
+  <text x="502" y="60" text-anchor="middle" class="phase">Task 8</text>
+
+  <!-- Row 1: Identity + Transport + Discovery -->
+  <rect x="40" y="110" width="140" height="50" class="box-active"/>
+  <text x="110" y="132" text-anchor="middle" class="label">PeerIdentity</text>
+  <text x="110" y="148" text-anchor="middle" class="sublabel">did:key:z6Mk... (W3C)</text>
+
+  <rect x="210" y="110" width="140" height="50" class="box"/>
+  <text x="280" y="132" text-anchor="middle" class="label">TransportProvider</text>
+  <text x="280" y="148" text-anchor="middle" class="sublabel">JGroupsTransport</text>
+
+  <rect x="380" y="110" width="140" height="50" class="box"/>
+  <text x="450" y="132" text-anchor="middle" class="label">DiscoveryProvider</text>
+  <text x="450" y="148" text-anchor="middle" class="sublabel">JGroupsDiscovery</text>
+
+  <rect x="550" y="110" width="140" height="50" class="box-active"/>
+  <text x="620" y="132" text-anchor="middle" class="label">PeerLifecycle</text>
+  <text x="620" y="148" text-anchor="middle" class="sublabel">AtomicRef&lt;LifecycleState&gt;</text>
+
+  <!-- Arrows from QhorusPeer to Row 1 -->
+  <path d="M300,81 L110,108" class="arrow"/>
+  <path d="M340,81 L280,108" class="arrow"/>
+  <path d="M380,81 L450,108" class="arrow"/>
+  <path d="M420,81 L620,108" class="arrow"/>
+
+  <!-- Row 2: EventLog (control) + ChannelRegistry + GossipAdapter -->
+  <rect x="40" y="195" width="160" height="50" class="box-active"/>
+  <text x="120" y="217" text-anchor="middle" class="label">EventLog (control)</text>
+  <text x="120" y="233" text-anchor="middle" class="sublabel">ConcurrentHashMap chains</text>
+
+  <rect x="230" y="195" width="160" height="50" class="box-active"/>
+  <text x="310" y="217" text-anchor="middle" class="label">ChannelRegistry</text>
+  <text x="310" y="233" text-anchor="middle" class="sublabel">JSON metadata payload</text>
+
+  <rect x="420" y="195" width="160" height="50" class="box-active"/>
+  <text x="500" y="217" text-anchor="middle" class="label">GossipAdapter</text>
+  <text x="500" y="233" text-anchor="middle" class="sublabel">GossipEnvelope routing</text>
+
+  <path d="M360,81 L120,193" class="arrow"/>
+  <path d="M360,81 L310,193" class="arrow"/>
+  <path d="M360,81 L500,193" class="arrow"/>
+
+  <!-- Row 3: Per-channel logs + P2PChannel -->
+  <rect x="80" y="285" width="180" height="50" class="box-active"/>
+  <text x="170" y="307" text-anchor="middle" class="label">Map&lt;channelId, EventLog&gt;</text>
+  <text x="170" y="323" text-anchor="middle" class="sublabel">per-channel event logs</text>
+
+  <rect x="310" y="285" width="180" height="50" class="box-new"/>
+  <text x="400" y="307" text-anchor="middle" class="label">P2PChannel</text>
+  <text x="400" y="323" text-anchor="middle" class="sublabel">speech-act API + dispatch</text>
+  <rect x="492" y="289" width="60" height="16" class="badge-next"/>
+  <text x="522" y="300" text-anchor="middle" class="phase">Task 7</text>
+
+  <path d="M120,245 L170,283" class="arrow"/>
+  <path d="M310,245 L170,283" class="arrow"/>
+  <path d="M500,245 L400,283" class="arrow-new"/>
+
+  <!-- Row 4: Projections + Enforcer -->
+  <rect x="40" y="375" width="180" height="50" class="box-active"/>
+  <text x="130" y="397" text-anchor="middle" class="label">MessageViewProjection</text>
+  <text x="130" y="413" text-anchor="middle" class="sublabel">EventLog → MessageView</text>
+
+  <rect x="250" y="375" width="210" height="50" class="box-active"/>
+  <text x="355" y="397" text-anchor="middle" class="label">EnhancedCommitmentProjection</text>
+  <text x="355" y="413" text-anchor="middle" class="sublabel">EventLog → Commitment</text>
+
+  <rect x="490" y="375" width="180" height="50" class="box-active"/>
+  <text x="580" y="397" text-anchor="middle" class="label">P2PProtocolEnforcer</text>
+  <text x="580" y="413" text-anchor="middle" class="sublabel">ACL + type + protocol eval</text>
+
+  <path d="M400,335 L130,373" class="arrow-new"/>
+  <path d="M400,335 L355,373" class="arrow-new"/>
+  <path d="M400,335 L580,373" class="arrow-new"/>
+
+  <!-- Legend -->
+  <rect x="40" y="448" width="14" height="14" class="box-active"/>
+  <text x="60" y="460" class="sublabel">Built this session</text>
+  <rect x="170" y="448" width="14" height="14" class="box-new"/>
+  <text x="190" y="460" class="sublabel">Next session</text>
+  <rect x="280" y="448" width="14" height="14" class="box"/>
+  <text x="300" y="460" class="sublabel">Existing (Phase 1-2)</text>
+</svg>
