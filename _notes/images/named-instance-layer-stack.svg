@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" font-family="system-ui, -apple-system, sans-serif">
+  <style>
+    text { font-size: 12px; fill: #333; }
+    .title { font-size: 14px; font-weight: 600; }
+    .layer { rx: 6; stroke-width: 1.5; }
+    .label { font-size: 11px; fill: #666; }
+    .mono { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 11px; }
+    .arrow { stroke: #999; stroke-width: 1; fill: none; marker-end: url(#ah); }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 6 2.5, 0 5" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="300" y="24" text-anchor="middle" class="title">Named Instance — Layer Architecture</text>
+
+  <!-- UI layer -->
+  <rect x="40" y="40" width="520" height="44" class="layer" fill="#fff3e0" stroke="#ffb74d"/>
+  <text x="55" y="66" font-weight="600">Pages-Auth UI</text>
+  <text x="250" y="66" class="mono">PagesProviderAdmin — instance rows, + Add another</text>
+
+  <!-- API layer -->
+  <rect x="40" y="96" width="520" height="44" class="layer" fill="#e8f5e9" stroke="#81c784"/>
+  <text x="55" y="122" font-weight="600">Provider Config API</text>
+  <text x="250" y="122" class="mono">providerConfigureInstance / providerInstances</text>
+
+  <!-- Form layer -->
+  <rect x="40" y="152" width="520" height="44" class="layer" fill="#e8f5e9" stroke="#81c784"/>
+  <text x="55" y="178" font-weight="600">Credential Form</text>
+  <text x="250" y="178" class="mono">submitCredentials → extract nameField → store</text>
+
+  <!-- Facade layer -->
+  <rect x="40" y="208" width="520" height="44" class="layer" fill="#e3f2fd" stroke="#64b5f6"/>
+  <text x="55" y="234" font-weight="600">Credential Facade</text>
+  <text x="250" y="234" class="mono">resolve(id, field, name) → compositeKey(id, name)</text>
+
+  <!-- Storage layer -->
+  <rect x="40" y="264" width="520" height="44" class="layer" fill="#fce4ec" stroke="#e57373"/>
+  <text x="55" y="290" font-weight="600">Persistent Storage</text>
+  <text x="250" y="290" class="mono">"signal/+447700900001" → { number: "+447700900001" }</text>
+
+  <!-- Registry (side) -->
+  <rect x="40" y="320" width="250" height="44" class="layer" fill="#f3e5f5" stroke="#ba68c8"/>
+  <text x="55" y="346" font-weight="600">Registry</text>
+  <text x="155" y="346" class="mono">per-instance status</text>
+
+  <!-- Manifest (side) -->
+  <rect x="310" y="320" width="250" height="44" class="layer" fill="#f3e5f5" stroke="#ba68c8"/>
+  <text x="325" y="346" font-weight="600">Manifest</text>
+  <text x="410" y="346" class="mono">nameField: "number"</text>
+
+  <!-- Arrows -->
+  <path d="M300,84 L300,96" class="arrow"/>
+  <path d="M300,140 L300,152" class="arrow"/>
+  <path d="M300,196 L300,208" class="arrow"/>
+  <path d="M300,252 L300,264" class="arrow"/>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 260" font-family="system-ui, -apple-system, sans-serif">
+  <style>
+    text { font-size: 12px; fill: #333; }
+    .title { font-size: 14px; font-weight: 600; }
+    .box { rx: 6; stroke-width: 1.5; }
+    .mono { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 11px; }
+    .small { font-size: 10px; fill: #888; }
+    .arrow { stroke: #666; stroke-width: 1.5; fill: none; marker-end: url(#ah2); }
+    .cross { stroke: #e53935; stroke-width: 2.5; }
+    .check { stroke: #43a047; stroke-width: 2.5; }
+  </style>
+  <defs>
+    <marker id="ah2" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#666"/>
+    </marker>
+  </defs>
+
+  <text x="310" y="24" text-anchor="middle" class="title">Lifecycle Processor — Interface Type Registration (#470)</text>
+
+  <!-- Before -->
+  <text x="155" y="52" text-anchor="middle" font-weight="600" fill="#e53935">Before</text>
+  <rect x="30" y="62" width="250" height="40" class="box" fill="#ffebee" stroke="#e57373"/>
+  <text x="45" y="86" class="mono">configure(SignalChatPlatform)</text>
+  <text x="45" y="118" class="small">CDI knows: SignalChatPlatform</text>
+  <text x="45" y="134" class="small">CDI does NOT know: ChatPlatform</text>
+
+  <rect x="30" y="150" width="250" height="40" class="box" fill="#ffebee" stroke="#e57373"/>
+  <text x="45" y="174" class="mono">@All List&lt;ChatPlatform&gt;</text>
+  <line x1="255" y1="158" x2="275" y2="182" class="cross"/>
+  <line x1="275" y1="158" x2="255" y2="182" class="cross"/>
+  <text x="45" y="200" class="small">→ empty list (interface type not registered)</text>
+
+  <!-- After -->
+  <text x="465" y="52" text-anchor="middle" font-weight="600" fill="#43a047">After</text>
+  <rect x="340" y="62" width="250" height="60" class="box" fill="#e8f5e9" stroke="#81c784"/>
+  <text x="355" y="86" class="mono">configure(SignalChatPlatform)</text>
+  <text x="355" y="106" class="mono">.addType(ChatPlatform)</text>
+  <text x="355" y="138" class="small">CDI knows: SignalChatPlatform + ChatPlatform</text>
+
+  <rect x="340" y="158" width="250" height="40" class="box" fill="#e8f5e9" stroke="#81c784"/>
+  <text x="355" y="182" class="mono">@All List&lt;ChatPlatform&gt;</text>
+  <line x1="568" y1="168" x2="578" y2="178" class="check"/>
+  <line x1="558" y1="178" x2="568" y2="168" class="check"/>
+  <text x="355" y="208" class="small">→ [SignalChatPlatform] (Jandex discovered the interface)</text>
+
+  <!-- Arrow between -->
+  <path d="M280,120 L340,120" class="arrow"/>
+
+  <!-- Jandex label -->
+  <rect x="220" y="228" width="180" height="28" class="box" fill="#fff8e1" stroke="#ffd54f"/>
+  <text x="310" y="247" text-anchor="middle" class="mono">CombinedIndexBuildItem</text>
+</svg>
