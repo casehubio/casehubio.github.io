@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320">
+  <style>
+    text { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+    .title { font-size: 13px; font-weight: 600; fill: #1a1a2e; }
+    .label { font-size: 11px; fill: #334155; }
+    .code { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 10px; fill: #1e293b; }
+    .box { rx: 6; ry: 6; stroke-width: 1.5; }
+    .arrow { stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    .broken { stroke-dasharray: 6 4; }
+    .good { stroke: #059669; }
+    .bad { stroke: #dc2626; }
+    .neutral { stroke: #64748b; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+    </marker>
+    <marker id="arrowhead-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#dc2626"/>
+    </marker>
+    <marker id="arrowhead-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" class="title">CompletionSemantics Round-Trip: Before and After</text>
+
+  <!-- BEFORE section -->
+  <text x="180" y="52" text-anchor="middle" class="label" font-weight="600" fill="#dc2626">Before (broken)</text>
+
+  <!-- persist box -->
+  <rect x="30" y="65" width="140" height="50" class="box" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="100" y="85" text-anchor="middle" class="label">persistCompound()</text>
+  <text x="100" y="100" text-anchor="middle" class="code">.toString()</text>
+
+  <!-- DB box -->
+  <rect x="220" y="65" width="120" height="50" class="box" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="280" y="85" text-anchor="middle" class="label">PlanModelStore</text>
+  <text x="280" y="100" text-anchor="middle" class="code">MOfN[m=3]</text>
+
+  <!-- parse box -->
+  <rect x="30" y="145" width="140" height="50" class="box" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="100" y="165" text-anchor="middle" class="label">parseCompletion()</text>
+  <text x="100" y="180" text-anchor="middle" class="code">expects M_OF_N:3</text>
+
+  <!-- fallback -->
+  <rect x="220" y="145" width="120" height="50" class="box" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="280" y="165" text-anchor="middle" class="label">Falls through to</text>
+  <text x="280" y="180" text-anchor="middle" class="code" fill="#dc2626">ALL (default)</text>
+
+  <!-- arrows before -->
+  <path d="M170,90 L212,90" class="arrow bad" marker-end="url(#arrowhead-red)"/>
+  <path d="M280,115 L280,137" class="arrow bad broken" marker-end="url(#arrowhead-red)"/>
+  <path d="M170,170 L212,170" class="arrow bad" marker-end="url(#arrowhead-red)"/>
+
+  <!-- AFTER section -->
+  <text x="540" y="52" text-anchor="middle" class="label" font-weight="600" fill="#059669">After (fixed)</text>
+
+  <!-- persist box -->
+  <rect x="400" y="65" width="140" height="50" class="box" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="470" y="85" text-anchor="middle" class="label">persistCompound()</text>
+  <text x="470" y="100" text-anchor="middle" class="code">.toDbString()</text>
+
+  <!-- DB box -->
+  <rect x="590" y="65" width="110" height="50" class="box" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="645" y="85" text-anchor="middle" class="label">PlanModelStore</text>
+  <text x="645" y="100" text-anchor="middle" class="code">M_OF_N:3</text>
+
+  <!-- parse box -->
+  <rect x="400" y="145" width="140" height="50" class="box" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="470" y="165" text-anchor="middle" class="label">parseCompletion()</text>
+  <text x="470" y="180" text-anchor="middle" class="code">expects M_OF_N:3</text>
+
+  <!-- match -->
+  <rect x="590" y="145" width="110" height="50" class="box" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="645" y="165" text-anchor="middle" class="label">Correctly parsed</text>
+  <text x="645" y="180" text-anchor="middle" class="code" fill="#059669">M_OF_N:3 ✓</text>
+
+  <!-- arrows after -->
+  <path d="M540,90 L582,90" class="arrow good" marker-end="url(#arrowhead-green)"/>
+  <path d="M645,115 L645,137" class="arrow good" marker-end="url(#arrowhead-green)"/>
+  <path d="M540,170 L582,170" class="arrow good" marker-end="url(#arrowhead-green)"/>
+
+  <!-- Format table -->
+  <text x="360" y="230" text-anchor="middle" class="title">Three Formats in Play</text>
+  <rect x="100" y="240" width="520" height="70" class="box" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="200" y="258" text-anchor="middle" class="code" font-weight="600">Context</text>
+  <text x="340" y="258" text-anchor="middle" class="code" font-weight="600">ALL</text>
+  <text x="460" y="258" text-anchor="middle" class="code" font-weight="600">FirstWins</text>
+  <text x="560" y="258" text-anchor="middle" class="code" font-weight="600">M-of-N(3)</text>
+  <line x1="100" y1="264" x2="620" y2="264" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="200" y="280" text-anchor="middle" class="code">DSL (YAML)</text>
+  <text x="340" y="280" text-anchor="middle" class="code">all</text>
+  <text x="460" y="280" text-anchor="middle" class="code">firstWins</text>
+  <text x="560" y="280" text-anchor="middle" class="code">3</text>
+  <text x="200" y="296" text-anchor="middle" class="code">DB (store)</text>
+  <text x="340" y="296" text-anchor="middle" class="code">ALL</text>
+  <text x="460" y="296" text-anchor="middle" class="code">FIRST_WINS</text>
+  <text x="560" y="296" text-anchor="middle" class="code">M_OF_N:3</text>
+</svg>
