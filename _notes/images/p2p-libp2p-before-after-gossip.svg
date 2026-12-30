@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <!-- Before -->
+  <text x="130" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#c5221f">Before</text>
+  <rect x="10" y="30" width="240" height="180" rx="6" fill="#fef7f0" stroke="#ea4335" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <rect x="30" y="50" width="90" height="30" rx="4" fill="#fce8e6" stroke="#ea4335"/>
+  <text x="75" y="70" text-anchor="middle" font-size="10" fill="#c5221f">GossipAdapter</text>
+  <text x="75" y="90" font-size="9" text-anchor="middle" fill="#999">in p2p-jgroups</text>
+
+  <rect x="140" y="50" width="90" height="30" rx="4" fill="#fce8e6" stroke="#ea4335"/>
+  <text x="185" y="70" text-anchor="middle" font-size="10" fill="#c5221f">AntiEntropy</text>
+  <text x="185" y="90" font-size="9" text-anchor="middle" fill="#999">in p2p-jgroups</text>
+
+  <rect x="30" y="110" width="200" height="30" rx="4" fill="#fce8e6" stroke="#ea4335"/>
+  <text x="130" y="130" text-anchor="middle" font-size="10" fill="#c5221f">JGroupsTransport (concrete)</text>
+
+  <text x="130" y="170" text-anchor="middle" font-size="11" fill="#999">JGroups only — no second transport</text>
+  <text x="130" y="186" text-anchor="middle" font-size="11" fill="#999">possible without copy-paste</text>
+
+  <!-- After -->
+  <text x="420" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#137333">After</text>
+  <rect x="300" y="30" width="250" height="180" rx="6" fill="#f0faf3" stroke="#34a853" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <rect x="320" y="50" width="90" height="30" rx="4" fill="#e6f4ea" stroke="#34a853"/>
+  <text x="365" y="70" text-anchor="middle" font-size="10" fill="#137333">GossipAdapter</text>
+  <text x="365" y="90" font-size="9" text-anchor="middle" fill="#666">in p2p-core</text>
+
+  <rect x="430" y="50" width="90" height="30" rx="4" fill="#e6f4ea" stroke="#34a853"/>
+  <text x="475" y="70" text-anchor="middle" font-size="10" fill="#137333">AntiEntropy</text>
+  <text x="475" y="90" font-size="9" text-anchor="middle" fill="#666">in p2p-core</text>
+
+  <rect x="320" y="110" width="90" height="30" rx="4" fill="#fce8e6" stroke="#ea4335"/>
+  <text x="365" y="130" text-anchor="middle" font-size="10" fill="#c5221f">JGroups</text>
+
+  <rect x="430" y="110" width="90" height="30" rx="4" fill="#e8f0fe" stroke="#4285f4" stroke-width="2"/>
+  <text x="475" y="125" text-anchor="middle" font-size="10" font-weight="700" fill="#1a73e8">libp2p</text>
+  <text x="475" y="138" text-anchor="middle" font-size="9" fill="#1a73e8">NEW</text>
+
+  <text x="420" y="170" text-anchor="middle" font-size="11" fill="#666">TransportProvider interface</text>
+  <text x="420" y="186" text-anchor="middle" font-size="11" fill="#666">shared gossip + anti-entropy</text>
+</svg>
