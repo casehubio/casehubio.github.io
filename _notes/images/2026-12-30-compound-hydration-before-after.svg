@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">Cold-Start Compound Hydration — Before &amp; After</text>
+
+  <!-- BEFORE -->
+  <text x="180" y="56" text-anchor="middle" font-size="14" font-weight="bold" fill="#dc2626">Before</text>
+
+  <rect x="30" y="68" width="300" height="40" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="180" y="93" text-anchor="middle" fill="#991b1b">getOrCreate() — hydrate from store</text>
+
+  <line x1="180" y1="108" x2="180" y2="128" stroke="#64748b" marker-end="url(#arrow)"/>
+
+  <rect x="30" y="130" width="300" height="40" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="180" y="149" text-anchor="middle" fill="#991b1b" font-size="12">Adapted compounds ✓ — Non-adapted ✗</text>
+  <text x="180" y="163" text-anchor="middle" fill="#991b1b" font-size="11">Plan model incomplete</text>
+
+  <line x1="180" y1="170" x2="180" y2="190" stroke="#64748b" marker-end="url(#arrow)"/>
+
+  <rect x="30" y="192" width="300" height="40" rx="6" fill="#fefce8" stroke="#fde047"/>
+  <text x="180" y="211" text-anchor="middle" fill="#854d0e" font-size="12">⚠ Gap: non-adapted compounds missing</text>
+  <text x="180" y="225" text-anchor="middle" fill="#854d0e" font-size="11">configured=true → configurer won't run</text>
+
+  <line x1="180" y1="232" x2="180" y2="252" stroke="#64748b" stroke-dasharray="4" marker-end="url(#arrow)"/>
+
+  <rect x="30" y="254" width="300" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="180" y="279" text-anchor="middle" fill="#475569" font-size="12">select() — configurer gated, never runs</text>
+
+  <!-- AFTER -->
+  <text x="540" y="56" text-anchor="middle" font-size="14" font-weight="bold" fill="#16a34a">After</text>
+
+  <rect x="390" y="68" width="300" height="40" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="540" y="93" text-anchor="middle" fill="#166534">getOrCreate() — hydrate from store</text>
+
+  <line x1="540" y1="108" x2="540" y2="128" stroke="#64748b" marker-end="url(#arrow)"/>
+
+  <rect x="390" y="130" width="300" height="40" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="540" y="149" text-anchor="middle" fill="#166534" font-size="12">Adapted compounds ✓ — from DB rows</text>
+  <text x="540" y="163" text-anchor="middle" fill="#166534" font-size="11">CompoundDefinitionRecord</text>
+
+  <line x1="540" y1="170" x2="540" y2="190" stroke="#64748b" marker-end="url(#arrow)"/>
+
+  <rect x="390" y="192" width="300" height="60" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="540" y="211" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">restoreDefinition(cd)</text>
+  <text x="540" y="227" text-anchor="middle" fill="#1e40af" font-size="11">Non-adapted ✓ — from CaseDefinition</text>
+  <text x="540" y="243" text-anchor="middle" fill="#1e40af" font-size="11">No persistence, deterministic IDs</text>
+
+  <line x1="540" y1="252" x2="540" y2="272" stroke="#64748b" marker-end="url(#arrow)"/>
+
+  <rect x="390" y="274" width="300" height="40" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="540" y="293" text-anchor="middle" fill="#166534" font-size="12">✓ Plan model complete on return</text>
+  <text x="540" y="307" text-anchor="middle" fill="#166534" font-size="11">All compounds, all conditions, all bindings</text>
+
+  <!-- State inference callout -->
+  <rect x="390" y="330" width="300" height="60" rx="6" fill="#faf5ff" stroke="#c4b5fd"/>
+  <text x="540" y="349" text-anchor="middle" fill="#6b21a8" font-size="12" font-weight="bold">State inference rule</text>
+  <text x="540" y="365" text-anchor="middle" fill="#6b21a8" font-size="11">Active binding PlanItem → compound RUNNING</text>
+  <text x="540" y="381" text-anchor="middle" fill="#6b21a8" font-size="11">Entry conditions gate activation, not re-activation</text>
+
+  <line x1="540" y1="314" x2="540" y2="330" stroke="#64748b" stroke-dasharray="4" marker-end="url(#arrow)"/>
+</svg>
