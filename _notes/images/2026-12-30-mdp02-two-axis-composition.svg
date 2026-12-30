@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#475569" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="340" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">ReplicatedCollection — Two-Axis Composition</text>
+
+  <!-- Central box -->
+  <rect x="220" y="50" width="240" height="44" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="340" y="77" text-anchor="middle" font-weight="600" fill="#0c4a6e">ReplicatedCollection&lt;K, V&gt;</text>
+
+  <!-- Left axis: LocalStore -->
+  <text x="100" y="130" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b">Where data lands</text>
+  <rect x="20" y="145" width="160" height="36" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="100" y="168" text-anchor="middle" fill="#166534">LocalStore&lt;K, V&gt;</text>
+
+  <rect x="10" y="200" width="85" height="30" rx="4" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+  <text x="52" y="219" text-anchor="middle" font-size="11" fill="#166534">FolderStore</text>
+  <rect x="105" y="200" width="85" height="30" rx="4" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+  <text x="147" y="219" text-anchor="middle" font-size="11" fill="#166534">KeyValueStore</text>
+  <rect x="55" y="245" width="85" height="30" rx="4" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+  <text x="97" y="264" text-anchor="middle" font-size="11" fill="#166534">GitStore</text>
+  <text x="97" y="289" text-anchor="middle" font-size="10" fill="#94a3b8" font-style="italic">self-replicating</text>
+
+  <!-- Right axis: ReplicationStrategy -->
+  <text x="540" y="130" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b">How changes move</text>
+  <rect x="460" y="145" width="200" height="36" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="560" y="168" text-anchor="middle" fill="#92400e">ReplicationStrategy</text>
+
+  <rect x="470" y="200" width="85" height="30" rx="4" fill="#fff" stroke="#d97706" stroke-width="1"/>
+  <text x="512" y="219" text-anchor="middle" font-size="11" fill="#92400e">Gossip</text>
+  <rect x="565" y="200" width="85" height="30" rx="4" fill="#fff" stroke="#d97706" stroke-width="1"/>
+  <text x="607" y="219" text-anchor="middle" font-size="11" fill="#92400e">(none)</text>
+  <text x="607" y="244" text-anchor="middle" font-size="10" fill="#94a3b8" font-style="italic">self-replicating</text>
+
+  <!-- Arrows from center to axes -->
+  <line x1="280" y1="94" x2="140" y2="145" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="400" y1="94" x2="520" y2="145" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Bottom: CollectionSemantic -->
+  <rect x="225" y="310" width="230" height="28" rx="5" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="340" y="329" text-anchor="middle" font-size="12" fill="#5b21b6">LAST_WRITE · COLLECT · APPEND</text>
+  <line x1="340" y1="94" x2="340" y2="310" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="355" y="115" font-size="10" fill="#7c3aed">conflict resolution</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 280" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#475569" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="310" y="22" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">ChunkedSyncProtocol&lt;T&gt; — One Protocol, Two Domains</text>
+
+  <!-- Generic layer -->
+  <rect x="140" y="42" width="340" height="50" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="310" y="63" text-anchor="middle" font-weight="600" fill="#0c4a6e">ChunkedSyncProtocol&lt;T extends Hashable&gt;</text>
+  <text x="310" y="80" text-anchor="middle" font-size="11" fill="#0369a1">MerkleTree&lt;T&gt; · SyncRequest · SyncResponse&lt;T&gt;</text>
+
+  <!-- Left: Event Log -->
+  <rect x="30" y="140" width="240" height="100" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="150" y="163" text-anchor="middle" font-weight="600" fill="#166534">Event Log Sync</text>
+  <text x="150" y="183" text-anchor="middle" font-size="11" fill="#166534">T = EventLogEntry</text>
+  <text x="150" y="203" text-anchor="middle" font-size="11" fill="#64748b">Sequential chain hashing</text>
+  <text x="150" y="220" text-anchor="middle" font-size="11" fill="#64748b">AntiEntropyProtocol</text>
+
+  <!-- Right: Collection -->
+  <rect x="350" y="140" width="240" height="100" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="470" y="163" text-anchor="middle" font-weight="600" fill="#92400e">Collection Sync</text>
+  <text x="470" y="183" text-anchor="middle" font-size="11" fill="#92400e">T = CollectionSnapshotEntry</text>
+  <text x="470" y="203" text-anchor="middle" font-size="11" fill="#64748b">Sorted leaf-set hashing</text>
+  <text x="470" y="220" text-anchor="middle" font-size="11" fill="#64748b">CollectionAntiEntropy</text>
+
+  <!-- Arrows -->
+  <line x1="240" y1="92" x2="150" y2="140" stroke="#475569" stroke-width="1.2" marker-end="url(#arr2)"/>
+  <line x1="380" y1="92" x2="470" y2="140" stroke="#475569" stroke-width="1.2" marker-end="url(#arr2)"/>
+
+  <!-- Label -->
+  <text x="310" y="270" text-anchor="middle" font-size="12" fill="#64748b" font-style="italic">Same protocol mechanics — different content types</text>
+</svg>

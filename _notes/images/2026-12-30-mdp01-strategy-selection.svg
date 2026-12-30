@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <rect width="700" height="300" fill="#f8fafc" rx="8"/>
+
+  <text x="350" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">Per-Collection Strategy Selection — Same Mesh</text>
+
+  <!-- Mesh boundary -->
+  <rect x="20" y="45" width="660" height="240" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="40" y="65" font-size="11" fill="#94a3b8" font-weight="600">MESH</text>
+
+  <!-- Collection 1: Playbooks -->
+  <rect x="40" y="80" width="190" height="85" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="135" y="100" text-anchor="middle" font-weight="600" fill="#1e40af">playbooks</text>
+  <text x="135" y="118" text-anchor="middle" font-size="11" fill="#3b82f6">FolderStore</text>
+  <text x="135" y="134" text-anchor="middle" font-size="11" fill="#3b82f6">GossipReplication</text>
+  <text x="135" y="150" text-anchor="middle" font-size="11" fill="#3b82f6">LAST_WRITE · audited</text>
+
+  <!-- Collection 2: Config -->
+  <rect x="255" y="80" width="190" height="85" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="350" y="100" text-anchor="middle" font-weight="600" fill="#166534">config</text>
+  <text x="350" y="118" text-anchor="middle" font-size="11" fill="#22c55e">KeyValueStore</text>
+  <text x="350" y="134" text-anchor="middle" font-size="11" fill="#22c55e">GossipReplication</text>
+  <text x="350" y="150" text-anchor="middle" font-size="11" fill="#22c55e">LAST_WRITE · not audited</text>
+
+  <!-- Collection 3: Compliance -->
+  <rect x="470" y="80" width="190" height="85" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="565" y="100" text-anchor="middle" font-weight="600" fill="#92400e">compliance</text>
+  <text x="565" y="118" text-anchor="middle" font-size="11" fill="#d97706">GitStore</text>
+  <text x="565" y="134" text-anchor="middle" font-size="11" fill="#d97706">self-replicating</text>
+  <text x="565" y="150" text-anchor="middle" font-size="11" fill="#d97706">APPEND · audited</text>
+
+  <!-- Peers -->
+  <circle cx="135" cy="230" r="22" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="135" y="234" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">A</text>
+  <text x="135" y="265" text-anchor="middle" font-size="10" fill="#64748b">subscribes: all 3</text>
+
+  <circle cx="350" cy="230" r="22" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="350" y="234" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">B</text>
+  <text x="350" y="265" text-anchor="middle" font-size="10" fill="#64748b">subscribes: config</text>
+
+  <circle cx="565" cy="230" r="22" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="565" y="234" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">C</text>
+  <text x="565" y="265" text-anchor="middle" font-size="10" fill="#64748b">subscribes: playbooks, compliance</text>
+
+  <!-- Subscription lines -->
+  <line x1="135" y1="165" x2="135" y2="208" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="350" y1="165" x2="350" y2="208" stroke="#22c55e" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="565" y1="165" x2="565" y2="208" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <line x1="145" y1="165" x2="340" y2="212" stroke="#22c55e" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+  <line x1="145" y1="165" x2="555" y2="212" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+  <line x1="555" y1="165" x2="145" y2="212" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+</svg>
