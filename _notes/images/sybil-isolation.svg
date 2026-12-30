@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340">
+  <defs>
+    <style>
+      text { font-family: -apple-system, 'Segoe UI', sans-serif; }
+      .honest { fill: #22c55e; stroke: #15803d; stroke-width: 2; }
+      .sybil { fill: #ef4444; stroke: #b91c1c; stroke-width: 2; }
+      .seed { fill: #6366f1; stroke: #4338ca; stroke-width: 2; }
+      .edge-honest { stroke: #22c55e; stroke-width: 2; fill: none; }
+      .edge-sybil { stroke: #ef4444; stroke-width: 2; fill: none; stroke-dasharray: 6,3; }
+      .edge-attack { stroke: #f59e0b; stroke-width: 2; fill: none; stroke-dasharray: 4,4; }
+      .node-label { font-size: 12px; font-weight: 600; fill: white; text-anchor: middle; }
+      .group-label { font-size: 14px; font-weight: 700; }
+      .trust-label { font-size: 11px; fill: #4a4a6a; }
+      .region { rx: 12; ry: 12; fill: none; stroke-width: 1.5; stroke-dasharray: 8,4; }
+    </style>
+  </defs>
+
+  <rect class="region" x="40" y="30" width="300" height="260" stroke="#22c55e"/>
+  <text class="group-label" x="60" y="55" fill="#15803d">Honest Network</text>
+  <text class="trust-label" x="60" y="72">Trust: 0.3+ (anchored by seeds)</text>
+
+  <rect class="region" x="400" y="30" width="280" height="260" stroke="#ef4444"/>
+  <text class="group-label" x="420" y="55" fill="#b91c1c">Sybil Cluster</text>
+  <text class="trust-label" x="420" y="72">Trust: ≈ 0 (isolated)</text>
+
+  <circle class="seed" cx="120" cy="150" r="22"/>
+  <text class="node-label" x="120" y="155">H1★</text>
+
+  <circle class="honest" cx="240" cy="110" r="22"/>
+  <text class="node-label" x="240" y="115">H2</text>
+
+  <circle class="honest" cx="240" cy="200" r="22"/>
+  <text class="node-label" x="240" y="205">H3</text>
+
+  <path class="edge-honest" d="M 142 145 L 218 115"/>
+  <path class="edge-honest" d="M 218 115 L 218 200"/>
+  <path class="edge-honest" d="M 142 155 L 218 200"/>
+  <path class="edge-honest" d="M 218 125 L 142 145"/>
+  <path class="edge-honest" d="M 218 190 L 142 155"/>
+
+  <circle class="sybil" cx="460" cy="120" r="18"/>
+  <text class="node-label" x="460" y="125" font-size="11">S1</text>
+  <circle class="sybil" cx="580" cy="120" r="18"/>
+  <text class="node-label" x="580" y="125" font-size="11">S2</text>
+  <circle class="sybil" cx="580" cy="220" r="18"/>
+  <text class="node-label" x="580" y="225" font-size="11">S3</text>
+  <circle class="sybil" cx="460" cy="220" r="18"/>
+  <text class="node-label" x="460" y="225" font-size="11">S4</text>
+
+  <path class="edge-sybil" d="M 478 120 L 562 120"/>
+  <path class="edge-sybil" d="M 580 138 L 580 202"/>
+  <path class="edge-sybil" d="M 562 220 L 478 220"/>
+  <path class="edge-sybil" d="M 460 202 L 460 138"/>
+
+  <path class="edge-attack" d="M 262 115 L 442 118"/>
+  <text x="340" y="108" font-size="10" fill="#f59e0b" font-style="italic">weak attack edge</text>
+
+  <text x="60" y="316" font-size="11" fill="#4a4a6a">★ = seed peer (trust anchor)</text>
+  <text x="300" y="316" font-size="11" fill="#4a4a6a">EigenTrust propagation isolates the ring — no trust flows in</text>
+</svg>

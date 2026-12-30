@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360">
+  <defs>
+    <style>
+      text { font-family: -apple-system, 'Segoe UI', sans-serif; fill: #1a1a2e; }
+      .tier { rx: 6; ry: 6; stroke-width: 1.5; }
+      .tier-label { font-size: 14px; font-weight: 700; }
+      .tier-name { font-size: 12px; fill: #4a4a6a; }
+      .tier-unlock { font-size: 11px; fill: #374151; }
+      .tier-time { font-size: 10px; fill: #9333ea; font-style: italic; }
+      .step { stroke: #6366f1; stroke-width: 2; fill: none; marker-end: url(#up); }
+    </style>
+    <marker id="up" markerWidth="8" markerHeight="6" refX="4" refY="6" orient="auto">
+      <polygon points="0 6, 4 0, 8 6" fill="#6366f1"/>
+    </marker>
+  </defs>
+
+  <rect class="tier" x="40" y="280" width="640" height="52" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text class="tier-label" x="60" y="303">T0</text>
+  <text class="tier-name" x="100" y="303">Unknown</text>
+  <text class="tier-unlock" x="240" y="303">Observe channels, claim open bounties</text>
+  <text class="tier-time" x="590" y="303">Immediate</text>
+
+  <rect class="tier" x="40" y="216" width="640" height="52" fill="#f0fdf4" stroke="#86efac"/>
+  <text class="tier-label" x="60" y="239">T1</text>
+  <text class="tier-name" x="100" y="239">Provisional</text>
+  <text class="tier-unlock" x="240" y="239">Low-priority COMMANDs, can PROPOSE</text>
+  <text class="tier-time" x="590" y="239">~days</text>
+
+  <rect class="tier" x="40" y="152" width="640" height="52" fill="#eff6ff" stroke="#93c5fd"/>
+  <text class="tier-label" x="60" y="175">T2</text>
+  <text class="tier-name" x="100" y="175">Established</text>
+  <text class="tier-unlock" x="240" y="175">Normal COMMANDs, create channels</text>
+  <text class="tier-time" x="590" y="175">~weeks</text>
+
+  <rect class="tier" x="40" y="88" width="640" height="52" fill="#fef3c7" stroke="#fbbf24"/>
+  <text class="tier-label" x="60" y="111">T3</text>
+  <text class="tier-name" x="100" y="111">Trusted</text>
+  <text class="tier-unlock" x="240" y="111">High-priority COMMANDs, can vouch, BARRIER-eligible</text>
+  <text class="tier-time" x="590" y="111">~months</text>
+
+  <rect class="tier" x="40" y="24" width="640" height="52" fill="#ede9fe" stroke="#c4b5fd"/>
+  <text class="tier-label" x="60" y="47">T4</text>
+  <text class="tier-name" x="100" y="47">Anchor</text>
+  <text class="tier-unlock" x="240" y="47">Seed peer, relay-eligible, mesh governance</text>
+  <text class="tier-time" x="590" y="47">Rare</text>
+
+  <path class="step" d="M 360 280 L 360 270"/>
+  <path class="step" d="M 360 216 L 360 206"/>
+  <path class="step" d="M 360 152 L 360 142"/>
+  <path class="step" d="M 360 88 L 360 78"/>
+</svg>

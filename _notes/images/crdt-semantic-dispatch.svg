@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+    </marker>
+  </defs>
+
+  <text x="340" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Semantic-Aware Merge Dispatch</text>
+
+  <!-- Incoming event -->
+  <rect x="240" y="44" width="200" height="40" rx="6" fill="#e0e7ff" stroke="#818cf8"/>
+  <text x="340" y="69" text-anchor="middle" font-size="12" font-weight="600" fill="#3730a3">handleRemoteChange(event)</text>
+
+  <!-- Arrow down -->
+  <line x1="340" y1="84" x2="340" y2="108" stroke="#555" marker-end="url(#arr)"/>
+
+  <!-- Switch -->
+  <polygon points="340,110 410,140 340,170 270,140" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="340" y="145" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">semantic?</text>
+
+  <!-- Three branches -->
+  <!-- LAST_WRITE -->
+  <line x1="270" y1="140" x2="110" y2="200" stroke="#555" marker-end="url(#arr)"/>
+  <rect x="20" y="200" width="180" height="100" rx="6" fill="#fff" stroke="#d4d4d8"/>
+  <text x="110" y="222" text-anchor="middle" font-size="12" font-weight="600" fill="#444">LAST_WRITE</text>
+  <text x="110" y="242" text-anchor="middle" font-size="11" fill="#666">LwwRegister&lt;V&gt;</text>
+  <text x="110" y="260" text-anchor="middle" font-size="10" fill="#888">HLC comparison</text>
+  <text x="110" y="276" text-anchor="middle" font-size="10" fill="#888">agentDid tiebreak</text>
+  <text x="110" y="292" text-anchor="middle" font-size="10" fill="#888">value tiebreak</text>
+
+  <!-- COLLECT -->
+  <line x1="340" y1="170" x2="340" y2="198" stroke="#555" marker-end="url(#arr)"/>
+  <rect x="250" y="200" width="180" height="100" rx="6" fill="#fff" stroke="#d4d4d8"/>
+  <text x="340" y="222" text-anchor="middle" font-size="12" font-weight="600" fill="#444">COLLECT</text>
+  <text x="340" y="242" text-anchor="middle" font-size="11" fill="#666">OrSet&lt;String&gt;</text>
+  <text x="340" y="260" text-anchor="middle" font-size="10" fill="#888">add-wins union</text>
+  <text x="340" y="276" text-anchor="middle" font-size="10" fill="#888">tag-based dedup</text>
+  <text x="340" y="292" text-anchor="middle" font-size="10" fill="#888">removes respected</text>
+
+  <!-- APPEND -->
+  <line x1="410" y1="140" x2="570" y2="200" stroke="#555" marker-end="url(#arr)"/>
+  <rect x="480" y="200" width="180" height="100" rx="6" fill="#fff" stroke="#d4d4d8"/>
+  <text x="570" y="222" text-anchor="middle" font-size="12" font-weight="600" fill="#444">APPEND</text>
+  <text x="570" y="242" text-anchor="middle" font-size="11" fill="#666">GSet&lt;String&gt;</text>
+  <text x="570" y="260" text-anchor="middle" font-size="10" fill="#888">grow-only union</text>
+  <text x="570" y="276" text-anchor="middle" font-size="10" fill="#888">elements never removed</text>
+  <text x="570" y="292" text-anchor="middle" font-size="10" fill="#888">idempotent</text>
+</svg>

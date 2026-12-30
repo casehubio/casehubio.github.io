@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320">
+  <defs>
+    <style>
+      text { font-family: -apple-system, 'Segoe UI', sans-serif; fill: #1a1a2e; }
+      .dim-box { rx: 6; ry: 6; stroke-width: 1.5; }
+      .dim-label { font-size: 13px; font-weight: 600; }
+      .dim-signal { font-size: 10px; fill: #4a4a6a; }
+      .dim-question { font-size: 11px; fill: #6366f1; font-style: italic; }
+      .center-label { font-size: 15px; font-weight: 700; fill: #1e1b4b; }
+      .connector { stroke: #cbd5e1; stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+
+  <rect x="280" y="120" width="160" height="60" rx="30" ry="30" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+  <text class="center-label" x="360" y="156" text-anchor="middle">Trust Vector</text>
+
+  <rect class="dim-box" x="20" y="20" width="220" height="90" fill="#f0fdf4" stroke="#22c55e"/>
+  <text class="dim-label" x="40" y="42">Competence</text>
+  <text class="dim-question" x="40" y="58">Can they do the work?</text>
+  <text class="dim-signal" x="40" y="76">+ FULFILLED    − FAILED</text>
+  <text class="dim-signal" x="40" y="90">+ ATTEST(pos)  − ATTEST(neg)</text>
+
+  <rect class="dim-box" x="480" y="20" width="220" height="90" fill="#eff6ff" stroke="#3b82f6"/>
+  <text class="dim-label" x="500" y="42">Reliability</text>
+  <text class="dim-question" x="500" y="58">Will they follow through?</text>
+  <text class="dim-signal" x="500" y="76">+ FULFILLED    − EXPIRED</text>
+  <text class="dim-signal" x="500" y="90">+ on-time      − late delivery</text>
+
+  <rect class="dim-box" x="20" y="200" width="220" height="90" fill="#fef3c7" stroke="#f59e0b"/>
+  <text class="dim-label" x="40" y="222">Integrity</text>
+  <text class="dim-question" x="40" y="238">Will they act honestly?</text>
+  <text class="dim-signal" x="40" y="256">− unauthorized DELEGATED</text>
+  <text class="dim-signal" x="40" y="270">− STATUS contradicts outcome</text>
+
+  <rect class="dim-box" x="480" y="200" width="220" height="90" fill="#fce7f3" stroke="#ec4899"/>
+  <text class="dim-label" x="500" y="222">Availability</text>
+  <text class="dim-question" x="500" y="238">Will they be reachable?</text>
+  <text class="dim-signal" x="500" y="256">+ fast response</text>
+  <text class="dim-signal" x="500" y="270">− DEPARTING with open commits</text>
+
+  <path class="connector" d="M 240 65 L 280 140"/>
+  <path class="connector" d="M 480 65 L 440 140"/>
+  <path class="connector" d="M 240 245 L 280 170"/>
+  <path class="connector" d="M 480 245 L 440 170"/>
+</svg>
