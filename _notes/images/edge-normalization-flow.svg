@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180">
+  <defs>
+    <style>
+      text { font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 11px; fill: #1a1a2e; }
+      .label { font-size: 10px; fill: #64748b; }
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.2; rx: 6; }
+      .arrow { stroke: #334155; stroke-width: 1.2; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect class="box" x="10" y="50" width="110" height="80"/>
+  <text x="65" y="82" text-anchor="middle" font-weight="600">Type</text>
+  <text x="65" y="96" text-anchor="middle" font-weight="600">Normalization</text>
+  <text x="65" y="115" text-anchor="middle" class="label">8 mappings</text>
+  <line class="arrow" x1="120" y1="90" x2="145" y2="90"/>
+  <rect class="box" x="148" y="50" width="110" height="80"/>
+  <text x="203" y="82" text-anchor="middle" font-weight="600">Inverted</text>
+  <text x="203" y="96" text-anchor="middle" font-weight="600">Parent-of Fix</text>
+  <text x="203" y="115" text-anchor="middle" class="label">name heuristic</text>
+  <line class="arrow" x1="258" y1="90" x2="283" y2="90"/>
+  <rect class="box" x="286" y="50" width="110" height="80"/>
+  <text x="341" y="82" text-anchor="middle" font-weight="600">Symmetric</text>
+  <text x="341" y="96" text-anchor="middle" font-weight="600">Dedup</text>
+  <text x="341" y="115" text-anchor="middle" class="label">married-to, etc.</text>
+  <line class="arrow" x1="396" y1="90" x2="421" y2="90"/>
+  <rect class="box" x="424" y="50" width="110" height="80"/>
+  <text x="479" y="82" text-anchor="middle" font-weight="600">Directional</text>
+  <text x="479" y="96" text-anchor="middle" font-weight="600">Dedup</text>
+  <text x="479" y="115" text-anchor="middle" class="label">same src/tgt/type</text>
+  <line class="arrow" x1="534" y1="90" x2="559" y2="90"/>
+  <rect class="box" x="562" y="50" width="110" height="80"/>
+  <text x="617" y="82" text-anchor="middle" font-weight="600">Edge</text>
+  <text x="617" y="96" text-anchor="middle" font-weight="600">Corrections</text>
+  <text x="617" y="115" text-anchor="middle" class="label">YAML rules</text>
+  <text x="360" y="30" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">EdgeNormalizationPhase @ Priority 165</text>
+  <text x="65" y="155" text-anchor="middle" class="label">re-collect edges after each operation</text>
+</svg>

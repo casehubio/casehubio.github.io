@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 220">
+  <defs>
+    <style>
+      text { font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 11px; fill: #1a1a2e; }
+      .label { font-size: 10px; fill: #64748b; }
+      .axis { stroke: #334155; stroke-width: 1.2; }
+      .bar-structural { fill: #3b82f6; }
+      .bar-total { fill: #e2e8f0; stroke: #94a3b8; stroke-width: 0.8; }
+      .threshold { stroke: #ef4444; stroke-width: 1; stroke-dasharray: 6,3; }
+    </style>
+  </defs>
+  <text x="250" y="20" text-anchor="middle" font-size="12" font-weight="600">Convergence: structuralMutations vs totalMutations</text>
+  <line class="axis" x1="80" y1="180" x2="460" y2="180"/>
+  <line class="axis" x1="80" y1="40" x2="80" y2="180"/>
+  <text x="40" y="45" class="label">mutations</text>
+  <text x="270" y="200" text-anchor="middle" class="label">consolidation pass</text>
+  <!-- Pass 1 -->
+  <rect class="bar-total" x="110" y="55" width="40" height="125"/>
+  <rect class="bar-structural" x="155" y="70" width="40" height="110"/>
+  <text x="150" y="195" text-anchor="middle">Pass 1</text>
+  <!-- Pass 2 -->
+  <rect class="bar-total" x="230" y="90" width="40" height="90"/>
+  <rect class="bar-structural" x="275" y="140" width="40" height="40"/>
+  <text x="270" y="195" text-anchor="middle">Pass 2</text>
+  <!-- Pass 3 -->
+  <rect class="bar-total" x="350" y="105" width="40" height="75"/>
+  <rect class="bar-structural" x="395" y="180" width="40" height="0"/>
+  <text x="390" y="195" text-anchor="middle">Pass 3</text>
+  <!-- Zero line annotation -->
+  <line class="threshold" x1="80" y1="180" x2="460" y2="180"/>
+  <text x="465" y="183" class="label" fill="#ef4444">zero</text>
+  <!-- Legend -->
+  <rect x="160" y="210" width="10" height="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="175" y="219" class="label">totalMutations (never zero — SchemaDiscovery ~275)</text>
+  <rect x="160" y="225" width="10" height="10" fill="#3b82f6"/>
+  <text x="175" y="234" class="label">structuralMutations (converges to zero by pass 3)</text>
+  <!-- Break annotation -->
+  <text x="420" y="170" font-size="10" fill="#ef4444" font-weight="600">break</text>
+</svg>
