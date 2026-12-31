@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+    </marker>
+    <style>
+      .box { rx: 6; ry: 6; stroke-width: 1.5; }
+      .provider { fill: #dbeafe; stroke: #3b82f6; }
+      .resource { fill: #fef3c7; stroke: #f59e0b; }
+      .integration { fill: #d1fae5; stroke: #10b981; }
+      .label { font-size: 12px; fill: #334155; text-anchor: middle; }
+      .sublabel { font-size: 10px; fill: #64748b; text-anchor: middle; }
+      .tier { font-size: 11px; fill: #94a3b8; text-anchor: start; font-weight: 600; letter-spacing: 0.5px; }
+      .edge { stroke: #64748b; stroke-width: 1.2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <!-- Tier labels -->
+  <text x="16" y="58" class="tier">ROOT PROVIDERS</text>
+  <text x="16" y="188" class="tier">RESOURCES</text>
+  <text x="16" y="338" class="tier">INTEGRATIONS</text>
+
+  <!-- Provider tier -->
+  <rect x="160" y="30" width="140" height="50" class="box provider"/>
+  <text x="230" y="52" class="label" font-weight="600">Numbrrs</text>
+  <text x="230" y="67" class="sublabel">API key auth</text>
+
+  <rect x="380" y="30" width="140" height="50" class="box provider"/>
+  <text x="450" y="52" class="label" font-weight="600">Twilio</text>
+  <text x="450" y="67" class="sublabel">SID + token auth</text>
+
+  <rect x="570" y="30" width="120" height="50" class="box provider"/>
+  <text x="630" y="52" class="label" font-weight="600">Google</text>
+  <text x="630" y="67" class="sublabel">OAuth2</text>
+
+  <!-- Resource tier -->
+  <rect x="200" y="160" width="160" height="50" class="box resource"/>
+  <text x="280" y="182" class="label" font-weight="600">phone-number</text>
+  <text x="280" y="197" class="sublabel">list</text>
+
+  <rect x="420" y="160" width="160" height="50" class="box resource"/>
+  <text x="500" y="182" class="label" font-weight="600">phone-number</text>
+  <text x="500" y="197" class="sublabel">list · provision · release</text>
+
+  <!-- Integration tier -->
+  <rect x="140" y="310" width="140" height="50" class="box integration"/>
+  <text x="210" y="332" class="label" font-weight="600">Signal Chat</text>
+  <text x="210" y="347" class="sublabel">requires: phone-number</text>
+
+  <rect x="340" y="310" width="140" height="50" class="box integration"/>
+  <text x="410" y="332" class="label" font-weight="600">SMS / Voice</text>
+  <text x="410" y="347" class="sublabel">requires: phone-number</text>
+
+  <rect x="540" y="310" width="140" height="50" class="box integration"/>
+  <text x="610" y="332" class="label" font-weight="600">Gmail Calendar</text>
+  <text x="610" y="347" class="sublabel">requires: google-oauth</text>
+
+  <!-- Edges: providers → resources -->
+  <path d="M230,80 L280,160" class="edge"/>
+  <path d="M450,80 L500,160" class="edge"/>
+
+  <!-- Edges: resources → integrations -->
+  <path d="M280,210 L210,310" class="edge"/>
+  <path d="M280,210 L410,310" class="edge"/>
+  <path d="M500,210 L410,310" class="edge"/>
+
+  <!-- Direct edge: google → calendar -->
+  <path d="M630,80 L630,160 L610,310" class="edge" stroke-dasharray="6,3"/>
+
+  <!-- Legend -->
+  <rect x="16" y="385" width="14" height="14" class="box provider"/>
+  <text x="36" y="397" class="sublabel" text-anchor="start">Provider</text>
+  <rect x="110" y="385" width="14" height="14" class="box resource"/>
+  <text x="130" y="397" class="sublabel" text-anchor="start">Resource</text>
+  <rect x="210" y="385" width="14" height="14" class="box integration"/>
+  <text x="230" y="397" class="sublabel" text-anchor="start">Integration</text>
+</svg>

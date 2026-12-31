@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" font-family="system-ui,-apple-system,sans-serif" font-size="13">
+  <defs>
+    <marker id="a2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#475569"/></marker>
+  </defs>
+
+  <text x="350" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">via: Reference Resolution — Display vs Storage</text>
+
+  <!-- Storage layer -->
+  <rect x="20" y="50" width="300" height="90" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6,3"/>
+  <text x="170" y="70" text-anchor="middle" font-weight="600" fill="#64748b" font-size="12">STORAGE LAYER</text>
+
+  <rect x="35" y="80" width="130" height="45" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="100" y="98" text-anchor="middle" font-weight="500" fill="#1e40af" font-size="12">signal.number</text>
+  <text x="100" y="114" text-anchor="middle" fill="#475569" font-size="11">"via:numbrrs"</text>
+
+  <rect x="180" y="80" width="130" height="45" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="245" y="98" text-anchor="middle" font-weight="500" fill="#92400e" font-size="12">numbrrs.numbers</text>
+  <text x="245" y="114" text-anchor="middle" fill="#475569" font-size="11">"+447700900972"</text>
+
+  <!-- Resolution -->
+  <rect x="380" y="60" width="280" height="110" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="520" y="82" text-anchor="middle" font-weight="600" fill="#166534">resolveProviderValue()</text>
+
+  <text x="400" y="102" fill="#475569" font-size="11">1. Same field name on provider?</text>
+  <text x="400" y="118" fill="#475569" font-size="11">2. Any non-sensitive field with value?</text>
+  <text x="400" y="140" fill="#166534" font-size="11" font-weight="500">Generic — no mobile/number references</text>
+  <text x="400" y="156" fill="#166534" font-size="11" font-weight="500">Works for any connector + any field</text>
+
+  <line x1="320" y1="100" x2="375" y2="100" stroke="#475569" stroke-width="1.2" marker-end="url(#a2)"/>
+
+  <!-- Display layer -->
+  <rect x="140" y="195" width="420" height="70" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="350" y="218" text-anchor="middle" font-weight="600" fill="#1e40af">Edit Credentials Form</text>
+  <text x="350" y="238" text-anchor="middle" fill="#475569" font-size="12">Signal phone number <tspan fill="#3b82f6" font-size="11" font-weight="500">via numbrrs</tspan></text>
+  <text x="350" y="254" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="500">+447700900972</text>
+
+  <line x1="520" y1="170" x2="440" y2="190" stroke="#3b82f6" stroke-width="1.2" marker-end="url(#a2)"/>
+  <text x="500" y="186" fill="#3b82f6" font-size="10">resolved value + source badge</text>
+</svg>
