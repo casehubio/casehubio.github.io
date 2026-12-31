@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320">
+  <defs>
+    <style>
+      text { font-family: 'Inter', 'Helvetica Neue', sans-serif; font-size: 13px; fill: #1a1a2e; }
+      .title { font-size: 15px; font-weight: 600; }
+      .label { font-size: 12px; fill: #555; }
+      .phase { font-size: 11px; font-weight: 600; fill: #fff; }
+      .lock-box { fill: #e8f5e9; stroke: #43a047; stroke-width: 1.5; rx: 6; }
+      .nolock-box { fill: #fff3e0; stroke: #ef6c00; stroke-width: 1.5; rx: 6; }
+      .arrow { stroke: #666; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#666"/>
+    </marker>
+  </defs>
+
+  <text x="340" y="30" text-anchor="middle" class="title">Two-Phase Fetch: Lock Boundaries</text>
+
+  <!-- Timeline -->
+  <line x1="60" y1="60" x2="60" y2="290" stroke="#ccc" stroke-width="1" stroke-dasharray="4"/>
+  <line x1="340" y1="60" x2="340" y2="290" stroke="#ccc" stroke-width="1" stroke-dasharray="4"/>
+  <line x1="620" y1="60" x2="620" y2="290" stroke="#ccc" stroke-width="1" stroke-dasharray="4"/>
+
+  <!-- Phase 1: No lock -->
+  <rect x="80" y="70" width="240" height="80" class="nolock-box"/>
+  <rect x="80" y="70" width="240" height="22" fill="#ef6c00" rx="6"/>
+  <rect x="80" y="86" width="240" height="6" fill="#ef6c00"/>
+  <text x="200" y="85" text-anchor="middle" class="phase">NO LOCK HELD</text>
+  <text x="200" y="110" text-anchor="middle">git fetch origin</text>
+  <text x="200" y="128" text-anchor="middle" class="label">Updates .git/objects + remote refs only</text>
+  <text x="200" y="143" text-anchor="middle" class="label">Working tree untouched</text>
+
+  <!-- Arrow between phases -->
+  <path d="M200,155 L200,175" class="arrow"/>
+
+  <!-- Phase 2: Lock held -->
+  <rect x="80" y="180" width="240" height="100" class="lock-box"/>
+  <rect x="80" y="180" width="240" height="22" fill="#43a047" rx="6"/>
+  <rect x="80" y="196" width="240" height="6" fill="#43a047"/>
+  <text x="200" y="195" text-anchor="middle" class="phase">gitLock HELD</text>
+  <text x="200" y="220" text-anchor="middle">Merge remote into working tree</text>
+  <text x="200" y="240" text-anchor="middle">Diff old HEAD vs new HEAD</text>
+  <text x="200" y="260" text-anchor="middle">Fire onChanged per file</text>
+
+  <!-- Write operations -->
+  <rect x="380" y="180" width="220" height="100" class="lock-box"/>
+  <rect x="380" y="180" width="220" height="22" fill="#43a047" rx="6"/>
+  <rect x="380" y="196" width="220" height="6" fill="#43a047"/>
+  <text x="490" y="195" text-anchor="middle" class="phase">gitLock HELD</text>
+  <text x="490" y="220" text-anchor="middle">write(key, value)</text>
+  <text x="490" y="240" text-anchor="middle">git add + git commit</text>
+  <text x="490" y="260" text-anchor="middle">Fire listeners</text>
+
+  <!-- Labels -->
+  <text x="200" y="58" text-anchor="middle" class="label">Fetch Thread</text>
+  <text x="490" y="58" text-anchor="middle" class="label">Application Thread</text>
+
+  <!-- Benefit annotation -->
+  <text x="490" y="130" text-anchor="middle" class="label" style="font-style: italic;">Write latency = merge time</text>
+  <text x="490" y="145" text-anchor="middle" class="label" style="font-style: italic;">(not network latency)</text>
+</svg>

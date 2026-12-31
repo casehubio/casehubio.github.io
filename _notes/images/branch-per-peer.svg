@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 300">
+  <defs>
+    <style>
+      text { font-family: 'Inter', 'Helvetica Neue', sans-serif; font-size: 13px; fill: #1a1a2e; }
+      .title { font-size: 15px; font-weight: 600; }
+      .label { font-size: 11px; fill: #666; }
+      .peer-a { fill: #e3f2fd; stroke: #1565c0; stroke-width: 1.5; rx: 6; }
+      .peer-b { fill: #fce4ec; stroke: #c62828; stroke-width: 1.5; rx: 6; }
+      .remote { fill: #f3e5f5; stroke: #6a1b9a; stroke-width: 1.5; rx: 6; }
+      .ref { font-size: 11px; font-family: 'JetBrains Mono', monospace; }
+      .arrow { stroke: #888; stroke-width: 1.2; fill: none; marker-end: url(#arr); }
+      .arrow-push { stroke: #1565c0; stroke-width: 1.5; fill: none; marker-end: url(#arrblue); stroke-dasharray: 6,3; }
+      .arrow-fetch { stroke: #c62828; stroke-width: 1.5; fill: none; marker-end: url(#arrred); stroke-dasharray: 6,3; }
+    </style>
+    <marker id="arr" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#888"/>
+    </marker>
+    <marker id="arrblue" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#1565c0"/>
+    </marker>
+    <marker id="arrred" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#c62828"/>
+    </marker>
+  </defs>
+
+  <text x="325" y="28" text-anchor="middle" class="title">Branch-Per-Peer: No Push Conflicts by Construction</text>
+
+  <!-- Peer A -->
+  <rect x="30" y="55" width="180" height="110" class="peer-a"/>
+  <text x="120" y="75" text-anchor="middle" font-weight="600" fill="#1565c0">Peer A</text>
+  <text x="120" y="100" text-anchor="middle" class="ref">refs/heads/peers/</text>
+  <text x="120" y="115" text-anchor="middle" class="ref">  3Qm7Kx.../main</text>
+  <text x="120" y="140" text-anchor="middle" class="label">Writes only to own branch</text>
+  <text x="120" y="155" text-anchor="middle" class="label">DID encoded via Base58Btc</text>
+
+  <!-- Peer B -->
+  <rect x="440" y="55" width="180" height="110" class="peer-b"/>
+  <text x="530" y="75" text-anchor="middle" font-weight="600" fill="#c62828">Peer B</text>
+  <text x="530" y="100" text-anchor="middle" class="ref">refs/heads/peers/</text>
+  <text x="530" y="115" text-anchor="middle" class="ref">  7Rn4Fy.../main</text>
+  <text x="530" y="140" text-anchor="middle" class="label">Writes only to own branch</text>
+  <text x="530" y="155" text-anchor="middle" class="label">Different DID = different ref</text>
+
+  <!-- Remote -->
+  <rect x="195" y="200" width="260" height="85" class="remote"/>
+  <text x="325" y="222" text-anchor="middle" font-weight="600" fill="#6a1b9a">Bare Remote (origin)</text>
+  <text x="325" y="248" text-anchor="middle" class="ref">refs/heads/peers/3Qm7Kx.../main</text>
+  <text x="325" y="265" text-anchor="middle" class="ref">refs/heads/peers/7Rn4Fy.../main</text>
+
+  <!-- Push arrows -->
+  <path d="M120,170 C120,195 240,195 240,208" class="arrow-push"/>
+  <text x="145" y="198" class="label" fill="#1565c0">push</text>
+
+  <path d="M530,170 C530,195 410,195 410,208" class="arrow-fetch"/>
+  <text x="488" y="198" class="label" fill="#c62828">push</text>
+
+  <!-- No conflict annotation -->
+  <text x="325" y="290" text-anchor="middle" class="label" style="font-style: italic;">Each peer owns its branch exclusively — push conflicts impossible</text>
+</svg>
