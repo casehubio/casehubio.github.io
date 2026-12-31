@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <rect width="720" height="260" fill="#ffffff"/>
+  <text x="40" y="34" fill="#333" font-size="15">The five recorded loops where the 1024 fp limit decides: distance from the worker to its last point</text>
+  <!-- axis 1023.9 .. 1024.55, x = 60 + (d - 1023.9) * 900 -->
+  <line x1="60" y1="150" x2="680" y2="150" stroke="#333" stroke-width="1.5"/>
+  <line x1="150" y1="144" x2="150" y2="156" stroke="#333"/>
+  <text x="150" y="176" text-anchor="middle" fill="#333" font-size="12">1024.0</text>
+  <line x1="600" y1="144" x2="600" y2="156" stroke="#333"/>
+  <text x="600" y="176" text-anchor="middle" fill="#333" font-size="12">1024.5</text>
+  <line x1="150" y1="70" x2="150" y2="150" stroke="#999" stroke-dasharray="4,4"/>
+  <!-- keeps: 1023.936, 1024.056, 1024.129, 1024.500 -->
+  <circle cx="92" cy="150" r="8" fill="#2e86c1"/>
+  <text x="92" y="130" text-anchor="middle" fill="#2e86c1" font-size="12">1023.936</text>
+  <circle cx="200" cy="150" r="8" fill="#2e86c1"/>
+  <text x="200" y="130" text-anchor="middle" fill="#2e86c1" font-size="12">1024.056</text>
+  <circle cx="266" cy="150" r="8" fill="#2e86c1"/>
+  <text x="270" y="200" text-anchor="middle" fill="#2e86c1" font-size="12">1024.129</text>
+  <circle cx="600" cy="150" r="8" fill="#2e86c1"/>
+  <text x="600" y="130" text-anchor="middle" fill="#2e86c1" font-size="12">1024.500</text>
+  <!-- lets go: 1024.178, pushed -->
+  <circle cx="310" cy="150" r="9" fill="#c0392b"/>
+  <circle cx="310" cy="150" r="14" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="318" y="100" fill="#c0392b" font-size="12">1024.178: lets go,</text>
+  <text x="318" y="115" fill="#c0392b" font-size="12">the only one pushed on that loop</text>
+  <line x1="315" y1="118" x2="312" y2="136" stroke="#c0392b"/>
+  <!-- legend -->
+  <circle cx="60" cy="232" r="7" fill="#2e86c1"/>
+  <text x="74" y="237" fill="#333" font-size="13">SC2 keeps the point</text>
+  <circle cx="260" cy="232" r="7" fill="#c0392b"/>
+  <text x="274" y="237" fill="#333" font-size="13">SC2 lets go of it</text>
+  <text x="430" y="237" fill="#333" font-size="13">No cut along this line parts them.</text>
+</svg>
