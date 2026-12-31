@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 220" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <rect width="500" height="220" fill="#fafafa" rx="4"/>
+
+  <!-- MECHANICAL tier -->
+  <rect x="20" y="20" width="460" height="80" rx="6" fill="#f0f4ff" stroke="#4285f4" stroke-dasharray="4"/>
+  <text x="40" y="42" font-size="12" font-weight="600" fill="#4285f4">MECHANICAL</text>
+  <text x="460" y="42" text-anchor="end" font-size="11" fill="#888">&lt;5ms total</text>
+
+  <rect x="40" y="52" width="80" height="34" rx="3" fill="#e8f0fe" stroke="#4285f4"/>
+  <text x="80" y="74" text-anchor="middle" font-size="11" fill="#1a1a2e">Workload</text>
+
+  <rect x="130" y="52" width="80" height="34" rx="3" fill="#e8f0fe" stroke="#4285f4"/>
+  <text x="170" y="74" text-anchor="middle" font-size="11" fill="#1a1a2e">Trust</text>
+
+  <rect x="220" y="52" width="80" height="34" rx="3" fill="#e8f0fe" stroke="#4285f4"/>
+  <text x="260" y="74" text-anchor="middle" font-size="11" fill="#1a1a2e">Experience</text>
+
+  <rect x="310" y="52" width="80" height="34" rx="3" fill="#e8f0fe" stroke="#4285f4"/>
+  <text x="350" y="74" text-anchor="middle" font-size="11" fill="#1a1a2e">Goal</text>
+
+  <rect x="400" y="52" width="80" height="34" rx="3" fill="#e8f0fe" stroke="#4285f4"/>
+  <text x="440" y="74" text-anchor="middle" font-size="11" fill="#1a1a2e">Personality</text>
+
+  <!-- tier() default method note -->
+  <text x="250" y="114" text-anchor="middle" font-size="11" fill="#888">↑ default tier() → MECHANICAL</text>
+
+  <!-- LLM tier -->
+  <rect x="20" y="130" width="460" height="70" rx="6" fill="#fef0f0" stroke="#ea4335" stroke-dasharray="4"/>
+  <text x="40" y="152" font-size="12" font-weight="600" fill="#ea4335">LLM</text>
+  <text x="460" y="152" text-anchor="end" font-size="11" fill="#888">100-500ms per call</text>
+
+  <rect x="40" y="162" width="100" height="30" rx="3" fill="#fce8e6" stroke="#ea4335"/>
+  <text x="90" y="182" text-anchor="middle" font-size="11" fill="#1a1a2e">Semantic</text>
+
+  <!-- tier() override note -->
+  <text x="195" y="182" font-size="11" fill="#888">← tier() override → LLM</text>
+</svg>
