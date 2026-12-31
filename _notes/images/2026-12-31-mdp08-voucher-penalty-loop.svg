@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="680" height="340" fill="#f8fafc" rx="8"/>
+
+  <!-- Title -->
+  <text x="340" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">Voucher Penalty Feedback Loop</text>
+
+  <!-- Voucher box -->
+  <rect x="40" y="60" width="160" height="90" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="120" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Voucher</text>
+  <text x="120" y="104" text-anchor="middle" font-size="11" fill="#64748b">did:key:zAlice</text>
+  <line x1="56" y1="116" x2="184" y2="116" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="64" y="134" font-size="11" fill="#475569">INTEGRITY</text>
+  <rect x="130" y="123" width="54" height="14" rx="3" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+  <text x="157" y="134" text-anchor="middle" font-size="10" font-weight="500" fill="#dc2626">▼ 0.49</text>
+
+  <!-- Vouchee box -->
+  <rect x="460" y="60" width="160" height="90" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="540" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Vouchee</text>
+  <text x="540" y="104" text-anchor="middle" font-size="11" fill="#64748b">did:key:zBob</text>
+  <line x1="476" y1="116" x2="604" y2="116" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="484" y="134" font-size="11" fill="#475569">COMPETENCE</text>
+  <rect x="560" y="123" width="54" height="14" rx="3" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+  <text x="587" y="134" text-anchor="middle" font-size="10" font-weight="500" fill="#dc2626">▼ 0.17</text>
+
+  <!-- VOUCH arrow (top, green) -->
+  <path d="M200,80 C280,80 380,80 452,80" fill="none" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <rect x="275" y="66" width="100" height="20" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="325" y="80" text-anchor="middle" font-size="10" font-weight="500" fill="#16a34a">VOUCH event</text>
+
+  <!-- Penalty arrow (bottom, red, curved back) -->
+  <path d="M460,140 C380,140 280,140 208,140" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrow-red)"/>
+  <rect x="265" y="130" width="120" height="20" rx="4" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+  <text x="325" y="144" text-anchor="middle" font-size="10" font-weight="500" fill="#dc2626">penalty feedback</text>
+
+  <!-- Event sequence -->
+  <rect x="40" y="190" width="600" height="130" rx="8" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="60" y="214" font-size="12" font-weight="600" fill="#1e293b">Event sequence</text>
+
+  <!-- Step 1 -->
+  <circle cx="80" cy="248" r="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="80" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#16a34a">1</text>
+  <text x="100" y="244" font-size="10" fill="#475569">VOUCH(Alice→Bob)</text>
+  <text x="100" y="258" font-size="9" fill="#94a3b8">records relationship</text>
+
+  <!-- Step 2 -->
+  <circle cx="260" cy="248" r="14" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="260" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#dc2626">2</text>
+  <text x="280" y="244" font-size="10" fill="#475569">FAILED × 5 (Bob)</text>
+  <text x="280" y="258" font-size="9" fill="#94a3b8">trust drops below T1</text>
+
+  <!-- Step 3 -->
+  <circle cx="450" cy="248" r="14" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="450" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#dc2626">3</text>
+  <text x="470" y="244" font-size="10" fill="#475569">Penalty → Alice</text>
+  <text x="470" y="258" font-size="9" fill="#94a3b8">INTEGRITY −0.015</text>
+
+  <!-- Arrows between steps -->
+  <line x1="100" y1="248" x2="240" y2="248" stroke="#cbd5e1" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="300" y1="248" x2="430" y2="248" stroke="#cbd5e1" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Footer note -->
+  <text x="80" y="302" font-size="9" fill="#94a3b8">computeVoucherPenalty fires after each negative commitment event when vouchee is below T1 threshold</text>
+</svg>
