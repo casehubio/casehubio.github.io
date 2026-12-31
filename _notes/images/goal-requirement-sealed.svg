@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" font-family="system-ui, -apple-system, sans-serif">
+  <style>
+    .box { rx: 6; ry: 6; stroke-width: 1.5; }
+    .label { font-size: 13px; fill: #1a1a1a; font-weight: 600; }
+    .sublabel { font-size: 11px; fill: #6b7280; }
+    .arrow { stroke: #9ca3af; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#9ca3af"/>
+    </marker>
+  </defs>
+
+  <!-- Sealed interface -->
+  <rect x="180" y="20" width="240" height="44" class="box" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="300" y="40" text-anchor="middle" font-size="11" fill="#3b82f6" font-weight="500">sealed interface</text>
+  <text x="300" y="56" text-anchor="middle" class="label">GoalRequirement</text>
+
+  <!-- Named -->
+  <rect x="20" y="110" width="160" height="44" class="box" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="100" y="130" text-anchor="middle" class="label">Named</text>
+  <text x="100" y="144" text-anchor="middle" class="sublabel">goalName, consumes</text>
+
+  <!-- Capability -->
+  <rect x="220" y="110" width="160" height="44" class="box" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="300" y="130" text-anchor="middle" class="label">Capability</text>
+  <text x="300" y="144" text-anchor="middle" class="sublabel">name, sub, consumes</text>
+
+  <!-- Resource (new) -->
+  <rect x="420" y="110" width="160" height="44" class="box" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="500" y="130" text-anchor="middle" class="label" fill="#166534">Resource</text>
+  <text x="500" y="144" text-anchor="middle" class="sublabel">resourceType, consumes</text>
+
+  <!-- NEW badge -->
+  <rect x="548" y="98" width="36" height="16" rx="8" fill="#166534"/>
+  <text x="566" y="110" text-anchor="middle" font-size="9" fill="white" font-weight="600">NEW</text>
+
+  <!-- Arrows -->
+  <path d="M100,110 L220,64" class="arrow"/>
+  <path d="M300,110 L300,64" class="arrow"/>
+  <path d="M500,110 L380,64" class="arrow"/>
+
+  <!-- YAML example -->
+  <text x="300" y="190" text-anchor="middle" font-size="12" fill="#4b5563" font-family="ui-monospace, monospace">#@requires(resource: phone-number)</text>
+  <text x="300" y="208" text-anchor="middle" class="sublabel">Goal YAML annotation → GoalRequirement.Resource</text>
+</svg>
