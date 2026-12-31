@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <!-- Background panels -->
+  <rect x="20" y="40" width="330" height="340" rx="12" fill="#f0f4ff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <rect x="370" y="40" width="330" height="340" rx="12" fill="#fef3f2" stroke="#fecaca" stroke-width="1.5"/>
+
+  <!-- Panel headers -->
+  <text x="185" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#4338ca">Infrastructure Page</text>
+  <text x="185" y="68" text-anchor="middle" font-size="11" fill="#6366f1">platform == null  ||  provider markers</text>
+  <text x="535" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#dc2626">Integrations Page</text>
+  <text x="535" y="68" text-anchor="middle" font-size="11" fill="#ef4444">platform != null</text>
+
+  <!-- Infrastructure connectors -->
+  <rect x="50" y="90" width="130" height="52" rx="8" fill="white" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="115" y="112" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b4b">Google</text>
+  <text x="115" y="128" text-anchor="middle" font-size="10" fill="#6366f1">OAuth credentials</text>
+
+  <rect x="200" y="90" width="130" height="52" rx="8" fill="white" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="265" y="112" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b4b">Microsoft</text>
+  <text x="265" y="128" text-anchor="middle" font-size="10" fill="#6366f1">OAuth credentials</text>
+
+  <rect x="50" y="160" width="130" height="52" rx="8" fill="white" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="115" y="182" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b4b">Numbrrs</text>
+  <text x="115" y="198" text-anchor="middle" font-size="10" fill="#6366f1">phone numbers</text>
+
+  <rect x="200" y="160" width="130" height="52" rx="8" fill="white" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="265" y="182" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b4b">Twilio</text>
+  <text x="265" y="198" text-anchor="middle" font-size="10" fill="#6366f1">dual-role (mobile)</text>
+
+  <rect x="50" y="230" width="130" height="52" rx="8" fill="white" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="115" y="252" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b4b">GitHub</text>
+  <text x="115" y="268" text-anchor="middle" font-size="10" fill="#6366f1">API tokens</text>
+
+  <!-- Integration connectors -->
+  <rect x="400" y="90" width="130" height="52" rx="8" fill="white" stroke="#f87171" stroke-width="1.5"/>
+  <text x="465" y="112" text-anchor="middle" font-size="12" font-weight="500" fill="#450a0a">Signal</text>
+  <text x="465" y="128" text-anchor="middle" font-size="10" fill="#ef4444">platform: chat</text>
+
+  <rect x="550" y="90" width="130" height="52" rx="8" fill="white" stroke="#f87171" stroke-width="1.5"/>
+  <text x="615" y="112" text-anchor="middle" font-size="12" font-weight="500" fill="#450a0a">Slack</text>
+  <text x="615" y="128" text-anchor="middle" font-size="10" fill="#ef4444">platform: chat</text>
+
+  <rect x="400" y="160" width="130" height="52" rx="8" fill="white" stroke="#f87171" stroke-width="1.5"/>
+  <text x="465" y="182" text-anchor="middle" font-size="12" font-weight="500" fill="#450a0a">Gmail Calendar</text>
+  <text x="465" y="198" text-anchor="middle" font-size="10" fill="#ef4444">platform: calendar</text>
+
+  <rect x="550" y="160" width="130" height="52" rx="8" fill="white" stroke="#f87171" stroke-width="1.5"/>
+  <text x="615" y="182" text-anchor="middle" font-size="12" font-weight="500" fill="#450a0a">Teams</text>
+  <text x="615" y="198" text-anchor="middle" font-size="10" fill="#ef4444">platform: chat</text>
+
+  <rect x="400" y="230" width="130" height="52" rx="8" fill="white" stroke="#f87171" stroke-width="1.5"/>
+  <text x="465" y="252" text-anchor="middle" font-size="12" font-weight="500" fill="#450a0a">Email Google</text>
+  <text x="465" y="268" text-anchor="middle" font-size="10" fill="#ef4444">platform: email</text>
+
+  <rect x="550" y="230" width="130" height="52" rx="8" fill="white" stroke="#f87171" stroke-width="1.5"/>
+  <text x="615" y="252" text-anchor="middle" font-size="12" font-weight="500" fill="#450a0a">TrueLayer</text>
+  <text x="615" y="268" text-anchor="middle" font-size="10" fill="#ef4444">platform: bank</text>
+
+  <!-- Dependency arrows -->
+  <line x1="180" y1="116" x2="400" y2="116" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+  <line x1="180" y1="186" x2="400" y2="258" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+  <line x1="115" y1="212" x2="400" y2="112" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+
+  <!-- Legend -->
+  <rect x="50" y="310" width="280" height="55" rx="6" fill="white" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="65" y1="332" x2="95" y2="332" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="100" y="336" font-size="10" fill="#374151">Infrastructure (no platform or provider markers)</text>
+  <line x1="65" y1="350" x2="95" y2="350" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="100" y="354" font-size="10" fill="#374151">Dual-role (has platform + provider markers)</text>
+
+  <rect x="400" y="310" width="280" height="55" rx="6" fill="white" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="415" y1="332" x2="445" y2="332" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="450" y="336" font-size="10" fill="#374151">requires (credential/resource dependency)</text>
+  <line x1="415" y1="350" x2="445" y2="350" stroke="#f87171" stroke-width="1.5"/>
+  <text x="450" y="354" font-size="10" fill="#374151">Integration (has platform)</text>
+</svg>
