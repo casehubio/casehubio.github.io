@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <text x="340" y="22" font-size="15" font-weight="600" text-anchor="middle" fill="#1a1a2e">Family enrichment flow</text>
+
+  <!-- Family head -->
+  <rect x="20" y="50" width="200" height="90" rx="8" fill="#d4f0da" stroke="#2e8a3d" stroke-width="1.5"/>
+  <text x="120" y="70" text-anchor="middle" font-weight="600" fill="#1e5c2a">google (family head)</text>
+  <text x="120" y="90" text-anchor="middle" font-size="11" fill="#3a7a4a">auth.consent: incremental</text>
+  <text x="120" y="104" text-anchor="middle" font-size="11" fill="#3a7a4a">auth.oauth: {authUrl, tokenUrl, ...}</text>
+  <text x="120" y="118" text-anchor="middle" font-size="11" fill="#3a7a4a">auth.fields: [client-id, client-secret]</text>
+  <text x="120" y="132" text-anchor="middle" font-size="11" fill="#3a7a4a">auth.family: null</text>
+
+  <!-- Arrow -->
+  <line x1="220" y1="95" x2="280" y2="95" stroke="#2e8a3d" stroke-width="2"/>
+  <polygon points="277,89 277,101 285,95" fill="#2e8a3d"/>
+  <text x="250" y="85" text-anchor="middle" font-size="11" font-weight="600" fill="#2e8a3d">enrich</text>
+
+  <!-- Family member before -->
+  <rect x="290" y="50" width="170" height="90" rx="8" fill="#fff3cd" stroke="#c9a825" stroke-width="1.5"/>
+  <text x="375" y="70" text-anchor="middle" font-weight="600" fill="#8a6d1b">calendar-google</text>
+  <text x="375" y="90" text-anchor="middle" font-size="11" fill="#8a6d1b">auth.type: oauth2</text>
+  <text x="375" y="104" text-anchor="middle" font-size="11" fill="#8a6d1b">auth.family: google</text>
+  <text x="375" y="118" text-anchor="middle" font-size="11" fill="#c9a825">(no oauth, no fields,</text>
+  <text x="375" y="130" text-anchor="middle" font-size="11" fill="#c9a825">no consent)</text>
+
+  <!-- Arrow down -->
+  <line x1="375" y1="140" x2="375" y2="160" stroke="#2e8a3d" stroke-width="2"/>
+  <polygon points="369,157 381,157 375,165" fill="#2e8a3d"/>
+
+  <!-- Family member after -->
+  <rect x="290" y="170" width="170" height="80" rx="8" fill="#d4f0da" stroke="#2e8a3d" stroke-width="1.5"/>
+  <text x="375" y="190" text-anchor="middle" font-weight="600" fill="#1e5c2a">calendar-google</text>
+  <text x="375" y="208" text-anchor="middle" font-size="11" fill="#3a7a4a">auth.consent: incremental ✓</text>
+  <text x="375" y="222" text-anchor="middle" font-size="11" fill="#3a7a4a">auth.oauth: {from google} ✓</text>
+  <text x="375" y="236" text-anchor="middle" font-size="11" fill="#3a7a4a">auth.fields: [from google] ✓</text>
+
+  <!-- Rule box -->
+  <rect x="500" y="170" width="160" height="80" rx="8" fill="#f8f9fa" stroke="#ddd"/>
+  <text x="580" y="192" text-anchor="middle" font-weight="600" font-size="12" fill="#555">Merge strategy</text>
+  <text x="580" y="212" text-anchor="middle" font-size="11" fill="#555">Connector-specific</text>
+  <text x="580" y="226" text-anchor="middle" font-size="11" fill="#555">fields take precedence</text>
+  <text x="580" y="240" text-anchor="middle" font-size="11" fill="#555">over provider data</text>
+
+  <line x1="460" y1="210" x2="500" y2="210" stroke="#888" stroke-dasharray="3,2"/>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <!-- Before -->
+  <text x="190" y="24" font-size="15" font-weight="600" text-anchor="middle" fill="#1a1a2e">Before: Two types, two loaders</text>
+
+  <rect x="20" y="40" width="150" height="50" rx="8" fill="#e8d5b7" stroke="#b8860b" stroke-width="1.5"/>
+  <text x="95" y="62" text-anchor="middle" font-weight="600" fill="#5c4a1e">ProviderManifest</text>
+  <text x="95" y="78" text-anchor="middle" font-size="11" fill="#7a6a3a">META-INF/providers/</text>
+
+  <rect x="210" y="40" width="150" height="50" rx="8" fill="#b7d5e8" stroke="#2e6b8a" stroke-width="1.5"/>
+  <text x="285" y="62" text-anchor="middle" font-weight="600" fill="#1e3d5c">ConnectorManifest</text>
+  <text x="285" y="78" text-anchor="middle" font-size="11" fill="#3a5a7a">connector-manifest.yaml</text>
+
+  <rect x="30" y="110" width="60" height="34" rx="6" fill="#f5e6cc" stroke="#b8860b"/>
+  <text x="60" y="132" text-anchor="middle" font-size="11" fill="#5c4a1e">google</text>
+
+  <rect x="100" y="110" width="60" height="34" rx="6" fill="#f5e6cc" stroke="#b8860b"/>
+  <text x="130" y="132" text-anchor="middle" font-size="11" fill="#5c4a1e">twilio</text>
+
+  <rect x="210" y="110" width="80" height="34" rx="6" fill="#cce0f0" stroke="#2e6b8a"/>
+  <text x="250" y="132" text-anchor="middle" font-size="11" fill="#1e3d5c">cal-google</text>
+
+  <rect x="300" y="110" width="80" height="34" rx="6" fill="#cce0f0" stroke="#2e6b8a"/>
+  <text x="340" y="132" text-anchor="middle" font-size="11" fill="#1e3d5c">signal</text>
+
+  <!-- auth.family arrow -->
+  <line x1="250" y1="120" x2="160" y2="120" stroke="#888" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="200" y="115" text-anchor="middle" font-size="10" fill="#888">auth.family</text>
+
+  <!-- enrichment -->
+  <rect x="60" y="165" width="260" height="28" rx="5" fill="#fff3cd" stroke="#c9a825" stroke-dasharray="3,2"/>
+  <text x="190" y="184" text-anchor="middle" font-size="11" fill="#8a6d1b">resolveFamilies() — partial enrichment</text>
+
+  <!-- After -->
+  <text x="570" y="24" font-size="15" font-weight="600" text-anchor="middle" fill="#1a1a2e">After: One type, one DAG</text>
+
+  <rect x="480" y="40" width="180" height="50" rx="8" fill="#b7e8c4" stroke="#2e8a3d" stroke-width="1.5"/>
+  <text x="570" y="62" text-anchor="middle" font-weight="600" fill="#1e5c2a">ConnectorManifest</text>
+  <text x="570" y="78" text-anchor="middle" font-size="11" fill="#3a7a4a">META-INF/connectors/ + per-module</text>
+
+  <rect x="480" y="110" width="60" height="34" rx="6" fill="#d4f0da" stroke="#2e8a3d"/>
+  <text x="510" y="132" text-anchor="middle" font-size="11" fill="#1e5c2a">google</text>
+
+  <rect x="560" y="110" width="80" height="34" rx="6" fill="#d4f0da" stroke="#2e8a3d"/>
+  <text x="600" y="132" text-anchor="middle" font-size="11" fill="#1e5c2a">cal-google</text>
+
+  <rect x="660" y="110" width="60" height="34" rx="6" fill="#d4f0da" stroke="#2e8a3d"/>
+  <text x="690" y="132" text-anchor="middle" font-size="11" fill="#1e5c2a">signal</text>
+
+  <!-- DAG edge -->
+  <line x1="600" y1="120" x2="542" y2="120" stroke="#2e8a3d" stroke-width="1.5"/>
+  <polygon points="545,116 545,124 538,120" fill="#2e8a3d"/>
+  <text x="568" y="115" text-anchor="middle" font-size="10" fill="#2e8a3d">DAG edge</text>
+
+  <!-- enrichment -->
+  <rect x="470" y="165" width="260" height="28" rx="5" fill="#c8f0d0" stroke="#2e8a3d"/>
+  <text x="600" y="184" text-anchor="middle" font-size="11" fill="#1e5c2a">resolveFamilies() — complete enrichment</text>
+
+  <!-- Deleted label -->
+  <text x="95" y="220" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="600">Deleted</text>
+  <line x1="30" y1="65" x2="170" y2="65" stroke="#c0392b" stroke-width="2" opacity="0.4"/>
+
+  <!-- Stats -->
+  <rect x="20" y="250" width="720" height="70" rx="8" fill="#f8f9fa" stroke="#ddd"/>
+  <text x="40" y="272" font-size="12" fill="#555">ProviderManifest.java</text>
+  <text x="40" y="290" font-size="12" fill="#c0392b">-661 lines</text>
+  <text x="210" y="272" font-size="12" fill="#555">ProviderManifestLoader.java</text>
+  <text x="210" y="290" font-size="12" fill="#c0392b">deleted</text>
+  <text x="420" y="272" font-size="12" fill="#555">5 provider YAMLs</text>
+  <text x="420" y="290" font-size="12" fill="#2e8a3d">migrated to connector format</text>
+  <text x="620" y="272" font-size="12" fill="#555">DependencyResolver</text>
+  <text x="620" y="290" font-size="12" fill="#2e8a3d">families param dropped</text>
+</svg>
