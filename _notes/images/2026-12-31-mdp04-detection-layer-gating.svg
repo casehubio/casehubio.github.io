@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280">
+  <style>
+    text { font-family: -apple-system, 'Segoe UI', sans-serif; fill: #1a1a2e; }
+    .title { font-size: 13px; font-weight: 600; }
+    .label { font-size: 11px; }
+    .small { font-size: 10px; fill: #555; }
+    .box { rx: 6; ry: 6; stroke-width: 1.5; }
+    .check { font-size: 14px; }
+  </style>
+
+  <!-- Header -->
+  <text x="340" y="25" text-anchor="middle" class="title">Channel Policy → enabledLayers → Detection</text>
+
+  <!-- Channel policy -->
+  <rect x="20" y="50" width="160" height="200" class="box" fill="#f5f5f5" stroke="#999"/>
+  <text x="100" y="72" text-anchor="middle" class="title">Channel Policy</text>
+  <text x="100" y="92" text-anchor="middle" class="small">extractionLayers=</text>
+
+  <rect x="35" y="105" width="130" height="30" class="box" fill="#fff3e0" stroke="#e65100"/>
+  <text x="100" y="124" text-anchor="middle" class="label">MCP_STRUCTURED</text>
+
+  <rect x="35" y="145" width="130" height="30" class="box" fill="#e8eaf6" stroke="#3f51b5"/>
+  <text x="100" y="164" text-anchor="middle" class="label">NLP_AUDIT</text>
+
+  <rect x="35" y="185" width="130" height="30" class="box" fill="#e0f2f1" stroke="#00897b"/>
+  <text x="100" y="204" text-anchor="middle" class="label">CORPUS_MATCH</text>
+
+  <!-- Gate -->
+  <rect x="230" y="50" width="130" height="200" class="box" fill="#fafafa" stroke="#bbb"/>
+  <text x="295" y="72" text-anchor="middle" class="title">enabledLayers</text>
+  <text x="295" y="88" text-anchor="middle" class="small">.contains()</text>
+
+  <!-- Check marks -->
+  <text x="260" y="127" class="check" fill="#4caf50">✓</text>
+  <text x="280" y="127" class="label">gated</text>
+
+  <text x="260" y="167" class="check" fill="#4caf50">✓</text>
+  <text x="280" y="167" class="label">gated</text>
+
+  <text x="260" y="207" class="check" fill="#4caf50">✓</text>
+  <text x="280" y="207" class="label">gated</text>
+
+  <!-- Detection layers -->
+  <rect x="410" y="95" width="250" height="40" class="box" fill="#fff3e0" stroke="#e65100"/>
+  <text x="535" y="120" text-anchor="middle" class="label">Structured declaration → advisory</text>
+
+  <rect x="410" y="145" width="250" height="40" class="box" fill="#e8eaf6" stroke="#3f51b5"/>
+  <text x="535" y="170" text-anchor="middle" class="label">IntentNormaliser → advisory</text>
+
+  <rect x="410" y="195" width="250" height="40" class="box" fill="#e0f2f1" stroke="#00897b"/>
+  <text x="535" y="220" text-anchor="middle" class="label">Corpus match → advisory</text>
+
+  <!-- Before label -->
+  <text x="535" y="260" text-anchor="middle" class="small">Before: NLP_AUDIT fired unconditionally. Now all three are gated.</text>
+</svg>

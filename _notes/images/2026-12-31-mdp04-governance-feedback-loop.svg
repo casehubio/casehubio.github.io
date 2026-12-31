@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340">
+  <style>
+    text { font-family: -apple-system, 'Segoe UI', sans-serif; fill: #1a1a2e; }
+    .title { font-size: 13px; font-weight: 600; }
+    .label { font-size: 11px; }
+    .small { font-size: 10px; fill: #555; }
+    .box { rx: 6; ry: 6; stroke-width: 1.5; }
+    .arrow { stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- Message -->
+  <rect x="20" y="130" width="120" height="50" class="box" fill="#e8f4f8" stroke="#4a90d9"/>
+  <text x="80" y="152" text-anchor="middle" class="title">Message</text>
+  <text x="80" y="166" text-anchor="middle" class="small">"assign task to bob"</text>
+
+  <!-- GovernanceActDetector -->
+  <rect x="180" y="40" width="180" height="240" class="box" fill="#f5f5f5" stroke="#999"/>
+  <text x="270" y="62" text-anchor="middle" class="title">GovernanceActDetector</text>
+
+  <!-- Corpus layer -->
+  <rect x="195" y="80" width="150" height="36" class="box" fill="#fff3e0" stroke="#e65100"/>
+  <text x="270" y="103" text-anchor="middle" class="label">Corpus Match</text>
+
+  <!-- Intent layer -->
+  <rect x="195" y="130" width="150" height="36" class="box" fill="#e8eaf6" stroke="#3f51b5"/>
+  <text x="270" y="153" text-anchor="middle" class="label">IntentNormaliser</text>
+
+  <!-- Structured layer -->
+  <rect x="195" y="180" width="150" height="36" class="box" fill="#e0f2f1" stroke="#00897b"/>
+  <text x="270" y="203" text-anchor="middle" class="label">Structured Decl</text>
+
+  <!-- Compare -->
+  <rect x="195" y="230" width="150" height="36" class="box" fill="#fce4ec" stroke="#c62828"/>
+  <text x="270" y="253" text-anchor="middle" class="label">Mismatch Check</text>
+
+  <!-- Feedback adapter -->
+  <rect x="410" y="100" width="140" height="50" class="box" fill="#fff9c4" stroke="#f9a825"/>
+  <text x="480" y="122" text-anchor="middle" class="title">Feedback</text>
+  <text x="480" y="136" text-anchor="middle" class="small">confirmAct()</text>
+
+  <!-- IntentFeedback -->
+  <rect x="410" y="190" width="140" height="50" class="box" fill="#e1f5fe" stroke="#0288d1"/>
+  <text x="480" y="212" text-anchor="middle" class="title">IntentFeedback</text>
+  <text x="480" y="226" text-anchor="middle" class="small">confirm(resolved, text)</text>
+
+  <!-- VariationCorpus -->
+  <rect x="600" y="190" width="100" height="50" class="box" fill="#f3e5f5" stroke="#7b1fa2"/>
+  <text x="650" y="212" text-anchor="middle" class="title">Variation</text>
+  <text x="650" y="226" text-anchor="middle" class="small">Corpus</text>
+
+  <!-- Back to IntentNormaliser -->
+  <path d="M 650 240 L 650 300 L 270 300 L 270 166" class="arrow" stroke="#7b1fa2" stroke-dasharray="5,3"/>
+  <text x="460" y="295" text-anchor="middle" class="small">next time: mechanical resolution</text>
+
+  <!-- Arrows -->
+  <path d="M 140 155 L 180 155" class="arrow" stroke="#555"/>
+  <path d="M 345 118 L 410 120" class="arrow" stroke="#f9a825"/>
+  <path d="M 480 150 L 480 190" class="arrow" stroke="#0288d1"/>
+  <path d="M 550 215 L 600 215" class="arrow" stroke="#7b1fa2"/>
+
+  <!-- Labels on arrows -->
+  <text x="372" y="108" text-anchor="middle" class="small">corpus hit,</text>
+  <text x="372" y="120" text-anchor="middle" class="small">intent missed</text>
+</svg>
