@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 284" font-family="Helvetica, Arial, sans-serif" font-size="14"><rect width="760" height="284" fill="#fff"/>
+<text x="20" y="28" text-anchor="start" fill="#222" font-size="14" font-weight="bold">202 faults in 32 games</text>
+<text x="330" y="61" text-anchor="end" fill="#222" font-size="13" font-weight="normal">A line to a patch, blocked by another patch</text>
+<rect x="340" y="46" width="353.6" height="20" fill="#b5482f"/>
+<text x="699.6" y="61" text-anchor="start" fill="#222" font-size="13" font-weight="normal">68</text>
+<text x="330" y="89" text-anchor="end" fill="#222" font-size="13" font-weight="normal">Which way round a patch</text>
+<rect x="340" y="74" width="197.6" height="20" fill="#4a6fa5"/>
+<text x="543.6" y="89" text-anchor="start" fill="#222" font-size="13" font-weight="normal">38</text>
+<text x="330" y="117" text-anchor="end" fill="#222" font-size="13" font-weight="normal">A corner point let go of too early at one patch</text>
+<rect x="340" y="102" width="176.8" height="20" fill="#4a6fa5"/>
+<text x="522.8" y="117" text-anchor="start" fill="#222" font-size="13" font-weight="normal">34</text>
+<text x="330" y="145" text-anchor="end" fill="#222" font-size="13" font-weight="normal">One step too long</text>
+<rect x="340" y="130" width="114.4" height="20" fill="#4a6fa5"/>
+<text x="460.4" y="145" text-anchor="start" fill="#222" font-size="13" font-weight="normal">22</text>
+<text x="330" y="173" text-anchor="end" fill="#222" font-size="13" font-weight="normal">Other steps of a walk</text>
+<rect x="340" y="158" width="98.8" height="20" fill="#4a6fa5"/>
+<text x="444.8" y="173" text-anchor="start" fill="#222" font-size="13" font-weight="normal">19</text>
+<text x="330" y="201" text-anchor="end" fill="#222" font-size="13" font-weight="normal">Stay or leave, order, who mines first</text>
+<rect x="340" y="186" width="83.2" height="20" fill="#e3b5a9"/>
+<text x="429.2" y="201" text-anchor="start" fill="#222" font-size="13" font-weight="normal">16</text>
+<text x="330" y="229" text-anchor="end" fill="#222" font-size="13" font-weight="normal">Follows from another worker's mistake</text>
+<rect x="340" y="214" width="10.4" height="20" fill="#e3b5a9"/>
+<text x="356.4" y="229" text-anchor="start" fill="#222" font-size="13" font-weight="normal">2</text>
+<text x="330" y="257" text-anchor="end" fill="#222" font-size="13" font-weight="normal">Too near to the start to tell, or seen once</text>
+<rect x="340" y="242" width="15.6" height="20" fill="#e3b5a9"/>
+<text x="361.6" y="257" text-anchor="start" fill="#222" font-size="13" font-weight="normal">3</text>
+</svg>

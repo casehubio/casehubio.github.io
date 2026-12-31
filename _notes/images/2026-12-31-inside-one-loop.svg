@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 328" font-family="Helvetica, Arial, sans-serif" font-size="14"><rect width="760" height="328" fill="#fff"/>
+<text x="20" y="28" text-anchor="start" fill="#222" font-size="14" font-weight="normal">One loop, three turns: worker 1 mines, worker 2 waits, worker 3 has just landed</text>
+<text x="20" y="64" text-anchor="start" fill="#222" font-size="14" font-weight="bold">What we did</text>
+<path d="M40 126 H730" stroke="#555" stroke-width="2"/>
+<rect x="60" y="104" width="170" height="44" rx="4" fill="#4a6fa5"/>
+<text x="145" y="123" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">worker 1</text>
+<text x="145" y="140" text-anchor="middle" fill="#fff" font-size="13" font-weight="normal">finishes</text>
+<rect x="300" y="104" width="170" height="44" rx="4" fill="#b5482f"/>
+<text x="385" y="123" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">worker 3</text>
+<text x="385" y="140" text-anchor="middle" fill="#fff" font-size="13" font-weight="normal">sees 2 mining</text>
+<rect x="540" y="104" width="170" height="44" rx="4" fill="#4a6fa5"/>
+<text x="625" y="123" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">worker 2</text>
+<text x="625" y="140" text-anchor="middle" fill="#fff" font-size="13" font-weight="normal">already mining</text>
+<path d="M145 104 C145 84 625 84 625 103" fill="none" stroke="#b5482f" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="385" y="84" text-anchor="middle" fill="#b5482f" font-size="13" font-weight="normal">worker 2 begins at worker 1's turn</text>
+<text x="20" y="196" text-anchor="start" fill="#222" font-size="14" font-weight="bold">What SC2 does</text>
+<path d="M40 258 H730" stroke="#555" stroke-width="2"/>
+<rect x="60" y="236" width="170" height="44" rx="4" fill="#4a6fa5"/>
+<text x="145" y="255" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">worker 1</text>
+<text x="145" y="272" text-anchor="middle" fill="#fff" font-size="13" font-weight="normal">finishes</text>
+<rect x="300" y="236" width="170" height="44" rx="4" fill="#4a6fa5"/>
+<text x="385" y="255" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">worker 3</text>
+<text x="385" y="272" text-anchor="middle" fill="#fff" font-size="13" font-weight="normal">sees 2 still waiting</text>
+<rect x="540" y="236" width="170" height="44" rx="4" fill="#4a6fa5"/>
+<text x="625" y="255" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">worker 2</text>
+<text x="625" y="272" text-anchor="middle" fill="#fff" font-size="13" font-weight="normal">begins at its own turn</text>
+<text x="20" y="312" text-anchor="start" fill="#555" font-size="13" font-weight="normal">Worker 3 decides on what it sees whether to stay or to walk on. SC2 against us: 16 of 16.</text>
+</svg>

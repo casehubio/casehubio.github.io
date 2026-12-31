@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Helvetica, Arial, sans-serif" font-size="14"><rect width="760" height="290" fill="#fff"/>
+<text x="20" y="28" font-weight="bold" fill="#222">Judged one at a time, a mistake has no consequences</text>
+<text x="20" y="62" fill="#222">so far: every walk starts from SC2's own position</text>
+<g fill="#4a6fa5"><rect x="20" y="75" width="80" height="34"/><rect x="112" y="75" width="80" height="34"/><rect x="204" y="75" width="80" height="34"/><rect x="388" y="75" width="80" height="34"/><rect x="480" y="75" width="80" height="34"/><rect x="572" y="75" width="80" height="34"/><rect x="664" y="75" width="80" height="34"/></g>
+<rect x="296" y="75" width="80" height="34" fill="#b5482f"/>
+<text x="336" y="97" text-anchor="middle" fill="#fff">wrong</text>
+<text x="20" y="132" font-size="13" fill="#555">one fault counts as one</text>
+<text x="20" y="180" fill="#222">next: only the first loop comes from SC2</text>
+<rect x="20" y="193" width="276" height="34" fill="#4a6fa5"/><text x="158" y="215" text-anchor="middle" fill="#fff">exact</text>
+<rect x="296" y="193" width="448" height="34" fill="#e3b5a9"/><text x="520" y="215" text-anchor="middle" fill="#222">a different game from here on</text>
+<path d="M296 185V240" stroke="#b5482f" stroke-width="3"/>
+<text x="296" y="260" text-anchor="middle" font-size="13" fill="#b5482f">the first difference: this is the number to hold</text>
+</svg>

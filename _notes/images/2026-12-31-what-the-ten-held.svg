@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Helvetica, Arial, sans-serif" font-size="14"><rect width="760" height="270" fill="#fff"/>
+<text x="20" y="28" font-weight="bold" fill="#222">"This line is not on main" can mean four things</text>
+<rect x="20" y="105" width="150" height="60" fill="#e8ebf0" stroke="#4a6fa5"/><text x="95" y="131" text-anchor="middle" fill="#222">a line only the</text><text x="95" y="150" text-anchor="middle" fill="#222">branch has</text>
+<path d="M170 135H210M210 70V220M210 70H240M210 120H240M210 170H240M210 220H240" stroke="#8a93a0" stroke-width="1.5" fill="none"/>
+<rect x="240" y="50" width="250" height="40" fill="#4a6fa5"/><text x="365" y="75" text-anchor="middle" fill="#fff">main has it in a later form</text><text x="510" y="75" fill="#222">name the commit that has it</text>
+<rect x="240" y="100" width="250" height="40" fill="#4a6fa5"/><text x="365" y="125" text-anchor="middle" fill="#fff">it was lost</text><text x="510" y="125" fill="#222">land it</text>
+<rect x="240" y="150" width="250" height="40" fill="#b5482f"/><text x="365" y="175" text-anchor="middle" fill="#fff">it was lost, and is wrong by now</text><text x="510" y="175" fill="#222">land what it was after</text>
+<rect x="240" y="200" width="250" height="40" fill="#8a93a0"/><text x="365" y="225" text-anchor="middle" fill="#fff">it can't be judged from here</text><text x="510" y="225" fill="#222">open issue, no stamp yet</text>
+</svg>
