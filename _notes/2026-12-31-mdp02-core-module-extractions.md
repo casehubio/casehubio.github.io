@@ -12,7 +12,7 @@ tags: [architecture, modularity, cdi, extraction]
 
 CaseHub has always been a Quarkus-first platform. Every module assumed CDI was in the room — `@ApplicationScoped` on the implementation class, `@Inject` on the constructor, Quarkus on the classpath. That works until someone wants just the PDF renderer in a GitHub Action, or just the signing logic in a serverless function, or just the guardrails around a bare langchain4j call.
 
-The platform-wide audit to enable three consumption patterns — Full CaseHub, framework integration, standalone library — started chipping away at that assumption today. Three modules got the treatment: PDF generation, EU DSS document signing, and AI guardrails.
+The platform-wide audit to enable three consumption patterns — Full CaseHub, framework integration, standalone library — started chipping away at that assumption today. Four modules got the treatment: PDF generation, EU DSS document signing, AI guardrails, and playbook execution.
 
 ## The Pattern
 
@@ -26,7 +26,7 @@ The result: `new OpenHtmlToPdfGenerator()` works. No container. No classpath sca
 
 ## What Moved
 
-![Three new core modules and their dependencies](images/core-modules-deps.svg)
+![Three of the four new core modules and their dependencies](images/core-modules-deps.svg)
 
 **platform-pdf-core** was the simplest — one source file, six font resources, three tests. The only CDI tie was `@ApplicationScoped` on the class itself. Strip the annotation, move the file, done. The CDI wrapper is four lines of `PdfBeans`.
 
@@ -35,6 +35,10 @@ The result: `new OpenHtmlToPdfGenerator()` works. No container. No classpath sca
 Two things stayed in the CDI module: `DssSigningConfig` itself (SmallRye `@ConfigMapping` is inherently framework-bound) and `CertificateExpiryScheduler` (Quarkus `@Scheduled` for periodic certificate checks).
 
 **guardrail-core** had an interesting conversion. `MaxTokenInputGuardrail` used `@ConfigProperty` for field injection — a package-private `int maxTokens` field that CDI populated. The core version takes `maxTokens` as a constructor parameter. `GuardrailBeans` in the CDI wrapper reads the config property and passes it to the constructor. The other three files — `InputGuardrailChatModel`, `OutputGuardrailChatModel`, `JsonSchemaOutputGuardrail` — were already CDI-free or needed only the `@ApplicationScoped` annotation removed.
+
+**playbook-runner-core** was a different shape. The other three extractions stripped CDI annotations from existing classes and moved them. The playbook runner's core logic — `PlaybookRunnerCore` — was already CDI-free, living in `yaml-step-runtime`. The problem was at the wrapper level: both `PlaybookBeans` (Quarkus) and `PlaybookAutoConfiguration` (Spring) duplicated the same runner-creation logic — resolve the resource root, construct `PlaybookRunnerCore` with the right dependencies, delegate `run()` and `validate()`. The extraction created a new `PlaybookService` class that consolidates that shared logic, and both wrappers now delegate to it. The module depends on `yaml-test-core`, `coordination-core`, and `playbook-compiler` — heavier than the other three, but that reflects the playbook system's deeper dependency graph.
+
+![Playbook runner dual-wrapper consolidation](images/playbook-runner-core-split.svg)
 
 ## The Dual-Constructor Trick
 
@@ -55,10 +59,10 @@ DssDocumentSigningService(SignatureTokenProvider tokenProvider,
 
 The CDI constructor was just a config-unwrapping adapter. The plain constructor did the real work. The extraction keeps only the second one — the CDI wrapper's `@Produces` method now does what the `@Inject` constructor used to.
 
-This isn't always so clean. If a class's CDI constructor does real work beyond config resolution — event registration, lifecycle hooks, service discovery — the split requires more thought. These three modules were straightforward because their CDI involvement was shallow: annotations and config binding, not deep container integration.
+This isn't always so clean. If a class's CDI constructor does real work beyond config resolution — event registration, lifecycle hooks, service discovery — the split requires more thought. These three modules were straightforward because their CDI involvement was shallow: annotations and config binding, not deep container integration. The playbook runner was a different case entirely — the CDI involvement was shallow too, but the extraction created something new rather than just moving existing code.
 
 ## What This Opens Up
 
-The immediate motivation is devtown's Declarative Review Intelligence work, which packages reflex dispatch as a standalone GitHub Action. But the broader value is making CaseHub's document processing and AI safety capabilities available outside the Quarkus container. PDF generation, document signing with eIDAS compliance, input/output guardrails on langchain4j models — these are capabilities that any Java application could use, not just CaseHub deployments.
+The immediate motivation is devtown's Declarative Review Intelligence work, which packages reflex dispatch as a standalone GitHub Action. But the broader value is making CaseHub's document processing and AI safety capabilities available outside the Quarkus container. PDF generation, document signing with eIDAS compliance, input/output guardrails on langchain4j models, playbook execution without a container — these are capabilities that any Java application could use, not just CaseHub deployments.
 
-The platform audit has more modules to go, but the pattern is now well-worn enough that each extraction is mechanical: identify CDI ties, determine what's config-binding vs deep integration, split, wire the `Beans` class, verify tests pass in the core module without a container.
+The platform audit has more modules to go, but the pattern is now well-worn enough that each extraction is mechanical: identify CDI ties, determine what's config-binding vs deep integration, split, wire the `Beans` class, verify tests pass in the core module without a container. The playbook runner showed the pattern adapts to cases where the core logic already exists elsewhere — the extraction creates the missing convenience layer rather than moving code.
