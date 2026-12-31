@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Schema-as-Committed-Contract</text>
+
+  <!-- Platform box -->
+  <rect x="20" y="50" width="320" height="240" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="180" y="72" text-anchor="middle" font-weight="600" fill="#475569" font-size="12">PLATFORM (Java)</text>
+
+  <!-- Java records -->
+  <rect x="40" y="90" width="130" height="40" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="105" y="115" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="500">Java Records</text>
+
+  <!-- victools arrow -->
+  <line x1="170" y1="110" x2="210" y2="110" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="190" y="100" text-anchor="middle" fill="#64748b" font-size="10">victools</text>
+
+  <!-- JSON Schema (platform) -->
+  <rect x="215" y="90" width="110" height="40" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="270" y="108" text-anchor="middle" fill="#92400e" font-size="11" font-weight="500">JSON Schema</text>
+  <text x="270" y="122" text-anchor="middle" fill="#92400e" font-size="10">(committed)</text>
+
+  <!-- Test validates -->
+  <rect x="80" y="160" width="200" height="36" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="180" y="183" text-anchor="middle" fill="#166534" font-size="11">mvn test validates freshness</text>
+
+  <line x1="270" y1="130" x2="220" y2="160" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Pages box -->
+  <rect x="380" y="50" width="320" height="240" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="540" y="72" text-anchor="middle" font-weight="600" fill="#475569" font-size="12">PAGES (TypeScript)</text>
+
+  <!-- Zod schemas -->
+  <rect x="400" y="90" width="120" height="40" rx="6" fill="#ede9fe" stroke="#a78bfa"/>
+  <text x="460" y="115" text-anchor="middle" fill="#5b21b6" font-size="12" font-weight="500">Zod Schemas</text>
+
+  <!-- toJSONSchema arrow -->
+  <line x1="520" y1="110" x2="560" y2="110" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="540" y="100" text-anchor="middle" fill="#64748b" font-size="9">toJSONSchema()</text>
+
+  <!-- JSON Schema (Zod) -->
+  <rect x="565" y="90" width="110" height="40" rx="6" fill="#fce7f3" stroke="#f9a8d4"/>
+  <text x="620" y="108" text-anchor="middle" fill="#9d174d" font-size="11" font-weight="500">JSON Schema</text>
+  <text x="620" y="122" text-anchor="middle" fill="#9d174d" font-size="10">(generated)</text>
+
+  <!-- JSON Schema (pages copy) -->
+  <rect x="460" y="170" width="110" height="40" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="515" y="188" text-anchor="middle" fill="#92400e" font-size="11" font-weight="500">JSON Schema</text>
+  <text x="515" y="202" text-anchor="middle" fill="#92400e" font-size="10">(committed copy)</text>
+
+  <!-- Copy arrow from platform to pages -->
+  <line x1="325" y1="115" x2="375" y2="185" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-blue)"/>
+  <text x="338" y="155" fill="#2563eb" font-size="10" font-weight="500">manual copy</text>
+
+  <!-- Normalize box -->
+  <rect x="430" y="230" width="200" height="40" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="530" y="248" text-anchor="middle" fill="#166534" font-size="11" font-weight="500">normalize + deep-equal</text>
+  <text x="530" y="262" text-anchor="middle" fill="#166534" font-size="10">yarn test catches drift</text>
+
+  <!-- Arrows to normalize -->
+  <line x1="515" y1="210" x2="510" y2="230" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="620" y1="130" x2="570" y2="230" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- z.infer arrow -->
+  <line x1="460" y1="130" x2="460" y2="155" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="440" y="148" text-anchor="end" fill="#64748b" font-size="10">z.infer&lt;&gt;</text>
+
+  <!-- TS types -->
+  <rect x="410" y="155" width="40" height="20" rx="4" fill="#ede9fe" stroke="#a78bfa" stroke-width="0.5"/>
+  <text x="430" y="169" text-anchor="middle" fill="#5b21b6" font-size="9">types</text>
+</svg>

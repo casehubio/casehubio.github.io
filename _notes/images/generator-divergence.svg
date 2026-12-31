@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+  <defs>
+    <marker id="a" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="340" y="20" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#1e293b">Same Type, Different Schema</text>
+  <text x="340" y="36" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">nullable PluginIdentity field</text>
+
+  <!-- victools output -->
+  <rect x="10" y="55" width="310" height="195" rx="6" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="165" y="74" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e40af">victools 5.0.0</text>
+
+  <text x="30" y="96" fill="#475569">"supersededBy": {</text>
+  <text x="30" y="112" fill="#475569">  "anyOf": [</text>
+  <text x="30" y="128" fill="#dc2626">    { "type": "null" },</text>
+  <text x="30" y="144" fill="#dc2626">    { "$ref": "#/$defs/PluginIdentity" }</text>
+  <text x="30" y="160" fill="#475569">  ]</text>
+  <text x="30" y="176" fill="#475569">}</text>
+  <text x="30" y="200" fill="#64748b" font-family="system-ui, sans-serif" font-size="10">no required, no additionalProperties</text>
+  <text x="30" y="214" fill="#64748b" font-family="system-ui, sans-serif" font-size="10">uses $ref for shared types</text>
+  <text x="30" y="228" fill="#64748b" font-family="system-ui, sans-serif" font-size="10">anyOf for nullable complex types</text>
+
+  <!-- Zod output -->
+  <rect x="360" y="55" width="310" height="195" rx="6" fill="#f8fafc" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="515" y="74" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#5b21b6">Zod 4 toJSONSchema()</text>
+
+  <text x="380" y="96" fill="#475569">"supersededBy": {</text>
+  <text x="380" y="112" fill="#475569">  "anyOf": [</text>
+  <text x="380" y="128" fill="#dc2626">    { "type": "object",</text>
+  <text x="380" y="144" fill="#dc2626">      "properties": { ... },</text>
+  <text x="380" y="160" fill="#dc2626">      "required": [...],</text>
+  <text x="380" y="176" fill="#dc2626">      "additionalProperties": false },</text>
+  <text x="380" y="192" fill="#dc2626">    { "type": "null" }</text>
+  <text x="380" y="208" fill="#475569">  ]</text>
+  <text x="380" y="224" fill="#475569">}</text>
+  <text x="380" y="242" fill="#64748b" font-family="system-ui, sans-serif" font-size="10">adds required, additionalProperties</text>
+
+  <!-- != -->
+  <text x="340" y="145" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" fill="#dc2626">≠</text>
+</svg>
