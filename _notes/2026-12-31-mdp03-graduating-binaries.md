@@ -90,4 +90,4 @@ versionless dependency in `engine-api`.
 Both changes land on stacked branches. The version optimistic locking
 is complete and independently landable. The risk scoring stacks on top.
 Neither touches the other's code — they share a philosophical shape but
-not a dependency.
+not a dependency. 

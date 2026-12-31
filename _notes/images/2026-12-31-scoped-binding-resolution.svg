@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320">
+  <style>
+    text { font-family: 'Inter', system-ui, sans-serif; font-size: 13px; fill: #1a1a2e; }
+    .title { font-size: 14px; font-weight: 600; }
+    .label { font-size: 11px; fill: #555; }
+    .code { font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+    .box { rx: 6; ry: 6; stroke-width: 1.5; }
+    .arrow { stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    .dim { opacity: 0.4; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#666"/>
+    </marker>
+  </defs>
+
+  <!-- Before -->
+  <text x="170" y="24" class="title" text-anchor="middle">Before — global resolution</text>
+  <rect x="30" y="40" width="280" height="60" class="box" fill="#fef3c7" stroke="#d97706"/>
+  <text x="170" y="62" class="code" text-anchor="middle">findBindingsByCapability("sub-a")</text>
+  <text x="170" y="80" class="label" text-anchor="middle">returns all bindings in case definition</text>
+
+  <rect x="30" y="120" width="130" height="45" class="box" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="95" y="140" class="code" text-anchor="middle">other-sub-a</text>
+  <text x="95" y="155" class="label" text-anchor="middle">← picked (first)</text>
+
+  <rect x="180" y="120" width="130" height="45" class="box dim" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="245" y="140" class="code dim" text-anchor="middle">scoped-sub-a</text>
+  <text x="245" y="155" class="label dim" text-anchor="middle">in compound scope</text>
+
+  <path d="M170,100 L95,120" class="arrow" stroke="#dc2626"/>
+  <path d="M170,100 L245,120" class="arrow dim" stroke="#999"/>
+
+  <!-- After -->
+  <text x="510" y="24" class="title" text-anchor="middle">After — compound-scoped</text>
+  <rect x="370" y="40" width="280" height="60" class="box" fill="#fef3c7" stroke="#d97706"/>
+  <text x="510" y="62" class="code" text-anchor="middle">findBindingsByCapability("sub-a")</text>
+  <text x="510" y="80" class="label" text-anchor="middle">filter by compound's scopedBindings</text>
+
+  <rect x="370" y="120" width="130" height="45" class="box dim" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="435" y="140" class="code dim" text-anchor="middle">other-sub-a</text>
+  <text x="435" y="155" class="label dim" text-anchor="middle">not in scope</text>
+
+  <rect x="520" y="120" width="130" height="45" class="box" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="585" y="140" class="code" text-anchor="middle">scoped-sub-a</text>
+  <text x="585" y="155" class="label" text-anchor="middle">← picked (in scope)</text>
+
+  <path d="M510,100 L435,120" class="arrow dim" stroke="#999"/>
+  <path d="M510,100 L585,120" class="arrow" stroke="#16a34a"/>
+
+  <!-- Compound context -->
+  <rect x="370" y="185" width="280" height="120" class="box" fill="#f0f9ff" stroke="#0284c7" stroke-dasharray="4"/>
+  <text x="510" y="205" class="title" text-anchor="middle">Parent compound scope</text>
+  <text x="510" y="230" class="code" text-anchor="middle">scopedBindings: {</text>
+  <text x="510" y="248" class="code" text-anchor="middle">  "analyse",</text>
+  <text x="510" y="266" class="code" text-anchor="middle">  "scoped-sub-a",</text>
+  <text x="510" y="284" class="code" text-anchor="middle">  "scoped-sub-b" }</text>
+</svg>
