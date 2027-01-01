@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- Input -->
+  <rect x="230" y="10" width="140" height="36" rx="4" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+  <text x="300" y="33" text-anchor="middle" fill="#1a56db">byte[] audio</text>
+
+  <line x1="300" y1="46" x2="300" y2="70" stroke="#555" marker-end="url(#arr)"/>
+
+  <!-- Detect -->
+  <rect x="210" y="75" width="180" height="36" rx="4" fill="#fff3e0" stroke="#f9a825" stroke-width="1.5"/>
+  <text x="300" y="98" text-anchor="middle" fill="#e65100">AudioFormat.detect(header)</text>
+
+  <!-- Branch: WAV -->
+  <line x1="240" y1="111" x2="120" y2="150" stroke="#555" marker-end="url(#arr)"/>
+  <text x="155" y="128" font-size="11" fill="#888">RIFF+WAVE</text>
+
+  <rect x="30" y="155" width="180" height="36" rx="4" fill="#e6f4ea" stroke="#34a853" stroke-width="1.5"/>
+  <text x="120" y="178" text-anchor="middle" fill="#137333">Pure Java WAV parser</text>
+
+  <!-- Branch: MP3/OGG/M4A -->
+  <line x1="360" y1="111" x2="480" y2="150" stroke="#555" marker-end="url(#arr)"/>
+  <text x="445" y="128" font-size="11" fill="#888">MP3/OGG/M4A</text>
+
+  <rect x="390" y="155" width="180" height="36" rx="4" fill="#fce8e6" stroke="#ea4335" stroke-width="1.5"/>
+  <text x="480" y="178" text-anchor="middle" fill="#c5221f">JavaCPP FFmpeg decode</text>
+
+  <!-- Branch: UNKNOWN -->
+  <line x1="300" y1="111" x2="300" y2="150" stroke="#555" marker-end="url(#arr)"/>
+  <text x="300" y="138" text-anchor="middle" font-size="11" fill="#888">UNKNOWN</text>
+
+  <rect x="225" y="155" width="150" height="36" rx="4" fill="#f3e8fd" stroke="#9334e6" stroke-width="1.5"/>
+  <text x="300" y="178" text-anchor="middle" fill="#7627bb">Try formatHint fallback</text>
+
+  <!-- Converge -->
+  <line x1="120" y1="191" x2="250" y2="230" stroke="#555" marker-end="url(#arr)"/>
+  <line x1="480" y1="191" x2="350" y2="230" stroke="#555" marker-end="url(#arr)"/>
+
+  <rect x="220" y="235" width="160" height="36" rx="4" fill="#e6f4ea" stroke="#34a853" stroke-width="1.5"/>
+  <text x="300" y="258" text-anchor="middle" fill="#137333">AudioData(float[], rate, ch)</text>
+</svg>
