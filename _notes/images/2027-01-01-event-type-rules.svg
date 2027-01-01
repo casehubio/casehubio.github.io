@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" font-family="system-ui, -apple-system, sans-serif">
+  <style>
+    .header { font-size: 12px; font-weight: 700; fill: #1a1a2e; }
+    .cell { font-size: 11px; fill: #374151; }
+    .type-obs { fill: #dbeafe; }
+    .type-mood { fill: #fce7f3; }
+    .type-ref { fill: #e0e7ff; }
+    .rule { font-size: 10px; fill: #6b7280; font-style: italic; }
+  </style>
+
+  <text x="310" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a2e">Event-Type Classification Rules</text>
+  <text x="310" y="42" text-anchor="middle" font-size="11" fill="#6b7280">Deterministic — no LLM calls. The block type tells you the event type.</text>
+
+  <!-- Table header -->
+  <rect x="20" y="58" width="220" height="28" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+  <rect x="240" y="58" width="120" height="28" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+  <rect x="360" y="58" width="120" height="28" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+  <rect x="480" y="58" width="120" height="28" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+  <text x="130" y="77" text-anchor="middle" class="header">Memory Source</text>
+  <text x="300" y="77" text-anchor="middle" class="header">Event Type</text>
+  <text x="420" y="77" text-anchor="middle" class="header">Domain</text>
+  <text x="540" y="77" text-anchor="middle" class="header">Rationale</text>
+
+  <!-- Row 1: compileEvent -->
+  <rect x="20" y="86" width="220" height="28" class="type-obs" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="240" y="86" width="120" height="28" class="type-obs" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="360" y="86" width="120" height="28" class="type-obs" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="480" y="86" width="120" height="28" class="type-obs" stroke="#d1d5db" stroke-width="0.5"/>
+  <text x="30" y="105" class="cell">compileEvent (participant)</text>
+  <text x="300" y="105" text-anchor="middle" class="cell" font-weight="600">observation</text>
+  <text x="420" y="105" text-anchor="middle" class="cell">EXPERIENCE</text>
+  <text x="490" y="105" class="cell">Event knowledge</text>
+
+  <!-- Row 2: compilePeriod -->
+  <rect x="20" y="114" width="220" height="28" class="type-obs" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="240" y="114" width="120" height="28" class="type-obs" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="360" y="114" width="120" height="28" class="type-obs" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="480" y="114" width="120" height="28" class="type-obs" stroke="#d1d5db" stroke-width="0.5"/>
+  <text x="30" y="133" class="cell">compilePeriod / periodMems</text>
+  <text x="300" y="133" text-anchor="middle" class="cell" font-weight="600">observation</text>
+  <text x="420" y="133" text-anchor="middle" class="cell">EXPERIENCE</text>
+  <text x="490" y="133" class="cell">Period description</text>
+
+  <!-- Row 3: psych felt -->
+  <rect x="20" y="142" width="220" height="28" class="type-mood" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="240" y="142" width="120" height="28" class="type-mood" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="360" y="142" width="120" height="28" class="type-mood" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="480" y="142" width="120" height="28" class="type-mood" stroke="#d1d5db" stroke-width="0.5"/>
+  <text x="30" y="161" class="cell">psych felt</text>
+  <text x="300" y="161" text-anchor="middle" class="cell" font-weight="600">mood-snapshot</text>
+  <text x="420" y="161" text-anchor="middle" class="cell">MOOD</text>
+  <text x="490" y="161" class="cell">Emotional state</text>
+
+  <!-- Row 4: psych patterns/mechanisms/triggers -->
+  <rect x="20" y="170" width="220" height="28" class="type-ref" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="240" y="170" width="120" height="28" class="type-ref" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="360" y="170" width="120" height="28" class="type-ref" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="480" y="170" width="120" height="28" class="type-ref" stroke="#d1d5db" stroke-width="0.5"/>
+  <text x="30" y="189" class="cell">psych patterns / mechs / triggers</text>
+  <text x="300" y="189" text-anchor="middle" class="cell" font-weight="600">reflection</text>
+  <text x="420" y="189" text-anchor="middle" class="cell">REFLECTION</text>
+  <text x="490" y="189" class="cell">Autobio reasoning</text>
+
+  <!-- Row 5: psych behavioral -->
+  <rect x="20" y="198" width="220" height="28" class="type-obs" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="240" y="198" width="120" height="28" class="type-obs" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="360" y="198" width="120" height="28" class="type-obs" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="480" y="198" width="120" height="28" class="type-obs" stroke="#d1d5db" stroke-width="0.5"/>
+  <text x="30" y="217" class="cell">psych behavioral</text>
+  <text x="300" y="217" text-anchor="middle" class="cell" font-weight="600">observation</text>
+  <text x="420" y="217" text-anchor="middle" class="cell">EXPERIENCE</text>
+  <text x="490" y="217" class="cell">Observable action</text>
+
+  <!-- Row 6: compileCognitive -->
+  <rect x="20" y="226" width="220" height="28" class="type-ref" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="240" y="226" width="120" height="28" class="type-ref" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="360" y="226" width="120" height="28" class="type-ref" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="480" y="226" width="120" height="28" class="type-ref" stroke="#d1d5db" stroke-width="0.5"/>
+  <text x="30" y="245" class="cell">compileCognitive</text>
+  <text x="300" y="245" text-anchor="middle" class="cell" font-weight="600">reflection</text>
+  <text x="420" y="245" text-anchor="middle" class="cell">REFLECTION</text>
+  <text x="490" y="245" class="cell">Characteristic adapt.</text>
+
+  <!-- Row 7: compileTheme -->
+  <rect x="20" y="254" width="220" height="28" class="type-ref" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="240" y="254" width="120" height="28" class="type-ref" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="360" y="254" width="120" height="28" class="type-ref" stroke="#d1d5db" stroke-width="0.5"/>
+  <rect x="480" y="254" width="120" height="28" class="type-ref" stroke="#d1d5db" stroke-width="0.5"/>
+  <text x="30" y="273" class="cell">compileTheme</text>
+  <text x="300" y="273" text-anchor="middle" class="cell" font-weight="600">reflection</text>
+  <text x="420" y="273" text-anchor="middle" class="cell">REFLECTION</text>
+  <text x="490" y="273" class="cell">Narrative theme</text>
+
+  <text x="310" y="296" text-anchor="middle" class="rule">Three event types. Seven source paths. Zero ambiguity.</text>
+</svg>

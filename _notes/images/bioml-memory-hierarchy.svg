@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#666"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="340" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="#333">Three Kinds of Biographical Content</text>
+
+  <!-- Happenings column -->
+  <rect x="20" y="45" width="200" height="280" rx="10" fill="#e8f0fe" stroke="#4285f4" stroke-width="2"/>
+  <text x="120" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1a56db">Happenings</text>
+  <text x="120" y="88" text-anchor="middle" font-size="10" fill="#555">Conway Level 3</text>
+
+  <rect x="35" y="100" width="170" height="35" rx="5" fill="white" stroke="#4285f4" stroke-width="1"/>
+  <text x="120" y="117" text-anchor="middle" font-size="11" fill="#333">@period (1832-1835)</text>
+  <text x="120" y="130" text-anchor="middle" font-size="9" fill="#888">period = dateRange</text>
+
+  <rect x="50" y="145" width="155" height="35" rx="5" fill="white" stroke="#4285f4" stroke-width="1"/>
+  <text x="127" y="162" text-anchor="middle" font-size="11" fill="#333">@event when: 1832-02</text>
+  <text x="127" y="175" text-anchor="middle" font-size="9" fill="#888">period = when ↓ inherits</text>
+
+  <rect x="65" y="190" width="140" height="35" rx="5" fill="white" stroke="#4285f4" stroke-width="1"/>
+  <text x="135" y="207" text-anchor="middle" font-size="11" fill="#333">psych felt/pattern</text>
+  <text x="135" y="220" text-anchor="middle" font-size="9" fill="#888">period = inherited ↓</text>
+
+  <text x="120" y="250" text-anchor="middle" font-size="10" font-weight="600" fill="#1a56db">event-type:</text>
+  <text x="120" y="265" text-anchor="middle" font-size="10" fill="#555">observation, mood-snapshot,</text>
+  <text x="120" y="278" text-anchor="middle" font-size="10" fill="#555">reflection</text>
+  <text x="120" y="298" text-anchor="middle" font-size="10" font-weight="600" fill="#1a56db">Has period ✓</text>
+
+  <!-- Stances column -->
+  <rect x="240" y="45" width="200" height="280" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <text x="340" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#9d174d">Stances</text>
+  <text x="340" y="88" text-anchor="middle" font-size="10" fill="#555">McAdams Level 2</text>
+
+  <rect x="255" y="105" width="170" height="30" rx="5" fill="white" stroke="#db2777" stroke-width="1"/>
+  <text x="340" y="124" text-anchor="middle" font-size="11" fill="#333">@goal</text>
+
+  <rect x="255" y="145" width="170" height="30" rx="5" fill="white" stroke="#db2777" stroke-width="1"/>
+  <text x="340" y="164" text-anchor="middle" font-size="11" fill="#333">@belief</text>
+
+  <rect x="255" y="185" width="170" height="30" rx="5" fill="white" stroke="#db2777" stroke-width="1"/>
+  <text x="340" y="204" text-anchor="middle" font-size="11" fill="#333">@fear / @reflection</text>
+
+  <rect x="255" y="225" width="170" height="30" rx="5" fill="white" stroke="#db2777" stroke-width="1"/>
+  <text x="340" y="244" text-anchor="middle" font-size="11" fill="#333">@cognitive kind: imago</text>
+
+  <text x="340" y="278" text-anchor="middle" font-size="10" font-weight="600" fill="#9d174d">event-type: reflection</text>
+  <text x="340" y="298" text-anchor="middle" font-size="10" font-weight="600" fill="#9d174d">No period ✗</text>
+  <text x="340" y="313" text-anchor="middle" font-size="9" fill="#888">(temporal scope, not moment)</text>
+
+  <!-- Themes column -->
+  <rect x="460" y="45" width="200" height="280" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="560" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">Themes</text>
+  <text x="560" y="88" text-anchor="middle" font-size="10" fill="#555">McAdams Level 3 (cross-cutting)</text>
+
+  <rect x="475" y="115" width="170" height="40" rx="5" fill="white" stroke="#16a34a" stroke-width="1"/>
+  <text x="560" y="135" text-anchor="middle" font-size="11" fill="#333">@theme</text>
+  <text x="560" y="150" text-anchor="middle" font-size="9" fill="#888">manifests across events</text>
+
+  <text x="560" y="195" text-anchor="middle" font-size="10" fill="#555">agency/communion</text>
+  <text x="560" y="210" text-anchor="middle" font-size="10" fill="#555">(future — consolidation)</text>
+
+  <text x="560" y="240" text-anchor="middle" font-size="10" fill="#555">narrative-arc</text>
+  <text x="560" y="255" text-anchor="middle" font-size="10" fill="#555">(future — on periods)</text>
+
+  <text x="560" y="285" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">event-type: reflection</text>
+  <text x="560" y="305" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">No period ✗</text>
+</svg>
