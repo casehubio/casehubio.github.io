@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#666"/></marker>
+  </defs>
+
+  <!-- PluginManifest box -->
+  <rect x="20" y="20" width="640" height="300" rx="8" fill="#f8f9fa" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="40" y="46" font-weight="600" font-size="15" fill="#1a1a1a">PluginManifest</text>
+
+  <!-- Core fields -->
+  <rect x="40" y="60" width="180" height="100" rx="6" fill="#e0e7ff" stroke="#818cf8" stroke-width="1"/>
+  <text x="50" y="80" font-weight="600" fill="#283593">identity</text>
+  <text x="50" y="98" fill="#555" font-size="11">name, version</text>
+  <text x="50" y="114" font-weight="600" fill="#283593">discoverability</text>
+  <text x="50" y="132" fill="#555" font-size="11">description, tags</text>
+  <text x="50" y="148" fill="#555" font-size="11">intentPatterns</text>
+
+  <rect x="240" y="60" width="180" height="100" rx="6" fill="#e0e7ff" stroke="#818cf8" stroke-width="1"/>
+  <text x="250" y="80" font-weight="600" fill="#283593">capabilities</text>
+  <text x="250" y="98" fill="#555" font-size="11">provides, requires</text>
+  <text x="250" y="114" font-weight="600" fill="#283593">content</text>
+  <text x="250" y="132" fill="#555" font-size="11">mode, format, location</text>
+  <text x="250" y="148" font-weight="600" fill="#283593">lifecycle</text>
+
+  <!-- Extensions field -->
+  <rect x="440" y="60" width="200" height="100" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="450" y="80" font-weight="700" fill="#166534" font-size="14">extensions</text>
+  <text x="450" y="98" fill="#166534" font-size="11">Record&lt;string, Record&gt;</text>
+  <text x="450" y="118" fill="#555" font-size="11">open-world</text>
+  <text x="450" y="134" fill="#555" font-size="11">namespaced</text>
+  <text x="450" y="150" fill="#555" font-size="11">schema-validated</text>
+
+  <!-- Extension instances -->
+  <rect x="40" y="180" width="280" height="120" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1" stroke-dasharray="4"/>
+  <text x="50" y="200" font-weight="600" fill="#166534">extensions.playbook</text>
+  <text x="50" y="220" fill="#555" font-size="11">displayName, category, triggerType</text>
+  <text x="50" y="238" fill="#555" font-size="11">hero { title, subtitle, icon }</text>
+  <text x="50" y="256" fill="#555" font-size="11">estimated</text>
+  <text x="50" y="276" fill="#999" font-size="10" font-style="italic">→ getPlaybookExtension(m): typed | null</text>
+
+  <rect x="340" y="180" width="300" height="120" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1" stroke-dasharray="4"/>
+  <text x="350" y="200" font-weight="600" fill="#166534">extensions.tutorial</text>
+  <text x="350" y="220" fill="#555" font-size="11">difficulty (beginner|intermediate|advanced)</text>
+  <text x="350" y="238" fill="#555" font-size="11">area, contentType (slides|hands-on|yaml-editor)</text>
+  <text x="350" y="276" fill="#999" font-size="10" font-style="italic">→ getTutorialExtension(m): typed | null</text>
+
+  <!-- Arrows from extensions to instances -->
+  <line x1="540" y1="160" x2="180" y2="180" stroke="#16a34a" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="540" y1="160" x2="490" y2="180" stroke="#16a34a" stroke-width="1" marker-end="url(#arr)"/>
+</svg>
