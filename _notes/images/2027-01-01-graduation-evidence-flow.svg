@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-auto">
+      <path d="M 0 0 L 10 3.5 L 0 7 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-auto">
+      <path d="M 0 0 L 10 3.5 L 0 7 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-auto">
+      <path d="M 0 0 L 10 3.5 L 0 7 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">Graduation Evidence: Before and After</text>
+
+  <!-- BEFORE column -->
+  <text x="180" y="55" text-anchor="middle" font-size="14" font-weight="600" fill="#dc2626">Before (#1523)</text>
+
+  <rect x="60" y="70" width="240" height="40" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="180" y="95" text-anchor="middle" fill="#991b1b">Memory (no subject attr)</text>
+
+  <line x1="180" y1="110" x2="180" y2="140" stroke="#dc2626" marker-end="url(#arrow-red)"/>
+
+  <rect x="60" y="145" width="240" height="40" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="180" y="170" text-anchor="middle" fill="#991b1b">PendingKey = null</text>
+
+  <line x1="180" y1="185" x2="180" y2="215" stroke="#dc2626" marker-end="url(#arrow-red)"/>
+
+  <rect x="60" y="220" width="240" height="40" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="180" y="245" text-anchor="middle" fill="#991b1b">corroboration = MAX_VALUE</text>
+
+  <line x1="180" y1="260" x2="180" y2="290" stroke="#dc2626" marker-end="url(#arrow-red)"/>
+
+  <rect x="60" y="295" width="240" height="40" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="180" y="320" text-anchor="middle" fill="#991b1b">Gate bypassed → own confidence</text>
+
+  <line x1="180" y1="335" x2="180" y2="365" stroke="#dc2626" marker-end="url(#arrow-red)"/>
+
+  <rect x="60" y="370" width="240" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="180" y="393" text-anchor="middle" font-weight="600" fill="#991b1b">All 142 pass (0.5–0.98)</text>
+
+  <!-- AFTER column -->
+  <text x="540" y="55" text-anchor="middle" font-size="14" font-weight="600" fill="#16a34a">After (#1523)</text>
+
+  <rect x="420" y="70" width="240" height="40" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="540" y="95" text-anchor="middle" fill="#166534">Memory (subject + related-entities)</text>
+
+  <line x1="540" y1="110" x2="540" y2="140" stroke="#16a34a" marker-end="url(#arrow-green)"/>
+
+  <rect x="420" y="145" width="240" height="40" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="540" y="170" text-anchor="middle" fill="#166534">Related entities in graph?</text>
+
+  <!-- Branch YES -->
+  <line x1="480" y1="185" x2="480" y2="215" stroke="#16a34a" marker-end="url(#arrow-green)"/>
+  <text x="465" y="208" text-anchor="end" font-size="11" fill="#16a34a" font-weight="600">yes</text>
+
+  <rect x="390" y="220" width="180" height="40" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="480" y="245" text-anchor="middle" fill="#166534">Evidence from graph</text>
+
+  <line x1="480" y1="260" x2="480" y2="365" stroke="#16a34a" marker-end="url(#arrow-green)"/>
+
+  <!-- Branch NO -->
+  <line x1="600" y1="185" x2="600" y2="215" stroke="#64748b" marker-end="url(#arrow)"/>
+  <text x="615" y="208" font-size="11" fill="#64748b" font-weight="600">no</text>
+
+  <rect x="570" y="220" width="120" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="630" y="240" text-anchor="middle" fill="#475569" font-size="12">Corroboration</text>
+  <text x="630" y="255" text-anchor="middle" fill="#475569" font-size="12">gate (≥2)</text>
+
+  <line x1="630" y1="260" x2="630" y2="365" stroke="#64748b" marker-end="url(#arrow)"/>
+
+  <rect x="420" y="370" width="240" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="540" y="393" text-anchor="middle" font-weight="600" fill="#166534">Structurally grounded subset</text>
+</svg>
