@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="a5" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#555"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#333">Playbook: Connector Calls, Not Raw Tools</text>
+
+  <!-- Wrong way -->
+  <text x="380" y="55" text-anchor="middle" font-size="12" fill="#e53935" font-weight="bold">What I reached for (wrong)</text>
+
+  <rect x="30" y="65" width="100" height="35" rx="5" fill="#ffebee" stroke="#e53935"/>
+  <text x="80" y="87" text-anchor="middle" fill="#c62828" font-size="11">curl / WebFetch</text>
+
+  <line x1="130" y1="82" x2="155" y2="82" stroke="#bbb" marker-end="url(#a5)"/>
+
+  <rect x="155" y="65" width="80" height="35" rx="5" fill="#ffebee" stroke="#e53935"/>
+  <text x="195" y="87" text-anchor="middle" fill="#c62828" font-size="11">ffmpeg</text>
+
+  <line x1="235" y1="82" x2="260" y2="82" stroke="#bbb" marker-end="url(#a5)"/>
+
+  <rect x="260" y="65" width="100" height="35" rx="5" fill="#ffebee" stroke="#e53935"/>
+  <text x="310" y="87" text-anchor="middle" fill="#c62828" font-size="11">whisper-cli</text>
+
+  <line x1="360" y1="82" x2="385" y2="82" stroke="#bbb" marker-end="url(#a5)"/>
+
+  <rect x="385" y="65" width="80" height="35" rx="5" fill="#ffebee" stroke="#e53935"/>
+  <text x="425" y="87" text-anchor="middle" fill="#c62828" font-size="11">???</text>
+
+  <line x1="465" y1="82" x2="490" y2="82" stroke="#bbb" marker-end="url(#a5)"/>
+
+  <rect x="490" y="65" width="110" height="35" rx="5" fill="#ffebee" stroke="#e53935"/>
+  <text x="545" y="87" text-anchor="middle" fill="#c62828" font-size="11">manual paste</text>
+
+  <!-- Right way -->
+  <text x="380" y="135" text-anchor="middle" font-size="12" fill="#2e7d32" font-weight="bold">What it should be (connectors)</text>
+
+  <rect x="30" y="150" width="120" height="40" rx="5" fill="#e8f5e9" stroke="#4caf50" stroke-width="1.5"/>
+  <text x="90" y="167" text-anchor="middle" fill="#2e7d32" font-size="11" font-weight="bold">WebPlatform</text>
+  <text x="90" y="181" text-anchor="middle" fill="#555" font-size="10">.fetch() .discover()</text>
+
+  <line x1="150" y1="170" x2="175" y2="170" stroke="#555" marker-end="url(#a5)"/>
+
+  <rect x="175" y="150" width="120" height="40" rx="5" fill="#e8f5e9" stroke="#4caf50" stroke-width="1.5"/>
+  <text x="235" y="167" text-anchor="middle" fill="#2e7d32" font-size="11" font-weight="bold">WebPlatform</text>
+  <text x="235" y="181" text-anchor="middle" fill="#555" font-size="10">.downloadAudio()</text>
+
+  <line x1="295" y1="170" x2="320" y2="170" stroke="#555" marker-end="url(#a5)"/>
+
+  <rect x="320" y="150" width="120" height="40" rx="5" fill="#e8f5e9" stroke="#4caf50" stroke-width="1.5"/>
+  <text x="380" y="167" text-anchor="middle" fill="#2e7d32" font-size="11" font-weight="bold">VoicePlatform</text>
+  <text x="380" y="181" text-anchor="middle" fill="#555" font-size="10">.transcribe(timestamps)</text>
+
+  <line x1="440" y1="170" x2="465" y2="170" stroke="#555" marker-end="url(#a5)"/>
+
+  <rect x="465" y="150" width="120" height="40" rx="5" fill="#e8f5e9" stroke="#4caf50" stroke-width="1.5"/>
+  <text x="525" y="167" text-anchor="middle" fill="#2e7d32" font-size="11" font-weight="bold">VoicePlatform</text>
+  <text x="525" y="181" text-anchor="middle" fill="#555" font-size="10">.diarize() .merge()</text>
+
+  <line x1="585" y1="170" x2="610" y2="170" stroke="#555" marker-end="url(#a5)"/>
+
+  <rect x="610" y="150" width="120" height="40" rx="5" fill="#e8f5e9" stroke="#4caf50" stroke-width="1.5"/>
+  <text x="670" y="167" text-anchor="middle" fill="#2e7d32" font-size="11" font-weight="bold">WebPlatform</text>
+  <text x="670" y="181" text-anchor="middle" fill="#555" font-size="10">.enrichPage()</text>
+
+  <!-- Bottom label -->
+  <rect x="230" y="210" width="300" height="35" rx="6" fill="#fff3e0" stroke="#ff9800" stroke-width="1.5"/>
+  <text x="380" y="232" text-anchor="middle" fill="#e65100" font-size="12" font-weight="bold">Playbook YAML orchestrates connector calls</text>
+</svg>

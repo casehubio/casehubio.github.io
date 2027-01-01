@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <rect width="700" height="300" fill="white"/>
+
+  <!-- Tier labels -->
+  <text x="30" y="30" font-weight="700" fill="#1e293b" font-size="14">Simple Path</text>
+  <text x="30" y="48" fill="#64748b" font-size="11">Single speaker, no diarization</text>
+
+  <text x="30" y="180" font-weight="700" fill="#1e293b" font-size="14">Config Path</text>
+  <text x="30" y="198" fill="#64748b" font-size="11">Multi-speaker, attributed output</text>
+
+  <!-- Simple path -->
+  <rect x="30" y="62" width="130" height="44" rx="5" fill="white" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="95" y="80" text-anchor="middle" fill="#1e293b" font-size="11">SpeechToText</text>
+  <text x="95" y="96" text-anchor="middle" fill="#64748b" font-size="10">.transcribe(path, opts)</text>
+
+  <line x1="160" y1="84" x2="220" y2="84" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowG)"/>
+
+  <rect x="220" y="62" width="150" height="44" rx="5" fill="#f0f4ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="295" y="80" text-anchor="middle" font-weight="600" fill="#2563eb" font-size="11">TranscriptionResult</text>
+  <text x="295" y="96" text-anchor="middle" fill="#64748b" font-size="10">text + segments</text>
+
+  <!-- Divider -->
+  <line x1="20" y1="140" x2="680" y2="140" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="6,4"/>
+
+  <!-- Config path -->
+  <!-- Config object -->
+  <rect x="30" y="212" width="140" height="70" rx="5" fill="white" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="100" y="232" text-anchor="middle" font-weight="600" fill="#2563eb" font-size="11">VoiceTranscription</text>
+  <text x="100" y="248" text-anchor="middle" font-weight="600" fill="#2563eb" font-size="11">Config</text>
+  <text x="100" y="268" text-anchor="middle" fill="#64748b" font-size="10">language, model,</text>
+  <text x="100" y="280" text-anchor="middle" fill="#64748b" font-size="10">diarization { }</text>
+
+  <line x1="170" y1="247" x2="220" y2="247" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrowB)"/>
+
+  <!-- Service -->
+  <rect x="220" y="218" width="160" height="56" rx="5" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="300" y="240" text-anchor="middle" font-weight="600" fill="#2563eb" font-size="11">VoiceTranscription</text>
+  <text x="300" y="258" text-anchor="middle" font-weight="600" fill="#2563eb" font-size="11">Service</text>
+
+  <!-- Service internals -->
+  <line x1="380" y1="235" x2="420" y2="235" stroke="#94a3b8" stroke-width="1" marker-end="url(#arrowG)"/>
+  <line x1="380" y1="255" x2="420" y2="255" stroke="#94a3b8" stroke-width="1" marker-end="url(#arrowG)"/>
+
+  <rect x="420" y="215" width="80" height="28" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="460" y="234" text-anchor="middle" fill="#92400e" font-size="10">STT</text>
+
+  <rect x="420" y="248" width="80" height="28" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="460" y="267" text-anchor="middle" fill="#065f46" font-size="10">Diarize</text>
+
+  <!-- Optional label -->
+  <text x="510" y="267" fill="#64748b" font-size="9" font-style="italic">optional</text>
+
+  <!-- Merge -->
+  <line x1="500" y1="229" x2="540" y2="247" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="500" y1="262" x2="540" y2="247" stroke="#94a3b8" stroke-width="1"/>
+
+  <rect x="540" y="230" width="50" height="32" rx="3" fill="#2563eb"/>
+  <text x="565" y="251" text-anchor="middle" fill="white" font-size="9" font-weight="600">Merge</text>
+
+  <line x1="590" y1="247" x2="620" y2="247" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrowB)"/>
+
+  <!-- Output -->
+  <rect x="620" y="225" width="60" height="44" rx="5" fill="#f0f4ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="650" y="244" text-anchor="middle" font-weight="600" fill="#2563eb" font-size="9">Attributed</text>
+  <text x="650" y="258" text-anchor="middle" font-weight="600" fill="#2563eb" font-size="9">Transcript</text>
+
+  <defs>
+    <marker id="arrowG" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="none" stroke="#94a3b8" stroke-width="1"/>
+    </marker>
+    <marker id="arrowB" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="none" stroke="#2563eb" stroke-width="1"/>
+    </marker>
+  </defs>
+</svg>

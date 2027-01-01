@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <rect width="720" height="380" fill="white"/>
+
+  <!-- Title labels -->
+  <text x="20" y="30" font-weight="600" fill="#1e293b" font-size="13">Transcription Segments</text>
+  <text x="20" y="160" font-weight="600" fill="#1e293b" font-size="13">Diarized Segments</text>
+
+  <!-- Time axis -->
+  <line x1="60" y1="290" x2="680" y2="290" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="60" y="308" text-anchor="middle" fill="#94a3b8" font-size="10">0s</text>
+  <text x="215" y="308" text-anchor="middle" fill="#94a3b8" font-size="10">2s</text>
+  <text x="370" y="308" text-anchor="middle" fill="#94a3b8" font-size="10">4s</text>
+  <text x="525" y="308" text-anchor="middle" fill="#94a3b8" font-size="10">6s</text>
+  <text x="680" y="308" text-anchor="middle" fill="#94a3b8" font-size="10">8s</text>
+
+  <!-- Transcription segments (top) -->
+  <!-- Seg 1: 0-2s "Hello there" -->
+  <rect x="60" y="50" width="155" height="36" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="138" y="73" text-anchor="middle" fill="#1e293b" font-size="11">"Hello there"</text>
+
+  <!-- Seg 2: 2.5-4s "how are" -->
+  <rect x="254" y="50" width="116" height="36" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="312" y="73" text-anchor="middle" fill="#1e293b" font-size="11">"how are"</text>
+
+  <!-- Seg 3: 4.5-6s "you doing" -->
+  <rect x="409" y="50" width="116" height="36" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="467" y="73" text-anchor="middle" fill="#1e293b" font-size="11">"you doing"</text>
+
+  <!-- Seg 4: 6.5-8s "I'm great" -->
+  <rect x="565" y="50" width="116" height="36" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="623" y="73" text-anchor="middle" fill="#1e293b" font-size="11">"I'm great"</text>
+
+  <!-- Diarized segments (bottom) -->
+  <!-- Alice: 0-5s -->
+  <rect x="60" y="175" width="387" height="36" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="254" y="198" text-anchor="middle" font-weight="600" fill="#92400e" font-size="11">Alice</text>
+
+  <!-- Bob: 5-8s -->
+  <rect x="447" y="175" width="233" height="36" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.2"/>
+  <text x="564" y="198" text-anchor="middle" font-weight="600" fill="#065f46" font-size="11">Bob</text>
+
+  <!-- Overlap arrows -->
+  <line x1="138" y1="86" x2="138" y2="175" stroke="#d97706" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="312" y1="86" x2="312" y2="175" stroke="#d97706" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="467" y1="86" x2="420" y2="175" stroke="#d97706" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="623" y1="86" x2="564" y2="175" stroke="#059669" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Result: consolidated -->
+  <text x="20" y="340" font-weight="600" fill="#1e293b" font-size="13">Result</text>
+  <rect x="60" y="326" width="350" height="32" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="235" y="347" text-anchor="middle" fill="#92400e" font-size="11" font-weight="600">Alice: </text>
+  <text x="318" y="347" text-anchor="middle" fill="#1e293b" font-size="11">"Hello there how are you doing"</text>
+
+  <rect x="430" y="326" width="200" height="32" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.2"/>
+  <text x="480" y="347" text-anchor="middle" fill="#065f46" font-size="11" font-weight="600">Bob: </text>
+  <text x="545" y="347" text-anchor="middle" fill="#1e293b" font-size="11">"I'm great"</text>
+
+  <!-- Consolidation bracket -->
+  <text x="30" y="107" fill="#64748b" font-size="10" font-style="italic">same speaker →</text>
+  <text x="30" y="120" fill="#64748b" font-size="10" font-style="italic">consolidated</text>
+  <path d="M 60,100 Q 50,100 50,86 L 50,56 Q 50,46 55,46" fill="none" stroke="#94a3b8" stroke-width="1"/>
+  <path d="M 525,100 Q 535,100 535,86 L 535,56 Q 535,46 530,46" fill="none" stroke="#94a3b8" stroke-width="1"/>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <rect width="720" height="340" fill="white"/>
+
+  <!-- Audio input -->
+  <rect x="20" y="140" width="100" height="50" rx="6" fill="#f0f4ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="70" y="170" text-anchor="middle" font-weight="600" fill="#1e293b">Audio File</text>
+
+  <!-- Fork arrows -->
+  <line x1="120" y1="155" x2="170" y2="80" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="120" y1="175" x2="170" y2="250" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- STT path -->
+  <rect x="170" y="50" width="150" height="56" rx="6" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="245" y="72" text-anchor="middle" font-weight="600" fill="#2563eb">SpeechToText</text>
+  <text x="245" y="92" text-anchor="middle" fill="#64748b" font-size="11">whisper.cpp / sherpa-onnx</text>
+
+  <!-- Diarization path -->
+  <rect x="170" y="224" width="150" height="56" rx="6" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="245" y="246" text-anchor="middle" font-weight="600" fill="#2563eb">Diarization</text>
+  <text x="245" y="266" text-anchor="middle" fill="#64748b" font-size="11">pyannote + CAM++</text>
+
+  <!-- STT result -->
+  <line x1="320" y1="78" x2="380" y2="78" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="380" y="42" width="150" height="70" rx="6" fill="#f0f4ff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="455" y="64" text-anchor="middle" font-weight="600" fill="#1e293b" font-size="12">TranscriptionResult</text>
+  <text x="455" y="82" text-anchor="middle" fill="#64748b" font-size="11">text, language</text>
+  <text x="455" y="100" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="600">segments[ ]</text>
+
+  <!-- Diarization result -->
+  <line x1="320" y1="252" x2="380" y2="252" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="380" y="222" width="150" height="60" rx="6" fill="#f0f4ff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="455" y="246" text-anchor="middle" font-weight="600" fill="#1e293b" font-size="12">DiarizedSegment[ ]</text>
+  <text x="455" y="266" text-anchor="middle" fill="#64748b" font-size="11">speaker, startMs, endMs</text>
+
+  <!-- Merge arrows -->
+  <line x1="530" y1="90" x2="570" y2="150" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="530" y1="245" x2="570" y2="185" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Merge box -->
+  <rect x="570" y="140" width="130" height="56" rx="6" fill="#2563eb" stroke="none"/>
+  <text x="635" y="163" text-anchor="middle" font-weight="600" fill="white" font-size="12">Timestamp</text>
+  <text x="635" y="181" text-anchor="middle" font-weight="600" fill="white" font-size="12">Overlap Merge</text>
+
+  <!-- Output -->
+  <line x1="635" y1="196" x2="635" y2="260" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <rect x="560" y="264" width="150" height="56" rx="6" fill="#f0f4ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="635" y="286" text-anchor="middle" font-weight="600" fill="#1e293b" font-size="12">AttributedTranscript</text>
+  <text x="635" y="306" text-anchor="middle" fill="#64748b" font-size="11">speaker + text + time</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+    </marker>
+  </defs>
+</svg>
