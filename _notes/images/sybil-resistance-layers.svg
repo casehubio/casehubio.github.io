@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" font-family="Inter, system-ui, sans-serif">
+  <style>
+    text { fill: #1a1a2e; font-size: 12px; }
+    .title { font-size: 15px; font-weight: 600; }
+    .layer-label { font-size: 13px; font-weight: 600; }
+    .desc { font-size: 11px; fill: #4a4a6a; }
+    .status { font-size: 11px; font-weight: 600; }
+    .done { fill: #2d8a4e; }
+    .new { fill: #c45a2c; }
+  </style>
+
+  <text x="350" y="28" text-anchor="middle" class="title">Five Sybil Resistance Layers</text>
+
+  <!-- Layer 5: EigenTrust -->
+  <rect x="40" y="50" width="620" height="55" rx="6" fill="#e8f4f8" stroke="#5ba4cf" stroke-width="1.5"/>
+  <text x="60" y="72" class="layer-label">Network Topology (EigenTrust)</text>
+  <text x="60" y="88" class="desc">Sybil clusters form weakly-connected subgraphs — isolated by iterative trust propagation</text>
+  <text x="600" y="80" text-anchor="end" class="status done">EXISTING</text>
+
+  <!-- Layer 4: Vouch Staking -->
+  <rect x="40" y="115" width="620" height="55" rx="6" fill="#e8f4f8" stroke="#5ba4cf" stroke-width="1.5"/>
+  <text x="60" y="137" class="layer-label">Trust Staking on Vouch</text>
+  <text x="60" y="153" class="desc">T3+ required to vouch. Voucher penalised if vouchee misbehaves. VouchPolicy enforces.</text>
+  <text x="600" y="145" text-anchor="end" class="status done">EXISTING</text>
+
+  <!-- Layer 3: Capability Scoping -->
+  <rect x="40" y="180" width="620" height="55" rx="6" fill="#e8f4f8" stroke="#5ba4cf" stroke-width="1.5"/>
+  <text x="60" y="202" class="layer-label">Capability Scoping</text>
+  <text x="60" y="218" class="desc">Trust earned for code-review doesn't transfer to gpu-inference. Per-capability BetaReputation.</text>
+  <text x="600" y="210" text-anchor="end" class="status done">EXISTING</text>
+
+  <!-- Layer 2: Diversity Weighting — NEW -->
+  <rect x="40" y="245" width="620" height="55" rx="6" fill="#fff3e8" stroke="#d4883a" stroke-width="2"/>
+  <text x="60" y="267" class="layer-label">Requester Diversity Weighting</text>
+  <text x="60" y="283" class="desc">Trust weight scaled by unique/total counterparty ratio. Single-counterparty farming → zero weight.</text>
+  <text x="600" y="275" text-anchor="end" class="status new">NEW</text>
+
+  <!-- Layer 1: Time Cost — NEW -->
+  <rect x="40" y="310" width="620" height="55" rx="6" fill="#fff3e8" stroke="#d4883a" stroke-width="2"/>
+  <text x="60" y="332" class="layer-label">Time Cost (Diminishing Returns)</text>
+  <text x="60" y="348" class="desc">Max 3 trust-earning events per day. Beyond the cap → zero trust weight. Can't brute-force trust.</text>
+  <text x="600" y="340" text-anchor="end" class="status new">NEW</text>
+
+  <!-- Bracket -->
+  <line x1="670" y1="245" x2="680" y2="245" stroke="#d4883a" stroke-width="1.5"/>
+  <line x1="680" y1="245" x2="680" y2="365" stroke="#d4883a" stroke-width="1.5"/>
+  <line x1="670" y1="365" x2="680" y2="365" stroke="#d4883a" stroke-width="1.5"/>
+  <text x="690" y="308" class="desc" transform="rotate(90, 690, 308)">This session</text>
+</svg>

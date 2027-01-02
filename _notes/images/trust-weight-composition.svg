@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="Inter, system-ui, sans-serif">
+  <style>
+    text { fill: #1a1a2e; font-size: 13px; }
+    .title { font-size: 15px; font-weight: 600; }
+    .label { font-size: 12px; fill: #4a4a6a; }
+    .small { font-size: 11px; fill: #6a6a8a; }
+    .box { rx: 6; ry: 6; stroke-width: 1.5; }
+    .arrow { stroke: #4a4a6a; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#4a4a6a"/>
+    </marker>
+  </defs>
+
+  <text x="360" y="28" text-anchor="middle" class="title">Trust Weight Composition</text>
+
+  <!-- Event -->
+  <rect x="20" y="60" width="130" height="50" class="box" fill="#e8f4f8" stroke="#5ba4cf"/>
+  <text x="85" y="82" text-anchor="middle" font-weight="600">FULFILLED</text>
+  <text x="85" y="97" text-anchor="middle" class="small">commitmentId|outcome|counterpartyDid</text>
+
+  <!-- Base Weight -->
+  <path d="M 150 85 L 195 85" class="arrow"/>
+  <rect x="200" y="60" width="110" height="50" class="box" fill="#f0f0ff" stroke="#7878b8"/>
+  <text x="255" y="82" text-anchor="middle" font-weight="500">Base Weight</text>
+  <text x="255" y="97" text-anchor="middle" class="small">1.0 or 0.5</text>
+
+  <!-- Multiply -->
+  <path d="M 310 85 L 345 85" class="arrow"/>
+  <circle cx="360" cy="85" r="14" fill="#fff" stroke="#4a4a6a" stroke-width="1.5"/>
+  <text x="360" y="90" text-anchor="middle" font-size="16" font-weight="700">×</text>
+
+  <!-- Diversity Factor -->
+  <rect x="200" y="150" width="150" height="70" class="box" fill="#f0fff0" stroke="#5bb85b"/>
+  <text x="275" y="172" text-anchor="middle" font-weight="500">Diversity Factor</text>
+  <text x="275" y="189" text-anchor="middle" class="small">min(1.0, unique /</text>
+  <text x="275" y="204" text-anchor="middle" class="small">(total × threshold))</text>
+  <path d="M 350 150 L 360 99" class="arrow"/>
+
+  <!-- Rate Factor -->
+  <rect x="200" y="240" width="150" height="50" class="box" fill="#fff8e0" stroke="#d4a843"/>
+  <text x="275" y="262" text-anchor="middle" font-weight="500">Rate Factor</text>
+  <text x="275" y="277" text-anchor="middle" class="small">1.0 if ≤ cap, else 0.0</text>
+  <path d="M 350 240 L 360 99" class="arrow"/>
+
+  <!-- Multiply 2 -->
+  <path d="M 374 85 L 415 85" class="arrow"/>
+  <circle cx="430" cy="85" r="14" fill="#fff" stroke="#4a4a6a" stroke-width="1.5"/>
+  <text x="430" y="90" text-anchor="middle" font-size="16" font-weight="700">×</text>
+
+  <!-- Effective Weight -->
+  <path d="M 444 85 L 490 85" class="arrow"/>
+  <rect x="495" y="55" width="200" height="60" class="box" fill="#fef0f0" stroke="#d45b5b"/>
+  <text x="595" y="78" text-anchor="middle" font-weight="600">Effective Weight</text>
+  <text x="595" y="95" text-anchor="middle" class="small">→ BetaReputation.recordPositive(w)</text>
+
+  <!-- Labels -->
+  <text x="85" y="140" text-anchor="middle" class="label">Event payload</text>
+  <text x="595" y="140" text-anchor="middle" class="label">Applied to trust dimensions</text>
+</svg>
