@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#222">SimulatedNetwork Architecture</text>
+
+  <!-- SimulatedNetwork box -->
+  <rect x="20" y="45" width="680" height="360" rx="8" fill="#f8f9fa" stroke="#ccc" stroke-width="1.5"/>
+  <text x="40" y="70" font-size="14" font-weight="bold" fill="#333">SimulatedNetwork</text>
+  <text x="40" y="88" font-size="11" fill="#777">In-memory message bus · Controllable delivery · Partition simulation</text>
+
+  <!-- Peer A -->
+  <rect x="50" y="110" width="180" height="150" rx="6" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+  <text x="140" y="133" text-anchor="middle" font-weight="bold" fill="#1a73e8">QhorusPeer A</text>
+  <rect x="70" y="145" width="140" height="28" rx="4" fill="#fff" stroke="#4285f4"/>
+  <text x="140" y="164" text-anchor="middle" font-size="11" fill="#333">SimulatedTransport</text>
+  <rect x="70" y="180" width="140" height="28" rx="4" fill="#fff" stroke="#4285f4"/>
+  <text x="140" y="199" text-anchor="middle" font-size="11" fill="#333">SimulatedDiscovery</text>
+  <rect x="70" y="215" width="140" height="35" rx="4" fill="#fff" stroke="#4285f4"/>
+  <text x="140" y="231" text-anchor="middle" font-size="11" fill="#333">EventLog (ch)</text>
+  <text x="140" y="244" text-anchor="middle" font-size="10" fill="#777">hash chain · sigs</text>
+
+  <!-- Peer B -->
+  <rect x="270" y="110" width="180" height="150" rx="6" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+  <text x="360" y="133" text-anchor="middle" font-weight="bold" fill="#1a73e8">QhorusPeer B</text>
+  <rect x="290" y="145" width="140" height="28" rx="4" fill="#fff" stroke="#4285f4"/>
+  <text x="360" y="164" text-anchor="middle" font-size="11" fill="#333">SimulatedTransport</text>
+  <rect x="290" y="180" width="140" height="28" rx="4" fill="#fff" stroke="#4285f4"/>
+  <text x="360" y="199" text-anchor="middle" font-size="11" fill="#333">SimulatedDiscovery</text>
+  <rect x="290" y="215" width="140" height="35" rx="4" fill="#fff" stroke="#4285f4"/>
+  <text x="360" y="231" text-anchor="middle" font-size="11" fill="#333">EventLog (ch)</text>
+  <text x="360" y="244" text-anchor="middle" font-size="10" fill="#777">hash chain · sigs</text>
+
+  <!-- Peer C -->
+  <rect x="490" y="110" width="180" height="150" rx="6" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+  <text x="580" y="133" text-anchor="middle" font-weight="bold" fill="#1a73e8">QhorusPeer C</text>
+  <rect x="510" y="145" width="140" height="28" rx="4" fill="#fff" stroke="#4285f4"/>
+  <text x="580" y="164" text-anchor="middle" font-size="11" fill="#333">SimulatedTransport</text>
+  <rect x="510" y="180" width="140" height="28" rx="4" fill="#fff" stroke="#4285f4"/>
+  <text x="580" y="199" text-anchor="middle" font-size="11" fill="#333">SimulatedDiscovery</text>
+  <rect x="510" y="215" width="140" height="35" rx="4" fill="#fff" stroke="#4285f4"/>
+  <text x="580" y="231" text-anchor="middle" font-size="11" fill="#333">EventLog (ch)</text>
+  <text x="580" y="244" text-anchor="middle" font-size="10" fill="#777">hash chain · sigs</text>
+
+  <!-- Message Bus -->
+  <rect x="80" y="290" width="560" height="40" rx="6" fill="#fce8e6" stroke="#d93025" stroke-width="1.5"/>
+  <text x="360" y="315" text-anchor="middle" font-weight="bold" fill="#c5221f">Message Bus (outbox → deliver)</text>
+
+  <!-- Arrows from transports to bus -->
+  <line x1="140" y1="173" x2="140" y2="290" stroke="#555" stroke-width="1" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+  <line x1="360" y1="173" x2="360" y2="290" stroke="#555" stroke-width="1" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+  <line x1="580" y1="173" x2="580" y2="290" stroke="#555" stroke-width="1" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+
+  <!-- Control methods -->
+  <rect x="80" y="348" width="120" height="30" rx="4" fill="#e6f4ea" stroke="#34a853"/>
+  <text x="140" y="368" text-anchor="middle" font-size="11" fill="#137333">deliverAll()</text>
+
+  <rect x="220" y="348" width="120" height="30" rx="4" fill="#fef7e0" stroke="#f9ab00"/>
+  <text x="280" y="368" text-anchor="middle" font-size="11" fill="#e37400">partition()</text>
+
+  <rect x="360" y="348" width="100" height="30" rx="4" fill="#fef7e0" stroke="#f9ab00"/>
+  <text x="410" y="368" text-anchor="middle" font-size="11" fill="#e37400">heal()</text>
+
+  <rect x="480" y="348" width="160" height="30" rx="4" fill="#e8eaf6" stroke="#5c6bc0"/>
+  <text x="560" y="368" text-anchor="middle" font-size="11" fill="#3949ab">runAntiEntropy()</text>
+</svg>

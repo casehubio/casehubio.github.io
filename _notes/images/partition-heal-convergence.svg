@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#555"/>
+    </marker>
+  </defs>
+
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Partition → Heal → Anti-Entropy → Converge</text>
+
+  <!-- Timeline -->
+  <line x1="60" y1="60" x2="660" y2="60" stroke="#ccc" stroke-width="2"/>
+
+  <!-- Phase labels -->
+  <text x="150" y="52" text-anchor="middle" font-size="11" fill="#777">Connected</text>
+  <text x="330" y="52" text-anchor="middle" font-size="11" fill="#d93025">Partitioned</text>
+  <text x="520" y="52" text-anchor="middle" font-size="11" fill="#34a853">Healed</text>
+
+  <!-- Phase dividers -->
+  <line x1="240" y1="45" x2="240" y2="310" stroke="#d93025" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="243" y="42" font-size="10" fill="#d93025">partition(eve)</text>
+  <line x1="420" y1="45" x2="420" y2="310" stroke="#34a853" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="423" y="42" font-size="10" fill="#34a853">heal(eve)</text>
+
+  <!-- Alice row -->
+  <text x="30" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">Alice</text>
+  <rect x="80" y="90" width="60" height="24" rx="4" fill="#e8f0fe" stroke="#4285f4"/>
+  <text x="110" y="106" text-anchor="middle" font-size="10" fill="#1a73e8">E1</text>
+  <rect x="260" y="90" width="60" height="24" rx="4" fill="#e8f0fe" stroke="#4285f4"/>
+  <text x="290" y="106" text-anchor="middle" font-size="10" fill="#1a73e8">E2</text>
+  <rect x="340" y="90" width="60" height="24" rx="4" fill="#e8f0fe" stroke="#4285f4"/>
+  <text x="370" y="106" text-anchor="middle" font-size="10" fill="#1a73e8">E3</text>
+
+  <!-- Bob row -->
+  <text x="30" y="165" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">Bob</text>
+  <rect x="80" y="150" width="60" height="24" rx="4" fill="#e8f0fe" stroke="#4285f4"/>
+  <text x="110" y="166" text-anchor="middle" font-size="10" fill="#1a73e8">E1</text>
+  <rect x="260" y="150" width="60" height="24" rx="4" fill="#e8f0fe" stroke="#4285f4"/>
+  <text x="290" y="166" text-anchor="middle" font-size="10" fill="#1a73e8">E2</text>
+  <rect x="340" y="150" width="60" height="24" rx="4" fill="#e8f0fe" stroke="#4285f4"/>
+  <text x="370" y="166" text-anchor="middle" font-size="10" fill="#1a73e8">E3</text>
+
+  <!-- Eve row -->
+  <text x="30" y="225" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">Eve</text>
+  <rect x="80" y="210" width="60" height="24" rx="4" fill="#e8f0fe" stroke="#4285f4"/>
+  <text x="110" y="226" text-anchor="middle" font-size="10" fill="#1a73e8">E1</text>
+
+  <!-- Eve's gap -->
+  <rect x="260" y="210" width="140" height="24" rx="4" fill="#fce8e6" stroke="#d93025" stroke-dasharray="4,3"/>
+  <text x="330" y="226" text-anchor="middle" font-size="10" fill="#c5221f">missed E2, E3</text>
+
+  <!-- Anti-entropy arrow -->
+  <rect x="440" y="155" width="100" height="24" rx="4" fill="#e8eaf6" stroke="#5c6bc0"/>
+  <text x="490" y="171" text-anchor="middle" font-size="10" fill="#3949ab">anti-entropy</text>
+  <path d="M490,179 L490,210" stroke="#5c6bc0" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Eve catches up -->
+  <rect x="460" y="210" width="60" height="24" rx="4" fill="#e6f4ea" stroke="#34a853"/>
+  <text x="490" y="226" text-anchor="middle" font-size="10" fill="#137333">E2</text>
+  <rect x="530" y="210" width="60" height="24" rx="4" fill="#e6f4ea" stroke="#34a853"/>
+  <text x="560" y="226" text-anchor="middle" font-size="10" fill="#137333">E3</text>
+
+  <!-- Converged label -->
+  <rect x="550" y="270" width="120" height="28" rx="4" fill="#e6f4ea" stroke="#34a853" stroke-width="1.5"/>
+  <text x="610" y="289" text-anchor="middle" font-size="11" font-weight="bold" fill="#137333">CONVERGED</text>
+
+  <!-- Chain break note -->
+  <text x="360" y="300" text-anchor="middle" font-size="11" fill="#555">New gossip after heal fails — E2's prevHash chains from E1,</text>
+  <text x="360" y="316" text-anchor="middle" font-size="11" fill="#555">but Eve never got E1's successor. Anti-entropy fills the gap.</text>
+</svg>

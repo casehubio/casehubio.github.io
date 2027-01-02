@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#555"/>
+    </marker>
+    <marker id="ar-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#d93025"/>
+    </marker>
+  </defs>
+
+  <text x="340" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Equivocation Detection: Fork Point Matters</text>
+
+  <!-- Correct: fork from middle -->
+  <text x="30" y="70" font-size="13" font-weight="bold" fill="#34a853">Detected (fork from middle)</text>
+
+  <rect x="60" y="85" width="80" height="36" rx="4" fill="#e8f0fe" stroke="#4285f4"/>
+  <text x="100" y="100" text-anchor="middle" font-size="11" fill="#333">E1</text>
+  <text x="100" y="114" text-anchor="middle" font-size="9" fill="#777">prev=genesis</text>
+
+  <line x1="140" y1="103" x2="175" y2="103" stroke="#555" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="180" y="85" width="80" height="36" rx="4" fill="#e8f0fe" stroke="#4285f4"/>
+  <text x="220" y="100" text-anchor="middle" font-size="11" fill="#333">E2</text>
+  <text x="220" y="114" text-anchor="middle" font-size="9" fill="#777">prev=E1.hash</text>
+
+  <!-- Fork arrow from E1 -->
+  <line x1="140" y1="103" x2="175" y2="155" stroke="#d93025" stroke-width="1.5" marker-end="url(#ar-red)"/>
+
+  <rect x="180" y="140" width="120" height="36" rx="4" fill="#fce8e6" stroke="#d93025" stroke-width="1.5"/>
+  <text x="240" y="155" text-anchor="middle" font-size="11" font-weight="bold" fill="#c5221f">FORKED</text>
+  <text x="240" y="169" text-anchor="middle" font-size="9" fill="#c5221f">prev=E1.hash</text>
+
+  <!-- Detection label -->
+  <rect x="330" y="107" width="180" height="36" rx="4" fill="#e6f4ea" stroke="#34a853" stroke-width="1.5"/>
+  <text x="420" y="122" text-anchor="middle" font-size="11" fill="#137333">E2 already follows E1</text>
+  <text x="420" y="136" text-anchor="middle" font-size="11" font-weight="bold" fill="#137333">EQUIVOCATION DETECTED</text>
+
+  <!-- Wrong: fork from tip -->
+  <text x="30" y="222" font-size="13" font-weight="bold" fill="#d93025">Missed (fork from tip)</text>
+
+  <rect x="60" y="237" width="80" height="36" rx="4" fill="#e8f0fe" stroke="#4285f4"/>
+  <text x="100" y="252" text-anchor="middle" font-size="11" fill="#333">E1</text>
+  <text x="100" y="266" text-anchor="middle" font-size="9" fill="#777">prev=genesis</text>
+
+  <line x1="140" y1="255" x2="175" y2="255" stroke="#555" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="180" y="237" width="80" height="36" rx="4" fill="#e8f0fe" stroke="#4285f4"/>
+  <text x="220" y="252" text-anchor="middle" font-size="11" fill="#333">E2</text>
+  <text x="220" y="266" text-anchor="middle" font-size="9" fill="#777">prev=E1.hash</text>
+
+  <!-- Fork from E2 (tip) -->
+  <line x1="260" y1="255" x2="295" y2="255" stroke="#d93025" stroke-width="1.5" marker-end="url(#ar-red)"/>
+
+  <rect x="300" y="237" width="120" height="36" rx="4" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.5"/>
+  <text x="360" y="252" text-anchor="middle" font-size="11" fill="#e37400">FORKED</text>
+  <text x="360" y="266" text-anchor="middle" font-size="9" fill="#e37400">prev=E2.hash</text>
+
+  <!-- No detection -->
+  <rect x="450" y="237" width="200" height="36" rx="4" fill="#fce8e6" stroke="#d93025" stroke-width="1.5"/>
+  <text x="550" y="252" text-anchor="middle" font-size="11" fill="#c5221f">No entry follows E2 yet</text>
+  <text x="550" y="266" text-anchor="middle" font-size="11" font-weight="bold" fill="#c5221f">LOOKS LIKE NORMAL APPEND</text>
+</svg>
