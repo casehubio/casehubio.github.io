@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" font-family="Inter, system-ui, sans-serif">
+  <style>
+    .iface { fill: #f8f9fa; stroke: #495057; stroke-width: 1.5; rx: 6; }
+    .new { fill: #e8f5e9; stroke: #2e7d32; stroke-width: 2; rx: 6; }
+    .label { font-size: 13px; fill: #212529; font-weight: 600; }
+    .sub { font-size: 11px; fill: #6c757d; }
+    .title { font-size: 15px; fill: #212529; font-weight: 700; }
+    .arrow { stroke: #868e96; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#868e96"/>
+    </marker>
+  </defs>
+
+  <text x="340" y="28" text-anchor="middle" class="title">WebPlatform Capability Sub-Interfaces</text>
+
+  <!-- WebPlatform box -->
+  <rect x="230" y="48" width="220" height="36" class="iface"/>
+  <text x="340" y="72" text-anchor="middle" class="label">WebPlatform</text>
+
+  <!-- Arrows down -->
+  <line x1="100" y1="84" x2="100" y2="115" class="arrow"/>
+  <line x1="220" y1="84" x2="220" y2="115" class="arrow"/>
+  <line x1="340" y1="84" x2="340" y2="115" class="arrow"/>
+  <line x1="460" y1="84" x2="460" y2="115" class="arrow"/>
+  <line x1="580" y1="84" x2="580" y2="115" class="arrow"/>
+
+  <!-- Horizontal connector -->
+  <line x1="100" y1="84" x2="580" y2="84" stroke="#868e96" stroke-width="1.5"/>
+
+  <!-- Existing capabilities -->
+  <rect x="30" y="120" width="140" height="60" class="iface"/>
+  <text x="100" y="146" text-anchor="middle" class="label">Fetch</text>
+  <text x="100" y="164" text-anchor="middle" class="sub">fetch() · fetchBinary()</text>
+
+  <rect x="150" y="120" width="140" height="60" class="iface"/>
+  <text x="220" y="146" text-anchor="middle" class="label">Parse</text>
+  <text x="220" y="164" text-anchor="middle" class="sub">parseHtml()</text>
+
+  <rect x="270" y="120" width="140" height="60" class="iface"/>
+  <text x="340" y="146" text-anchor="middle" class="label">ImageCapture</text>
+  <text x="340" y="164" text-anchor="middle" class="sub">extract · enrich</text>
+
+  <!-- New capability -->
+  <rect x="390" y="120" width="140" height="60" class="new"/>
+  <text x="460" y="146" text-anchor="middle" class="label" fill="#2e7d32">MediaCapture</text>
+  <text x="460" y="164" text-anchor="middle" class="sub">discover · download</text>
+
+  <rect x="510" y="120" width="140" height="60" class="iface"/>
+  <text x="580" y="146" text-anchor="middle" class="label">DocumentParsing</text>
+  <text x="580" y="164" text-anchor="middle" class="sub">parse · supportsFormat</text>
+
+  <!-- Pattern note -->
+  <rect x="180" y="220" width="320" height="100" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="1" stroke-dasharray="4"/>
+  <text x="340" y="248" text-anchor="middle" font-size="12" fill="#bf360c" font-weight="600">Same Pattern</text>
+  <text x="340" y="268" text-anchor="middle" font-size="11" fill="#6d4c00">ImageCapture: extractImages → enrichMarkdown</text>
+  <text x="340" y="288" text-anchor="middle" font-size="11" fill="#2e7d32" font-weight="600">MediaCapture: discoverMedia → downloadMedia</text>
+  <text x="340" y="308" text-anchor="middle" font-size="11" fill="#6d4c00" font-style="italic">→ #499 adds enrichMarkdown for transcripts</text>
+</svg>

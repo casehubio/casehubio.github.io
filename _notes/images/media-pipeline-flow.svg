@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" font-family="Inter, system-ui, sans-serif">
+  <style>
+    .done { fill: #e8f5e9; stroke: #2e7d32; stroke-width: 1.5; rx: 6; }
+    .future { fill: #fafafa; stroke: #bdbdbd; stroke-width: 1.5; rx: 6; stroke-dasharray: 4; }
+    .label { font-size: 12px; fill: #212529; font-weight: 600; }
+    .sub { font-size: 10px; fill: #6c757d; }
+    .issue { font-size: 9px; fill: #9e9e9e; font-style: italic; }
+    .arrow { stroke: #495057; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+    .arrow-future { stroke: #bdbdbd; stroke-width: 1.5; fill: none; marker-end: url(#ahf); stroke-dasharray: 4; }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#495057"/>
+    </marker>
+    <marker id="ahf" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#bdbdbd"/>
+    </marker>
+  </defs>
+
+  <text x="360" y="20" text-anchor="middle" font-size="14" fill="#212529" font-weight="700">Media Extraction Pipeline</text>
+
+  <!-- Stage 1: Fetch -->
+  <rect x="10" y="40" width="120" height="55" class="done"/>
+  <text x="70" y="62" text-anchor="middle" class="label">Fetch Page</text>
+  <text x="70" y="78" text-anchor="middle" class="sub">fetch() → HTML</text>
+
+  <line x1="130" y1="67" x2="148" y2="67" class="arrow"/>
+
+  <!-- Stage 2: Discover -->
+  <rect x="150" y="40" width="120" height="55" class="done"/>
+  <text x="210" y="62" text-anchor="middle" class="label">Discover Media</text>
+  <text x="210" y="78" text-anchor="middle" class="sub">HTML → [MediaRef]</text>
+
+  <line x1="270" y1="67" x2="288" y2="67" class="arrow"/>
+
+  <!-- Stage 3: Download -->
+  <rect x="290" y="40" width="120" height="55" class="done"/>
+  <text x="350" y="62" text-anchor="middle" class="label">Download</text>
+  <text x="350" y="78" text-anchor="middle" class="sub">fetchBinary → Path</text>
+
+  <line x1="410" y1="67" x2="428" y2="67" class="arrow-future"/>
+
+  <!-- Stage 4: Extract Audio -->
+  <rect x="430" y="40" width="120" height="55" class="future"/>
+  <text x="490" y="62" text-anchor="middle" class="label" fill="#9e9e9e">Extract Audio</text>
+  <text x="490" y="78" text-anchor="middle" class="sub">FFmpeg demux</text>
+
+  <line x1="550" y1="67" x2="568" y2="67" class="arrow-future"/>
+
+  <!-- Stage 5: Enrich -->
+  <rect x="570" y="40" width="130" height="55" class="future"/>
+  <text x="635" y="62" text-anchor="middle" class="label" fill="#9e9e9e">Transcribe + Enrich</text>
+  <text x="635" y="78" text-anchor="middle" class="sub">VoicePlatform → page</text>
+
+  <!-- Issue labels -->
+  <text x="70" y="115" text-anchor="middle" class="issue">#497</text>
+  <text x="210" y="115" text-anchor="middle" class="issue">#498</text>
+  <text x="350" y="115" text-anchor="middle" class="issue">#498</text>
+  <text x="490" y="115" text-anchor="middle" class="issue">#499</text>
+  <text x="635" y="115" text-anchor="middle" class="issue">#499</text>
+
+  <!-- Legend -->
+  <rect x="230" y="135" width="14" height="14" class="done"/>
+  <text x="250" y="147" font-size="11" fill="#495057">Done this session</text>
+  <rect x="360" y="135" width="14" height="14" class="future"/>
+  <text x="380" y="147" font-size="11" fill="#9e9e9e">Follow-up issues</text>
+</svg>
