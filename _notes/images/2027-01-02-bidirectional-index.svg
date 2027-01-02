@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <style>
+    .box { stroke: #374151; stroke-width: 1.5; rx: 6; }
+    .index { fill: #ede9fe; }
+    .query-fwd { fill: #fef3c7; }
+    .query-rev { fill: #dbeafe; }
+    .label { font-weight: 600; font-size: 14px; fill: #1f2937; }
+    .field { fill: #4b5563; font-size: 12px; }
+    .mono { font-family: "SF Mono", "Fira Code", monospace; font-size: 11px; fill: #4b5563; }
+    .arrow { stroke: #6b7280; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+    .arrow-rev { stroke: #3b82f6; stroke-width: 1.5; fill: none; marker-end: url(#ah-blue); }
+    .arrow-fwd { stroke: #d97706; stroke-width: 1.5; fill: none; marker-end: url(#ah-amber); }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#6b7280"/>
+    </marker>
+    <marker id="ah-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#3b82f6"/>
+    </marker>
+    <marker id="ah-amber" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- Central index -->
+  <rect x="230" y="30" width="220" height="120" class="box index"/>
+  <text x="340" y="55" text-anchor="middle" class="label">ProvenanceIndex</text>
+  <text x="245" y="78" class="mono">entries: List&lt;ProvenanceEntry&gt;</text>
+  <line x1="245" y1="88" x2="435" y2="88" stroke="#a78bfa" stroke-width="0.5"/>
+  <text x="245" y="108" class="mono">forAtom(id) → entries</text>
+  <text x="245" y="128" class="mono">forSource(blockId) → entries</text>
+
+  <!-- Forward query -->
+  <rect x="20" y="55" width="170" height="60" class="box query-fwd"/>
+  <text x="105" y="78" text-anchor="middle" class="field" font-weight="600">forAtom("mem-7")</text>
+  <text x="105" y="98" text-anchor="middle" class="field">"Which blocks produced this?"</text>
+
+  <path d="M190,85 L230,85" class="arrow-fwd"/>
+
+  <!-- Reverse query -->
+  <rect x="490" y="55" width="170" height="60" class="box query-rev"/>
+  <text x="575" y="78" text-anchor="middle" class="field" font-weight="600">forSource("bahia")</text>
+  <text x="575" y="98" text-anchor="middle" class="field">"What did this block produce?"</text>
+
+  <path d="M490,85 L450,85" class="arrow-rev"/>
+
+  <!-- Results -->
+  <rect x="80" y="170" width="230" height="60" class="box query-fwd"/>
+  <text x="195" y="193" text-anchor="middle" class="mono">→ event/bahia-landing/description</text>
+  <text x="195" y="213" text-anchor="middle" class="mono">→ event/bahia-landing/when</text>
+
+  <path d="M105,115 L165,170" class="arrow-fwd"/>
+
+  <rect x="370" y="170" width="230" height="60" class="box query-rev"/>
+  <text x="485" y="193" text-anchor="middle" class="mono">→ mem-7 (text, 4 attrs)</text>
+  <text x="485" y="213" text-anchor="middle" class="mono">→ node-3 (entity node)</text>
+
+  <path d="M575,115 L515,170" class="arrow-rev"/>
+</svg>

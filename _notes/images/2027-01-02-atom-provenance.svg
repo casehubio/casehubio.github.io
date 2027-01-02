@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <style>
+    .box { stroke: #374151; stroke-width: 1.5; rx: 6; }
+    .bioml { fill: #dbeafe; }
+    .atom { fill: #fef3c7; }
+    .prov { fill: #d1fae5; }
+    .label { font-weight: 600; font-size: 14px; fill: #1f2937; }
+    .field { fill: #4b5563; font-size: 12px; }
+    .arrow { stroke: #6b7280; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    .dash { stroke-dasharray: 4,3; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <!-- BioML Source -->
+  <rect x="20" y="20" width="200" height="130" class="box bioml"/>
+  <text x="120" y="45" text-anchor="middle" class="label">BioML Source</text>
+  <text x="35" y="70" class="field">blockType: "event"</text>
+  <text x="35" y="90" class="field">blockId: "bahia-landing"</text>
+  <text x="35" y="110" class="field">field: "description"</text>
+  <text x="35" y="130" class="field">field: "when" → 1832-02-29</text>
+
+  <!-- Arrows from BioML to atoms -->
+  <path d="M220,60 L290,60" class="arrow"/>
+  <path d="M220,90 L290,120" class="arrow"/>
+  <path d="M220,110 L290,180" class="arrow"/>
+  <path d="M220,130 L290,240" class="arrow"/>
+
+  <!-- Atom: Memory Text -->
+  <rect x="290" y="40" width="200" height="45" class="box atom"/>
+  <text x="390" y="58" text-anchor="middle" class="field" font-weight="600">MEMORY_TEXT</text>
+  <text x="390" y="75" text-anchor="middle" class="field">id: "mem-7" field: null</text>
+
+  <!-- Atom: Memory Attr event-type -->
+  <rect x="290" y="100" width="200" height="45" class="box atom"/>
+  <text x="390" y="118" text-anchor="middle" class="field" font-weight="600">MEMORY_ATTR</text>
+  <text x="390" y="135" text-anchor="middle" class="field">id: "mem-7" field: "event-type"</text>
+
+  <!-- Atom: Memory Attr period -->
+  <rect x="290" y="160" width="200" height="45" class="box atom"/>
+  <text x="390" y="178" text-anchor="middle" class="field" font-weight="600">MEMORY_ATTR</text>
+  <text x="390" y="195" text-anchor="middle" class="field">id: "mem-7" field: "period"</text>
+
+  <!-- Atom: Memory Attr related-entities -->
+  <rect x="290" y="220" width="200" height="45" class="box atom"/>
+  <text x="390" y="238" text-anchor="middle" class="field" font-weight="600">MEMORY_ATTR</text>
+  <text x="390" y="255" text-anchor="middle" class="field">id: "mem-7" field: "related-entities"</text>
+
+  <!-- Provenance entries -->
+  <rect x="530" y="40" width="170" height="45" class="box prov"/>
+  <text x="615" y="58" text-anchor="middle" class="field" font-weight="600">compileEvent</text>
+  <text x="615" y="75" text-anchor="middle" class="field">.observation</text>
+
+  <rect x="530" y="100" width="170" height="45" class="box prov"/>
+  <text x="615" y="118" text-anchor="middle" class="field" font-weight="600">applyScope</text>
+  <text x="615" y="135" text-anchor="middle" class="field">.eventType</text>
+
+  <rect x="530" y="160" width="170" height="45" class="box prov"/>
+  <text x="615" y="178" text-anchor="middle" class="field" font-weight="600">applyScope</text>
+  <text x="615" y="195" text-anchor="middle" class="field">.period</text>
+
+  <rect x="530" y="220" width="170" height="45" class="box prov"/>
+  <text x="615" y="238" text-anchor="middle" class="field" font-weight="600">applyScope</text>
+  <text x="615" y="255" text-anchor="middle" class="field">.relatedEntities</text>
+
+  <path d="M490,62 L530,62" class="arrow dash"/>
+  <path d="M490,122 L530,122" class="arrow dash"/>
+  <path d="M490,182 L530,182" class="arrow dash"/>
+  <path d="M490,242 L530,242" class="arrow dash"/>
+
+  <!-- Legend -->
+  <rect x="20" y="285" width="14" height="14" class="box bioml"/>
+  <text x="40" y="297" class="field">BioML source</text>
+  <rect x="140" y="285" width="14" height="14" class="box atom"/>
+  <text x="160" y="297" class="field">Engram atom</text>
+  <rect x="270" y="285" width="14" height="14" class="box prov"/>
+  <text x="290" y="297" class="field">Derivation rule</text>
+
+  <text x="360" y="325" text-anchor="middle" class="field" font-style="italic">One BioML event → four atoms, each with its own provenance</text>
+</svg>
