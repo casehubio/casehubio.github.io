@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="Inter, system-ui, sans-serif">
+  <style>
+    .title { font-size: 14px; font-weight: 600; fill: #1a1a2e; }
+    .label { font-size: 11px; fill: #374151; }
+    .value { font-size: 10px; fill: #6b7280; }
+    .box { rx: 6; ry: 6; stroke-width: 1.5; }
+    .per-memory { fill: #eff6ff; stroke: #3b82f6; }
+    .period { fill: #fef3c7; stroke: #f59e0b; }
+    .reflection { fill: #f0fdf4; stroke: #22c55e; }
+    .connector { stroke: #94a3b8; stroke-width: 1; fill: none; }
+  </style>
+
+  <text x="360" y="24" text-anchor="middle" class="title">McAdams Narrative Classification Axes</text>
+
+  <!-- Per-memory axes -->
+  <rect x="20" y="50" width="200" height="120" class="box per-memory"/>
+  <text x="120" y="72" text-anchor="middle" class="title" fill="#2563eb">narrative-role</text>
+  <text x="35" y="92" class="value">high-point</text>
+  <text x="35" y="107" class="value">low-point</text>
+  <text x="35" y="122" class="value">turning-point</text>
+  <text x="35" y="137" class="value">wisdom-event</text>
+  <text x="35" y="152" class="value">moral-event</text>
+
+  <rect x="240" y="50" width="200" height="100" class="box per-memory"/>
+  <text x="340" y="72" text-anchor="middle" class="title" fill="#2563eb">agency-themes</text>
+  <text x="255" y="92" class="value">self-mastery</text>
+  <text x="255" y="107" class="value">status-victory</text>
+  <text x="255" y="122" class="value">achievement</text>
+  <text x="255" y="137" class="value">empowerment</text>
+
+  <rect x="460" y="50" width="200" height="100" class="box per-memory"/>
+  <text x="560" y="72" text-anchor="middle" class="title" fill="#2563eb">communion-themes</text>
+  <text x="475" y="92" class="value">love-friendship</text>
+  <text x="475" y="107" class="value">dialogue</text>
+  <text x="475" y="122" class="value">caring</text>
+  <text x="475" y="137" class="value">unity</text>
+
+  <!-- Period-level -->
+  <rect x="20" y="200" width="310" height="70" class="box period"/>
+  <text x="175" y="222" text-anchor="middle" class="title" fill="#d97706">narrative-arc (period-level)</text>
+  <text x="35" y="245" class="value">redemption (negative → positive valence)</text>
+  <text x="35" y="260" class="value">contamination (positive → negative valence)</text>
+
+  <!-- Reflection -->
+  <rect x="350" y="200" width="310" height="90" class="box reflection"/>
+  <text x="505" y="222" text-anchor="middle" class="title" fill="#16a34a">reasoning-level (reflection)</text>
+  <text x="365" y="245" class="value">recall</text>
+  <text x="365" y="260" class="value">lesson</text>
+  <text x="365" y="275" class="value">perspective-shift</text>
+  <text x="365" y="290" class="value">characterological-growth</text>
+
+  <!-- Legend -->
+  <rect x="20" y="310" width="12" height="12" fill="#eff6ff" stroke="#3b82f6" rx="2"/>
+  <text x="38" y="321" class="value">per-memory (experience domain)</text>
+  <rect x="230" y="310" width="12" height="12" fill="#fef3c7" stroke="#f59e0b" rx="2"/>
+  <text x="248" y="321" class="value">per-period (mechanical)</text>
+  <rect x="420" y="310" width="12" height="12" fill="#f0fdf4" stroke="#22c55e" rx="2"/>
+  <text x="438" y="321" class="value">reflection domain only</text>
+</svg>

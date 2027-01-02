@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" font-family="Inter, system-ui, sans-serif">
+  <style>
+    .title { font-size: 13px; font-weight: 600; fill: #1a1a2e; }
+    .label { font-size: 10px; fill: #374151; }
+    .small { font-size: 9px; fill: #6b7280; }
+    .node { rx: 4; ry: 4; stroke-width: 1.5; }
+    .neg { fill: #fef2f2; stroke: #ef4444; }
+    .pos { fill: #f0fdf4; stroke: #22c55e; }
+    .neutral { fill: #f9fafb; stroke: #9ca3af; }
+    .arc-label { font-size: 11px; font-weight: 600; }
+    .redemption { fill: #16a34a; }
+    .contamination { fill: #dc2626; }
+    .group { fill: none; stroke: #e5e7eb; stroke-width: 1; stroke-dasharray: 4,3; rx: 8; ry: 8; }
+  </style>
+
+  <text x="340" y="22" text-anchor="middle" class="title">Narrative Arc: Valence Trajectory Across Period Groups</text>
+
+  <!-- Redemption example -->
+  <rect x="20" y="40" width="300" height="100" class="group"/>
+  <text x="170" y="58" text-anchor="middle" class="small">period: "early-career"</text>
+
+  <rect x="40" y="70" width="70" height="50" class="node neg"/>
+  <text x="75" y="88" text-anchor="middle" class="label">Event 1</text>
+  <text x="75" y="102" text-anchor="middle" class="small">pleasure: -0.7</text>
+
+  <rect x="130" y="70" width="70" height="50" class="node neutral"/>
+  <text x="165" y="88" text-anchor="middle" class="label">Event 2</text>
+  <text x="165" y="102" text-anchor="middle" class="small">pleasure: -0.2</text>
+
+  <rect x="220" y="70" width="70" height="50" class="node pos"/>
+  <text x="255" y="88" text-anchor="middle" class="label">Event 3</text>
+  <text x="255" y="102" text-anchor="middle" class="small">pleasure: +0.8</text>
+
+  <path d="M110,95 L130,95" stroke="#94a3b8" stroke-width="1" fill="none" marker-end="url(#arr)"/>
+  <path d="M200,95 L220,95" stroke="#94a3b8" stroke-width="1" fill="none" marker-end="url(#arr)"/>
+
+  <text x="170" y="155" text-anchor="middle" class="arc-label redemption">→ narrative-arc: redemption</text>
+
+  <!-- Contamination example -->
+  <rect x="360" y="40" width="300" height="100" class="group"/>
+  <text x="510" y="58" text-anchor="middle" class="small">period: "partnership"</text>
+
+  <rect x="380" y="70" width="70" height="50" class="node pos"/>
+  <text x="415" y="88" text-anchor="middle" class="label">Event 1</text>
+  <text x="415" y="102" text-anchor="middle" class="small">pleasure: +0.8</text>
+
+  <rect x="470" y="70" width="70" height="50" class="node neutral"/>
+  <text x="505" y="88" text-anchor="middle" class="label">Event 2</text>
+  <text x="505" y="102" text-anchor="middle" class="small">pleasure: +0.1</text>
+
+  <rect x="560" y="70" width="70" height="50" class="node neg"/>
+  <text x="595" y="88" text-anchor="middle" class="label">Event 3</text>
+  <text x="595" y="102" text-anchor="middle" class="small">pleasure: -0.6</text>
+
+  <path d="M450,95 L470,95" stroke="#94a3b8" stroke-width="1" fill="none" marker-end="url(#arr)"/>
+  <path d="M540,95 L560,95" stroke="#94a3b8" stroke-width="1" fill="none" marker-end="url(#arr)"/>
+
+  <text x="510" y="155" text-anchor="middle" class="arc-label contamination">→ narrative-arc: contamination</text>
+
+  <!-- How it works -->
+  <text x="340" y="195" text-anchor="middle" class="title">How It Works</text>
+  <text x="40" y="218" class="label">1. Group graduated nodes by source memory's period attribute</text>
+  <text x="40" y="236" class="label">2. Sort by source-memory-id (monotonic → chronological)</text>
+  <text x="40" y="254" class="label">3. Compare sign(first.pleasure) vs sign(last.pleasure)</text>
+  <text x="40" y="272" class="label">4. Stamp narrative-arc on every node in the group</text>
+
+  <defs>
+    <marker id="arr" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <path d="M0,0 L6,2.5 L0,5" fill="#94a3b8"/>
+    </marker>
+  </defs>
+</svg>
