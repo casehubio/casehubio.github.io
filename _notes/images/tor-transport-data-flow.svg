@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <!-- Background -->
+  <rect width="720" height="300" fill="#fafafa" rx="8"/>
+
+  <text x="360" y="25" text-anchor="middle" font-weight="bold" font-size="14" fill="#333">Tor Transport — Message Flow</text>
+
+  <!-- Peer A -->
+  <rect x="30" y="50" width="140" height="60" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5" rx="6"/>
+  <text x="100" y="75" text-anchor="middle" font-weight="bold" fill="#1a73e8">Peer A</text>
+  <text x="100" y="95" text-anchor="middle" fill="#666" font-size="10">DID: did:key:z6A...</text>
+
+  <!-- Peer B -->
+  <rect x="550" y="50" width="140" height="60" fill="#e8f5e9" stroke="#34a853" stroke-width="1.5" rx="6"/>
+  <text x="620" y="75" text-anchor="middle" font-weight="bold" fill="#1b5e20">Peer B</text>
+  <text x="620" y="95" text-anchor="middle" fill="#666" font-size="10">DID: did:key:z6B...</text>
+
+  <!-- Outbound path -->
+  <text x="360" y="60" text-anchor="middle" fill="#e91e63" font-weight="bold" font-size="11">OUTBOUND (send)</text>
+
+  <!-- TorTransport.send() -->
+  <rect x="30" y="130" width="140" height="35" fill="#fff" stroke="#333" rx="4"/>
+  <text x="100" y="152" text-anchor="middle" fill="#333" font-size="11">TorTransport.send()</text>
+
+  <!-- SOCKS5 -->
+  <rect x="220" y="130" width="120" height="35" fill="#fff3e0" stroke="#ff9800" rx="4"/>
+  <text x="280" y="147" text-anchor="middle" fill="#e65100" font-size="11">SOCKS5 CONNECT</text>
+  <text x="280" y="160" text-anchor="middle" fill="#999" font-size="9">to B's .onion:9080</text>
+
+  <!-- Tor Network -->
+  <rect x="380" y="120" width="120" height="55" fill="#fce4ec" stroke="#e91e63" rx="20"/>
+  <text x="440" y="145" text-anchor="middle" fill="#880e4f" font-size="11">Tor Network</text>
+  <text x="440" y="160" text-anchor="middle" fill="#999" font-size="9">3-6 hop circuit</text>
+
+  <!-- Hidden Service -->
+  <rect x="550" y="130" width="140" height="35" fill="#fff" stroke="#333" rx="4"/>
+  <text x="620" y="147" text-anchor="middle" fill="#333" font-size="11">Hidden Service</text>
+  <text x="620" y="160" text-anchor="middle" fill="#999" font-size="9">localhost:9080</text>
+
+  <!-- Arrows outbound -->
+  <line x1="170" y1="147" x2="220" y2="147" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="340" y1="147" x2="380" y2="147" stroke="#e91e63" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="500" y1="147" x2="550" y2="147" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Inbound path -->
+  <text x="360" y="205" text-anchor="middle" fill="#4285f4" font-weight="bold" font-size="11">INBOUND (accept loop)</text>
+
+  <!-- Accept loop -->
+  <rect x="550" y="220" width="140" height="35" fill="#fff" stroke="#333" rx="4"/>
+  <text x="620" y="237" text-anchor="middle" fill="#333" font-size="11">ServerSocket</text>
+  <text x="620" y="250" text-anchor="middle" fill="#999" font-size="9">accept → handleInbound</text>
+
+  <!-- Hidden Service inbound -->
+  <rect x="380" y="220" width="120" height="35" fill="#fce4ec" stroke="#e91e63" rx="20"/>
+  <text x="440" y="242" text-anchor="middle" fill="#880e4f" font-size="11">Tor forwards</text>
+
+  <!-- messageHandler -->
+  <rect x="220" y="220" width="120" height="35" fill="#e8f0fe" stroke="#4285f4" rx="4"/>
+  <text x="280" y="242" text-anchor="middle" fill="#1a73e8" font-size="11">messageHandler</text>
+
+  <!-- Arrows inbound -->
+  <line x1="550" y1="237" x2="500" y2="237" stroke="#333" stroke-width="1.5" marker-end="url(#arrowL)"/>
+  <line x1="380" y1="237" x2="340" y2="237" stroke="#333" stroke-width="1.5" marker-end="url(#arrowL)"/>
+
+  <!-- Wire format -->
+  <rect x="180" y="270" width="360" height="22" fill="#f5f5f5" stroke="#ccc" rx="3"/>
+  <text x="360" y="285" text-anchor="middle" fill="#666" font-size="10">Wire format: length\n + payload bytes (same as I2pTransport)</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333"/>
+    </marker>
+    <marker id="arrowL" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 10 0 L 0 5 L 10 10 z" fill="#333"/>
+    </marker>
+  </defs>
+</svg>
